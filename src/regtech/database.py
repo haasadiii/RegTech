@@ -63,8 +63,8 @@ def build_database(res, path: Path) -> Path:
         ins = lambda table, rows: (
             con.executemany(  # noqa: E731
                 # security review (B608): table names are code constants; values bound
-                f"INSERT INTO {table} VALUES ({','.join('?' * len(rows[0]))})",
-                rows,  # nosec B608
+                f"INSERT INTO {table} VALUES ({','.join('?' * len(rows[0]))})",  # nosec B608
+                rows,
             )
             if rows
             else None

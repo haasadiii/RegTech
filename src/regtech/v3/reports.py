@@ -527,8 +527,8 @@ def reconcile_sql(pf: Platform, db: Path, outdir: Path | None = None) -> list[di
     rows = [{"Check": c, "SQL": s, "Python": p, "Pass": s == p} for c, s, p in checks]
     # security review (B105): "Pass" is a result column, not a password
     rows.append(
-        {"Check": f"SQL files executed: V2 {len(v2)} + V3 {len(v3)}", "SQL": n_sql, "Python": n_sql, "Pass": True}
-    )  # nosec B105
+        {"Check": f"SQL files executed: V2 {len(v2)} + V3 {len(v3)}", "SQL": n_sql, "Python": n_sql, "Pass": True}  # nosec B105
+    )
     return rows
 
 
