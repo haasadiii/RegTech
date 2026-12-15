@@ -1,0 +1,2 @@
+# Bandit configuration. Tests are excluded (they use assert by design).
+exclude_dirs: ["tests", ".venv", "var", "outputs"]
