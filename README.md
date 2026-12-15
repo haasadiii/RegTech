@@ -1,6 +1,7 @@
 # RegTech DRCI V3: Digital Risk & Compliance Intelligence
 
 [![CI](https://github.com/haasadiii/RegTech/actions/workflows/ci.yml/badge.svg)](https://github.com/haasadiii/RegTech/actions/workflows/ci.yml)
+[![Live app](https://img.shields.io/badge/live%20app-Streamlit-ff4b4b)](https://regtech-rgsfprpkryaxwvwgpazcbg.streamlit.app/)
 [![Live dashboard](https://img.shields.io/badge/live%20demo-dashboard-0b4f8a)](https://haasadiii.github.io/RegTech/)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)
 ![Tests](https://img.shields.io/badge/tests-243%20passing-success)
@@ -12,7 +13,9 @@
 
 > **Independent, AI-assisted portfolio project.** It is not affiliated with, or endorsed by, any consulting firm, supervisor or standards body. All organisational data (Ardenne Crest Fund Management S.A., its systems, people, tests, evidence, incidents, vendors and AI systems) is **synthetic**. It is not a certified GRC product, not an audit engagement and not legal advice. See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
-**[▶ Open the live dashboard](https://haasadiii.github.io/RegTech/)** to see the full assessment of record in your browser, with nothing to install. To run the interactive application with its workflows, follow the [5-minute local setup](#try-it-5-minutes) or the [Streamlit Community Cloud steps](docs/DEPLOYMENT.md#streamlit-community-cloud).
+**[▶ Use the live application](https://regtech-rgsfprpkryaxwvwgpazcbg.streamlit.app/)**. This is the full interactive platform, with every page and workflow, running on Streamlit Community Cloud. Each visitor gets a private, throw-away workspace. If the app has been idle, click "get this app back up" and wait about 30 seconds.
+
+**[▶ Open the static dashboard](https://haasadiii.github.io/RegTech/)** to see the assessment of record instantly, with nothing to install.
 
 ![Executive dashboard](docs/screenshots/02_dashboard.png)
 
