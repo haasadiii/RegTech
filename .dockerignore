@@ -1,0 +1,17 @@
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+var
+outputs
+release
+dist
+build
+*.zip
+docs
+!docs/deliverables
+tests
+scripts
+.github
+.env
