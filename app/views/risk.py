@@ -158,8 +158,8 @@ with tabs[1]:
 
 with tabs[2]:
     st.error(
-        f"⚠ {HYPOTHETICAL}. Nothing on this tab changes the assessment, the risk register or remediation status.",
-        icon="🧪",
+        f"{HYPOTHETICAL}. Nothing on this tab changes the assessment, the risk register or remediation status.",
+        icon=":material/science:",
     )
     tpl_names = list(TEMPLATES)
     default = st.session_state.get("sim_tpl", "Ransomware")

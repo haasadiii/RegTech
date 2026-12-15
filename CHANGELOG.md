@@ -1,5 +1,14 @@
 # Changelog
 
+## Visual refresh of the Streamlit app (2026-12-15)
+
+Presentation only: no change to the engine, the service layer or any number. All 243 tests pass and the browser E2E run passes 28/28 checks (one new check: the sidebar starts collapsed on a phone). The screenshots in `docs/screenshots/` were re-captured by that run. `docs/RegTech_V3_Test_Execution_Report.md` still records the earlier release run (27/27).
+
+- **Identity.** Deep navy navigation rail with a RegTech DRCI logo, IBM Plex Sans self-hosted from `app/static/fonts` (SIL Open Font License, no calls to external font services), muted borders and a tighter type scale. Light and dark themes are both styled.
+- **Navigation.** Material icons instead of emoji, every page visible (no "View more"), and the sidebar starts collapsed on phones.
+- **Executive dashboard.** A one-line status summary (action needed / watch / info / on track), then the 18 KPI tiles in an equal-height grid grouped by domain. Each tile shows its status as a word and a colour, never colour alone; *View records* replaces *Records →*. Two columns on phones.
+- **Pages.** Compact page headers with no empty band above the title, an overview with a clear title, framework tags and a calm disclaimer note, equal-height guided-demo cards with specific actions, filter toggles that no longer truncate, chart titles that no longer overlap legends, status colours for vendor concern, and an architecture diagram that follows the light / dark theme.
+
 ## Repository maintenance (2026-12-15)
 
 No change to the engine, the application or any result. All 243 tests pass. The V2 pipeline outputs (46 files) and the V3 build (85 files) were compared before and after: they are identical apart from the generation timestamp, which differs between any two runs.

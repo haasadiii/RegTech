@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:8599",
-  "passed": 27,
+  "base": "http://127.0.0.1:8611",
+  "passed": 28,
   "failed": 0,
   "results": [
     {
@@ -126,10 +126,15 @@
     {
       "name": "W8 dark theme applies",
       "ok": true,
-      "detail": "rgb(17, 20, 24)"
+      "detail": "rgb(15, 23, 32)"
     },
     {
       "name": "W8 narrow viewport renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W8 sidebar starts collapsed on a phone",
       "ok": true,
       "detail": ""
     },
@@ -140,23 +145,23 @@
     }
   ],
   "page_load_ms": {
-    "overview": 2205,
-    "dashboard": 2760,
-    "risk": 2315,
-    "evidence": 2172,
-    "audit": 2307,
-    "remediation": 2402,
-    "controls": 2015,
-    "dora": 2825,
-    "third_parties": 2584,
-    "ai": 2110,
-    "regulatory": 2069,
-    "reports": 2771
+    "overview": 2806,
+    "dashboard": 3436,
+    "risk": 2399,
+    "evidence": 2389,
+    "audit": 2403,
+    "remediation": 2312,
+    "controls": 2143,
+    "dora": 2890,
+    "third_parties": 2694,
+    "ai": 2233,
+    "regulatory": 2215,
+    "reports": 2804
   },
   "environment": {
     "node": "v22.23.5",
     "platform": "linux",
-    "browser": "Chromium 158.0.8127.88 (Playwright, headless)",
+    "browser": "Chromium 158.0.8127.107 (Playwright, headless)",
     "viewport": "1440x1000 @2x; 390x844 @2x"
   }
 }

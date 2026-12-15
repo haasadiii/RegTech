@@ -115,7 +115,7 @@ with tabs[1]:
     ui.table(pd.DataFrame(rows), "dora_rm", select=False, height=420)
 
 with tabs[2]:
-    st.warning(NOT_SUBMITTED, icon="📨")
+    st.warning(NOT_SUBMITTED, icon=":material/outgoing_mail:")
     incs = p.incidents.all()
     rows = [
         {
@@ -371,7 +371,7 @@ with tabs[8]:
     ui.table(df, "conc", select=False)
 
 with tabs[9]:
-    st.warning(ROI_NOTICE, icon="📋")
+    st.warning(ROI_NOTICE, icon=":material/assignment:")
     roi = register_of_information(ds)
     for name, rows in roi.items():
         st.markdown(f"**{name}**")

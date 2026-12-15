@@ -7,6 +7,7 @@ Markdown; it is shown through st.dataframe / st.text or escaped.
 
 from __future__ import annotations
 
+import html
 import re
 import sys
 import uuid
@@ -47,7 +48,15 @@ CAT = {
 }
 STATUS = {"good": "#0aac23", "warning": "#fbb315", "serious": "#f18a59", "critical": "#dc3c3d", "neutral": "#9c9c9c"}
 SEQ_BLUE = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
-SEVERITY_ICON = {"good": "✅", "warn": "⚠️", "bad": "⛔", "neutral": "ℹ️"}
+# KPI status: always a word plus a colour, never colour alone. Order = reading order on the dashboard.
+SEVERITY_LABEL = {"bad": "Action needed", "warn": "Watch", "neutral": "Info", "good": "On track"}
+SEVERITY_COLOR = {
+    "bad": STATUS["critical"],
+    "warn": STATUS["warning"],
+    "neutral": STATUS["neutral"],
+    "good": STATUS["good"],
+}
+ASSETS = Path(__file__).resolve().parent / "assets"
 COMPLIANCE_COLORS = {
     "Met": STATUS["good"],
     "Partially met": STATUS["warning"],
@@ -101,9 +110,10 @@ def esc(text) -> str:
 
 
 def page_header(title: str, subtitle: str = ""):
-    st.title(title)
-    if subtitle:
-        st.caption(subtitle)
+    with st.container(key="page_head"):
+        st.title(title, anchor=False)
+        if subtitle:
+            st.caption(subtitle)
 
 
 def actor() -> str:
@@ -114,26 +124,79 @@ def role() -> str:
     return st.session_state.get("role", "Assessor")
 
 
-# Static layout CSS only (no user data is ever interpolated here): lets KPI labels and values wrap instead of truncating.
+# Static presentation CSS only (no user data is ever interpolated here). Layout: tighter page frame, KPI grid with
+# equal-height tiles, quieter sidebar labels, wrapping metric labels/values instead of truncation.
 _CSS = """<style>
-[data-testid="stMetricValue"] > div { font-size: 1.6rem; line-height: 1.2; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
-[data-testid="stMetricLabel"] p { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+[data-testid="stMainBlockContainer"] { padding-top: 3rem; padding-bottom: 4rem; max-width: 1400px; }
+[data-testid="stMain"] h1 { letter-spacing: -0.02em; line-height: 1.2; }
+[data-testid="stMain"] h2, [data-testid="stMain"] h3 { letter-spacing: -0.01em; }
+.st-key-page_head { gap: 0.35rem; padding-bottom: 0.9rem; margin-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(128, 145, 165, 0.28); }
+.st-key-page_head [data-testid="stCaptionContainer"] p { font-size: 0.95rem; max-width: 88ch; line-height: 1.5; }
+
+[data-testid="stMetricValue"] > div { font-size: 1.6rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+[data-testid="stMetricLabel"] p { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
 [data-testid="stMetricLabel"] > div { overflow: visible; }
+
+.st-key-kpi_grid, .st-key-guide_grid { display: grid !important; align-items: stretch !important; gap: 0.75rem; }
+.st-key-kpi_grid { grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); }
+.st-key-guide_grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.st-key-kpi_grid > div, .st-key-guide_grid > div { width: auto !important; height: auto !important; min-width: 0; }
+[class*="st-key-tile_"] { height: 100%; padding: 0.85rem 1rem 0.55rem !important; gap: 0.45rem !important; }
+[class*="st-key-tile_"] [data-testid="stMetricValue"] > div { font-size: 1.75rem; }
+[class*="st-key-tile_"] [data-testid="stMetricLabel"] p { font-size: 0.86rem; opacity: 0.85; }
+[class*="st-key-tile_"] > [data-testid="stElementContainer"]:has([data-testid="stButton"]) { margin-top: auto; }
+[class*="st-key-tile_"] [data-testid="stButton"] button, [class*="st-key-guide_"] [data-testid="stButton"] button {
+  padding-left: 0; min-height: 1.8rem; font-size: 0.86rem; text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: rgba(128, 145, 165, 0.55); }
+[class*="st-key-guide_"]:not(.st-key-guide_grid) { height: 100%; }
+[class*="st-key-guide_"] > [data-testid="stElementContainer"]:has([data-testid="stButton"]) { margin-top: auto; }
+.st-key-disclaimer { border-left: 3px solid #6f8aa6 !important; }
+.st-key-disclaimer p { font-size: 0.9rem; }
+.kpi-summary .kpi-total { opacity: 0.75; margin-right: 0.25rem; }
+.kpi-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.78rem; }
+.kpi-group { opacity: 0.72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi-status { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.08rem 0.5rem 0.08rem 0.4rem;
+  border-radius: 999px; font-weight: 500; white-space: nowrap; background: color-mix(in srgb, var(--c) 15%, transparent); }
+.kpi-status::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--c); }
+.kpi-summary { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; margin: 0.25rem 0 0.35rem;
+  font-size: 0.9rem; }
+.kpi-summary .kpi-status { font-size: 0.82rem; }
+.kpi-summary b { font-variant-numeric: tabular-nums; font-weight: 600; margin-left: 0.1rem; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.1rem 0 0.2rem; }
+.tag-row span { font-size: 0.8rem; font-weight: 500; padding: 0.15rem 0.6rem; border-radius: 999px;
+  border: 1px solid rgba(128, 145, 165, 0.45); }
+
+[data-testid="stSidebarNavSeparator"] { margin: 0.5rem 0; }
+[data-testid="stNavSectionHeader"] { font-size: 0.75rem; letter-spacing: 0.02em; opacity: 0.6; margin-top: 0.4rem; }
+[data-testid="stSidebarUserContent"] { padding-top: 1rem; }
+[data-testid="stSidebarHeader"] { padding-top: 1.25rem; padding-bottom: 0.75rem; }
+[data-testid="stLogo"] { height: 2.1rem; max-width: 100%; }
+hr { margin: 1.25rem 0; }
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] { padding-top: 2.5rem; }
+  .st-key-kpi_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  [class*="st-key-tile_"] { padding: 0.7rem 0.75rem 0.4rem !important; }
+  [class*="st-key-tile_"] [data-testid="stMetricValue"] > div { font-size: 1.35rem; }
+  .kpi-head { flex-direction: column-reverse; align-items: flex-start; gap: 0.3rem; }
+}
 </style>"""
 
 
 def sidebar(p: Platform):
-    st.markdown(_CSS, unsafe_allow_html=True)
+    st.html(_CSS)
+    st.logo(str(ASSETS / "logo.svg"), size="large", icon_image=str(ASSETS / "logo_icon.svg"))
     with st.sidebar:
-        st.markdown(f"**RegTech DRCI** · V{V3_VERSION}")
         st.caption(
-            "Independent portfolio project by Hamid Asadi (University of Luxembourg). "
-            "Synthetic data · not affiliated with any firm · not legal advice."
+            f"Version {V3_VERSION}. Independent portfolio project by Hamid Asadi (University of Luxembourg). "
+            "Synthetic data, not affiliated with any firm, not legal advice."
         )
         q = st.text_input(
             "Search everything",
             key="global_search",
-            placeholder="e.g. Art. 28, CTL-IAM-03, ransomware",
+            placeholder="e.g. Art. 28, CTL-IAM-03",
             help="Searches requirements, controls, risks, evidence, actions, third parties and AI systems.",
         )
         if q and st.session_state.get("_last_search") != q:
@@ -212,9 +275,13 @@ def table(df: pd.DataFrame, key: str, height: int | None = None, select: bool = 
 
 
 def style_fig(fig, height: int = 360):
+    if fig.layout.title.text:  # leave room for title and legend so they never overlap
+        fig.update_layout(
+            title=dict(x=0, xanchor="left", xref="paper", y=1, yanchor="top", yref="container", pad=dict(t=6)),
+        )
     fig.update_layout(
         height=height,
-        margin=dict(l=10, r=10, t=40, b=10),
+        margin=dict(l=10, r=10, t=78 if fig.layout.title.text else 40, b=10),
         legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom", traceorder="normal"),
         font=dict(size=13),
         hoverlabel=dict(font_size=13),
@@ -222,11 +289,33 @@ def style_fig(fig, height: int = 360):
     return fig
 
 
+def status_badge(severity: str, text: str | None = None) -> str:
+    """HTML for a status pill (dot + word). Only fixed labels and engine-computed text, always escaped."""
+    sev = severity if severity in SEVERITY_LABEL else "neutral"
+    label = html.escape(text if text is not None else SEVERITY_LABEL[sev])
+    return f'<span class="kpi-status" style="--c:{SEVERITY_COLOR[sev]}">{label}</span>'
+
+
+def kpi_summary(kpis) -> None:
+    """One line that says how many indicators need attention; doubles as the status legend."""
+    counts = {s: sum(1 for k in kpis if k.severity == s) for s in SEVERITY_LABEL}
+    parts = [f'<span class="kpi-total">{len(kpis)} indicators</span>']
+    parts += [f"<span>{status_badge(s)}<b>{n}</b></span>" for s, n in counts.items() if n]
+    st.html(f'<div class="kpi-summary">{"".join(parts)}</div>')
+
+
 def kpi_tile(k, key: str):
-    with st.container(border=True):
-        st.caption(f"{SEVERITY_ICON.get(k.severity, '')} {k.group}")
+    with st.container(border=True, key=f"tile_{key}"):
+        st.html(
+            f'<div class="kpi-head"><span class="kpi-group">{html.escape(k.group)}</span>{status_badge(k.severity)}</div>'
+        )
         st.metric(k.label, k.display, help=k.help)
-        if st.button("Records →", key=key, help=f"Open {k.page} filtered to the records behind this indicator"):
+        if st.button(
+            "View records",
+            key=key,
+            type="tertiary",
+            help=f"Open {k.page} filtered to the records behind this indicator",
+        ):
             drill(k.page, k.filter)
 
 

@@ -26,14 +26,15 @@ if preview:
     st.warning("PREVIEW — includes unreviewed draft tests. Not the official assessment.")
 
 STATES = ["Effective", "Partially effective", "Ineffective", "Not tested", "Insufficient evidence"]
-c = st.columns([2, 2, 1, 1, 1])
+c = st.columns([3, 3, 2])
 q = c[0].text_input("Search", value=flt.get("control", ""), key="ctl_q", placeholder="ID, name, owner")
 stt = c[1].multiselect(
     "V3 state", STATES, default=[flt["state"]] if flt.get("state") in STATES else [], key="ctl_state"
 )
 dom = c[2].selectbox("Domain", ["All"] + sorted({x.control.domain for x in res.controls.values()}), key="ctl_dom")
-keyonly = c[3].toggle("Key controls only", value=bool(flt.get("key_failed")), key="ctl_key")
-failed = c[4].toggle("Failed key controls", value=bool(flt.get("key_failed")), key="ctl_failed")
+with st.container(horizontal=True, gap="large"):
+    keyonly = st.toggle("Key controls only", value=bool(flt.get("key_failed")), key="ctl_key")
+    failed = st.toggle("Failed key controls only", value=bool(flt.get("key_failed")), key="ctl_failed")
 suff = flt.get("sufficiency")
 
 rows = []

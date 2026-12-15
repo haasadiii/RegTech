@@ -20,9 +20,12 @@ if snap.warnings:
         st.warning(w)
 
 kpis = p.kpis()
-cols = st.columns(6)
-for i, k in enumerate(kpis):
-    with cols[i % 6]:
+# Keep each domain's indicators next to each other (groups in first-appearance order, engine order within a group).
+group_rank = {g: i for i, g in enumerate(dict.fromkeys(k.group for k in kpis))}
+kpis = sorted(kpis, key=lambda k: group_rank[k.group])
+ui.kpi_summary(kpis)
+with st.container(key="kpi_grid"):
+    for k in kpis:
         ui.kpi_tile(k, f"kpi_{k.key}")
 
 st.divider()
@@ -39,12 +42,14 @@ with c1:
     fig = go.Figure()
     for s in ["Met", "Partially met", "Not met", "Unable to conclude"]:
         fig.add_bar(
-            y=[f"{f} · {src[f]}" for f in fws],
+            # Two-line tick labels keep the plot area (and so the legend) wide enough to read.
+            y=[f"{f}<br><span style='font-size:11px'>{src[f]}</span>" for f in fws],
             x=[cnt[(f, s)] for f in fws],
+            customdata=[f"{f} · {src[f]}" for f in fws],
             name=s,
             orientation="h",
             marker=dict(color=ui.COMPLIANCE_COLORS[s], line=dict(width=2, color="rgba(0,0,0,0)")),
-            hovertemplate="%{y}<br>" + s + ": %{x}<extra></extra>",
+            hovertemplate="%{customdata}<br>" + s + ": %{x}<extra></extra>",
         )
     fig.update_layout(
         barmode="stack", bargap=0.35, xaxis_title="Applicable requirements", yaxis=dict(autorange="reversed")
