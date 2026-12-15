@@ -1,5 +1,14 @@
 # Changelog
 
+## Redesign, phase 1: research and decisions (2026-12-16)
+
+Documentation only. No change to the application, the engine or any result. See `docs/redesign/`.
+
+- **Research.** Five 2025–2026 industry surveys (CUBE, Hyperproof, Onspring, IIA Pulse, RegScale) and G2 review themes. Each source records its sample, date and publisher bias. Twelve common GRC complaints are classified as verified, partly supported or assumption.
+- **Requirements.** 19 requirements traced to that evidence, each with a measurable acceptance criterion and test method, plus a scripted five-minute test.
+- **Decisions.** Two visual concepts built on real synthetic engine output, an architecture assessment of Streamlit, and six product decisions for the product owner.
+- **Baseline.** Screenshots of every page before the redesign, and the checkpoint branch `checkpoint/pre-redesign-2026-12-16`.
+
 ## Visual refresh of the Streamlit app (2026-12-15)
 
 Presentation only: no change to the engine, the service layer or any number. All 243 tests pass and the browser E2E run passes 28/28 checks (one new check: the sidebar starts collapsed on a phone). The screenshots in `docs/screenshots/` were re-captured by that run. `docs/RegTech_V3_Test_Execution_Report.md` still records the earlier release run (27/27).

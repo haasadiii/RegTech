@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DRCI concept B: Assurance brief</title>
+<!-- Static design concept for decision D-01. Not application code. All records are synthetic DRCI engine output (assessment of 14 Dec 2026). -->
+<style>
+@font-face { font-family: "Geist"; src: url("fonts/geist-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Geist"; src: url("fonts/geist-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Geist"; src: url("fonts/geist-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+:root {
+  --canvas: #ffffff; --tint: #f4f6f8; --line: #e4e8ec; --ink: #1a2633; --mute: #5a6876; --faint: #8b97a3;
+  --sky: #0573ae; --sky-soft: #e8f3fa;
+  --bad: #c2362f; --warn: #b26b00; --good: #1e7f4f; --neutral: #6b7785;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Geist", system-ui, sans-serif; color: var(--ink); background: var(--canvas); font-size: 14px; line-height: 1.5;
+  width: 1440px; height: 1024px; font-variant-numeric: tabular-nums; }
+
+.bar { height: 56px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 28px; padding: 0 40px; }
+.logo { font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+.logo i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); position: relative; }
+.logo i::after { content: ""; position: absolute; inset: 3px 3px 3px 7px; background: var(--sky); border-radius: 0 6px 6px 0; }
+.bar nav { display: flex; gap: 22px; color: var(--mute); }
+.bar nav .on { color: var(--ink); font-weight: 500; }
+.bar .grow { flex: 1; }
+.find { color: var(--faint); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; width: 260px; display: flex; justify-content: space-between; }
+.find kbd { font-family: inherit; font-size: 11.5px; color: var(--mute); }
+.who { font-size: 13px; color: var(--mute); }
+.who b { color: var(--ink); font-weight: 500; }
+
+.wrap { width: 1180px; margin: 0 auto; padding: 34px 0 0; display: grid; grid-template-columns: 1fr 300px; gap: 56px; }
+.asof { color: var(--mute); font-size: 13px; margin-bottom: 10px; }
+h1 { font-size: 27px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em; max-width: 30ch; }
+.sub { color: var(--mute); font-size: 15px; margin-top: 8px; max-width: 62ch; }
+
+.pri { margin-top: 30px; }
+.pri h2 { font-size: 13px; font-weight: 600; color: var(--mute); padding-bottom: 8px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+.pri h2 span { font-weight: 400; color: var(--faint); }
+.item { padding: 16px 0 16px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 26px 1fr auto; gap: 4px 10px; }
+.n { color: var(--faint); font-weight: 500; }
+.item .t { font-weight: 500; font-size: 15px; }
+.item .t .id { color: var(--mute); font-weight: 400; margin-right: 6px; }
+.item .o { text-align: right; color: var(--mute); font-size: 13px; }
+.item .o b { color: var(--ink); font-weight: 500; }
+
+/* evidence chain: the signature element */
+.chain { grid-column: 2 / span 2; display: flex; align-items: stretch; margin-top: 10px; }
+.node { flex: 1; padding: 7px 12px 0 0; border-top: 2px solid var(--c, var(--line)); font-size: 12.5px; }
+.node + .node { margin-left: 6px; }
+.node small { display: block; color: var(--mute); font-size: 11.5px; }
+.node b { font-weight: 500; }
+.node .w { color: var(--c); font-weight: 500; }
+
+.open { grid-column: 2 / span 2; margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 36px; }
+.open h3 { font-size: 12.5px; font-weight: 600; color: var(--mute); margin-bottom: 4px; }
+.open p { font-size: 13.5px; }
+.calc b { font-weight: 600; }
+.go { grid-column: 1 / span 2; display: flex; gap: 10px; }
+.btn { border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; font-weight: 500; font-size: 13.5px; }
+.btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+aside h2 { font-size: 13px; font-weight: 600; color: var(--mute); padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.meter { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; margin: 8px 0 10px; }
+.meter i { display: block; }
+.legend { display: grid; grid-template-columns: 1fr auto; gap: 4px; font-size: 13px; }
+.legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 7px; background: var(--c); }
+.block { margin-bottom: 30px; }
+.big { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+.small { color: var(--mute); font-size: 13px; }
+.disc { font-size: 12px; color: var(--faint); border-top: 1px solid var(--line); padding-top: 12px; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="logo"><i></i>DRCI</div>
+  <nav><span class="on">Today</span><span>Assurance</span><span>Domains</span><span>Remediation</span><span>Reports</span><span>Audit trail</span></nav>
+  <div class="grow"></div>
+  <div class="find">Search everything <kbd>Ctrl K</kbd></div>
+  <div class="who">Viewing as <b>Compliance Officer</b> (demo role)</div>
+</header>
+
+<div class="wrap">
+  <main>
+    <div class="asof">Assessment of record, 14 December 2026. Synthetic data for a fictional Luxembourg management company.</div>
+    <h1>Three key controls have failed, holding nine requirements at Not met.</h1>
+    <p class="sub">19 evidence items are missing or out of date, and 8 requirements cannot be concluded because none of their controls has been demonstrated.</p>
+
+    <section class="pri">
+      <h2>Priorities<span>ordered by consequence, then due date</span></h2>
+
+      <div class="item">
+        <span class="n">1</span>
+        <div class="t"><span class="id">CTL-IAM-03</span>Privileged access management</div>
+        <div class="o">Owner <b>CISO</b>, due <b>12 Feb 2027</b></div>
+        <div class="chain">
+          <div class="node" style="--c: var(--bad)"><small>Requirements</small><span class="w">3 Not met</span><br><b>DORA 9(4)(c) and 2 more</b></div>
+          <div class="node" style="--c: var(--bad)"><small>Control</small><span class="w">Ineffective</span><br><b>Key control</b></div>
+          <div class="node" style="--c: var(--bad)"><small>Test, 12 Nov 2026</small><span class="w">Failed</span><br><b>7 standing privileged assignments</b></div>
+          <div class="node" style="--c: var(--good)"><small>Evidence EVD-016</small><span class="w">Available</span><br><b>1.1 of 3 months used</b></div>
+          <div class="node" style="--c: var(--warn)"><small>Action RA-008</small><span class="w">Open, P1</span><br><b>Retest after PIM rollout</b></div>
+        </div>
+        <div class="open">
+          <div><h3>Why</h3><p>The test found 2 standing Global Administrator accounts and 5 permanent Azure Owner assignments. As a key control, it triggers the CRITICAL_CONTROL gate: every mapped requirement is Not met.</p></div>
+          <div><h3>How it was calculated</h3><p class="calc">Implementation <b>0.5</b> × design <b>0.6</b> × operating <b>0.0</b> = <b>0.00</b> on all three bases. Conclusion basis: demonstrated, with sufficient current evidence.</p></div>
+          <div class="go"><span class="btn primary">Open RA-008</span><span class="btn">See evidence</span><span class="btn">Affected requirements</span></div>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="n">2</span>
+        <div class="t"><span class="id">CTL-TPR-03</span>DORA Article 30 contractual provisions</div>
+        <div class="o">Owner <b>Head of Legal</b>, due <b>12 Feb 2027</b></div>
+        <div class="chain">
+          <div class="node" style="--c: var(--bad)"><small>Requirements</small><span class="w">4 Not met</span></div>
+          <div class="node" style="--c: var(--bad)"><small>Control</small><span class="w">Ineffective</span></div>
+          <div class="node" style="--c: var(--warn)"><small>Test, 1 Aug 2026</small><span class="w">Effective with exceptions</span></div>
+          <div class="node" style="--c: var(--good)"><small>Evidence EVD-044</small><span class="w">Available</span></div>
+          <div class="node" style="--c: var(--warn)"><small>Action RA-012</small><span class="w">Open, P1</span></div>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="n">3</span>
+        <div class="t"><span class="id">CTL-TPR-05</span>ICT concentration risk assessment</div>
+        <div class="o">Owner <b>CRO</b>, due <b>12 Feb 2027</b></div>
+        <div class="chain">
+          <div class="node" style="--c: var(--bad)"><small>Requirements</small><span class="w">2 Not met</span></div>
+          <div class="node" style="--c: var(--bad)"><small>Control</small><span class="w">Ineffective</span></div>
+          <div class="node" style="--c: var(--neutral)"><small>Test</small><span class="w">Not tested</span></div>
+          <div class="node" style="--c: var(--bad)"><small>Evidence EVD-047</small><span class="w">Missing</span></div>
+          <div class="node" style="--c: var(--warn)"><small>Action RA-013</small><span class="w">Open, P1</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside>
+    <div class="block">
+      <h2>Evidence health</h2>
+      <div class="big">39 of 58</div>
+      <div class="small">evidence items are current</div>
+      <div class="meter"><i style="flex:39;background:var(--good)"></i><i style="flex:13;background:var(--warn)"></i><i style="flex:6;background:var(--bad)"></i></div>
+      <div class="legend">
+        <span style="--c:var(--good)">Available</span><b>39</b>
+        <span style="--c:var(--warn)">Outdated</span><b>13</b>
+        <span style="--c:var(--bad)">Missing</span><b>6</b>
+      </div>
+    </div>
+    <div class="block">
+      <h2>Cannot be concluded</h2>
+      <div class="big">8</div>
+      <div class="small">requirements have no demonstrated control (NO_ASSURANCE gate). Plan tests before the next assessment.</div>
+    </div>
+    <div class="block">
+      <h2>Risks above appetite</h2>
+      <div class="big">10 of 20</div>
+      <div class="small">all within tolerance on the demonstrated basis</div>
+    </div>
+    <p class="disc">Independent, AI-assisted portfolio project by Hamid Asadi. All data is synthetic. Not legal advice.</p>
+  </aside>
+</div>
+</body>
+</html>
