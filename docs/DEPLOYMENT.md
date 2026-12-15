@@ -63,7 +63,7 @@ The workflow runs on GitHub on every push to `main` and on every pull request. I
 
 ## 4. Low-cost demonstration hosting
 
-The offline dashboard (synthetic data) is published on GitHub Pages at <https://haasadiii.github.io/RegTech/> by `.github/workflows/pages.yml`. To host the full interactive application, these are suitable low-cost options:
+The offline dashboard (synthetic data) is published on GitHub Pages at <https://haasadiii.github.io/RegTech/> by `.github/workflows/pages.yml`. The full interactive application runs on Streamlit Community Cloud at <https://regtech-rgsfprpkryaxwvwgpazcbg.streamlit.app/>, in per-session mode. To host it elsewhere, these are suitable low-cost options:
 
 | Option | Notes |
 |---|---|
