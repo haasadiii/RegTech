@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DRCI concept A: Workbench</title>
+<!-- Static design concept for decision D-01. Not application code. All records are synthetic DRCI engine output (assessment of 14 Dec 2026). -->
+<style>
+@font-face { font-family: "Plex"; src: url("../../../app/static/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../../../app/static/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Plex"; src: url("../../../app/static/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+:root {
+  --rail: #0f2236; --rail-ink: #c9d6e3; --rail-mute: #7f94aa; --rail-active: #1b3653;
+  --canvas: #ffffff; --tint: #f5f7f9; --line: #e3e8ee; --ink: #17212b; --mute: #5b6b7b; --faint: #8795a4;
+  --navy: #0d4f8b; --sel: #eef3f8;
+  --bad: #c2362f; --warn: #b26b00; --good: #1e7f4f; --neutral: #6b7785;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Plex", system-ui, sans-serif; color: var(--ink); background: var(--canvas); font-size: 13.5px; line-height: 1.45;
+  width: 1440px; height: 1024px; display: grid; grid-template-columns: 224px 1fr; font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration: none; }
+
+/* rail */
+.rail { background: var(--rail); color: var(--rail-ink); padding: 20px 14px; display: flex; flex-direction: column; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #e8eef4; font-size: 15px; padding: 0 6px; }
+.brand i { width: 22px; height: 22px; border-radius: 5px; background: #8cc4f5; position: relative; }
+.brand i::before, .brand i::after { content: ""; position: absolute; left: 5px; height: 2.6px; border-radius: 2px; background: var(--rail); }
+.brand i::before { top: 6px; width: 12px; box-shadow: 0 5px 0 var(--rail); }
+.brand i::after { top: 16px; width: 6.6px; }
+.role { background: var(--rail-active); border-radius: 6px; padding: 9px 10px; font-size: 12.5px; }
+.role b { display: block; color: #fff; font-weight: 500; font-size: 13.5px; }
+.role span { color: var(--rail-mute); }
+.nav { display: flex; flex-direction: column; gap: 1px; }
+.nav a { padding: 6px 10px; border-radius: 5px; display: flex; justify-content: space-between; }
+.nav a.on { background: var(--rail-active); color: #fff; font-weight: 500; }
+.nav a em { font-style: normal; color: var(--rail-mute); font-size: 12px; }
+.nav .sep { height: 1px; background: #22405e; margin: 8px 6px; }
+.rail .foot { margin-top: auto; font-size: 11.5px; color: var(--rail-mute); padding: 0 6px; line-height: 1.5; }
+
+/* main */
+.main { display: grid; grid-template-rows: auto auto 1fr; min-width: 0; }
+.top { display: flex; align-items: center; gap: 16px; padding: 18px 28px 14px; border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+.top p { color: var(--mute); font-size: 13px; }
+.top .grow { flex: 1; }
+.search { width: 300px; border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; color: var(--faint); display: flex; justify-content: space-between; background: var(--tint); }
+.search kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; background: #fff; color: var(--mute); }
+.btn { border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; font-weight: 500; background: #fff; }
+.btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.tabs { display: flex; gap: 22px; padding: 0 28px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--mute); }
+.tabs span { padding: 10px 0; }
+.tabs span.on { color: var(--ink); font-weight: 500; box-shadow: inset 0 -2px 0 var(--navy); }
+.tabs b { font-weight: 500; color: var(--faint); margin-left: 4px; }
+
+.split { display: grid; grid-template-columns: 520px 1fr; min-height: 0; }
+.list { border-right: 1px solid var(--line); overflow: hidden; }
+.group { padding: 14px 28px 6px; font-size: 12px; color: var(--mute); display: flex; justify-content: space-between; }
+.group b { color: var(--ink); font-weight: 600; font-size: 12.5px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 28px 10px 26px; border-left: 2px solid transparent; border-bottom: 1px solid #f0f3f6; }
+.row.sel { background: var(--sel); border-left-color: var(--navy); }
+.row .t { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .id { color: var(--mute); font-weight: 400; margin-right: 6px; }
+.row .meta { grid-column: 1; color: var(--mute); font-size: 12.5px; }
+.row .when { grid-row: 1 / span 2; grid-column: 2; text-align: right; font-size: 12.5px; color: var(--mute); align-self: center; }
+.row .when b { display: block; color: var(--ink); font-weight: 500; }
+.st { display: inline-flex; align-items: center; gap: 5px; font-weight: 500; }
+.st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); } .neutral { color: var(--neutral); }
+.more { padding: 9px 28px; color: var(--navy); font-weight: 500; font-size: 12.5px; }
+
+/* detail */
+.detail { padding: 22px 32px; overflow: hidden; }
+.dhead .id { color: var(--mute); font-size: 12.5px; }
+.dhead h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin: 2px 0 8px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--mute); font-size: 12.5px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.facts b { color: var(--ink); font-weight: 500; }
+.sec { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.sec h3 { font-size: 12.5px; font-weight: 600; color: var(--mute); margin-bottom: 7px; }
+.sec p { max-width: 74ch; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 5px 16px; }
+.kv .r { color: var(--mute); font-size: 12.5px; }
+.ev { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 14px; align-items: baseline; }
+.ev .loc { grid-column: 2 / span 2; color: var(--mute); font-size: 12.5px; }
+.calc { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
+.calc span { color: var(--mute); font-size: 12.5px; }
+.calc b { font-weight: 600; }
+.actions { display: flex; gap: 8px; margin-top: 10px; }
+.note { font-size: 12px; color: var(--faint); margin-top: 8px; }
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="brand"><i></i>RegTech DRCI</div>
+  <div class="role"><b>Compliance Officer</b><span>Demo role, not a login</span></div>
+  <nav class="nav">
+    <a class="on" href="#">My work <em>30</em></a>
+    <a href="#">Overview</a>
+    <a href="#">Dashboard</a>
+    <div class="sep"></div>
+    <a href="#">Requirements</a>
+    <a href="#">Controls</a>
+    <a href="#">Evidence</a>
+    <a href="#">Risks</a>
+    <a href="#">Third parties</a>
+    <a href="#">AI systems</a>
+    <div class="sep"></div>
+    <a href="#">Remediation</a>
+    <a href="#">Reports</a>
+    <a href="#">Audit trail</a>
+  </nav>
+  <div class="foot">Assessment of record: 14 Dec 2026<br>Synthetic data for a fictional Luxembourg ManCo</div>
+</aside>
+
+<main class="main">
+  <header class="top">
+    <div>
+      <h1>My work</h1>
+      <p>Ordered by consequence: failed key controls first, then missing evidence, then due dates.</p>
+    </div>
+    <div class="grow"></div>
+    <div class="search">Search controls, evidence, articles <kbd>Ctrl K</kbd></div>
+    <span class="btn">Export</span>
+  </header>
+  <div class="tabs">
+    <span class="on">All<b>30</b></span><span>Key controls failed<b>3</b></span><span>Evidence missing or outdated<b>19</b></span><span>Unable to conclude<b>8</b></span><span>Unassigned<b>0</b></span>
+  </div>
+
+  <div class="split">
+    <section class="list">
+      <div class="group"><b>Key controls failed</b><span>3 controls, 9 requirements at Not met</span></div>
+      <div class="row sel">
+        <div class="t"><span class="id">CTL-IAM-03</span>Privileged access management (just-in-time admin)</div>
+        <div class="meta"><span class="st bad">Ineffective</span>&nbsp;&nbsp;3 requirements Not met&nbsp;&nbsp;CISO</div>
+        <div class="when"><b>12 Feb</b>RA-008</div>
+      </div>
+      <div class="row">
+        <div class="t"><span class="id">CTL-TPR-03</span>DORA Article 30 contractual provisions</div>
+        <div class="meta"><span class="st bad">Ineffective</span>&nbsp;&nbsp;4 requirements Not met&nbsp;&nbsp;Head of Legal</div>
+        <div class="when"><b>12 Feb</b>RA-012</div>
+      </div>
+      <div class="row">
+        <div class="t"><span class="id">CTL-TPR-05</span>ICT concentration risk assessment</div>
+        <div class="meta"><span class="st bad">Ineffective</span>&nbsp;&nbsp;2 requirements Not met&nbsp;&nbsp;CRO</div>
+        <div class="when"><b>12 Feb</b>RA-013</div>
+      </div>
+
+      <div class="group"><b>Evidence missing or outdated</b><span>19 items</span></div>
+      <div class="row">
+        <div class="t"><span class="id">EVD-005</span>Quarterly KRI dashboard to Board</div>
+        <div class="meta"><span class="st bad">Missing</span>&nbsp;&nbsp;for CTL-GOV-03&nbsp;&nbsp;CRO</div>
+        <div class="when"><b>Request</b>no due date</div>
+      </div>
+      <div class="row">
+        <div class="t"><span class="id">EVD-004</span>Digital operational resilience strategy 2025–2027</div>
+        <div class="meta"><span class="st warn">Outdated</span>&nbsp;&nbsp;20.8 months old, valid for 13&nbsp;&nbsp;CRO</div>
+        <div class="when"><b>Refresh</b>no due date</div>
+      </div>
+      <div class="row">
+        <div class="t"><span class="id">EVD-010</span>Data classification standard</div>
+        <div class="meta"><span class="st warn">Outdated</span>&nbsp;&nbsp;21.9 months old, valid for 7&nbsp;&nbsp;CISO</div>
+        <div class="when"><b>Refresh</b>no due date</div>
+      </div>
+      <div class="row">
+        <div class="t"><span class="id">EVD-011</span>Sensitivity-label coverage report</div>
+        <div class="meta"><span class="st bad">Missing</span>&nbsp;&nbsp;for CTL-AST-02&nbsp;&nbsp;CISO</div>
+        <div class="when"><b>Request</b>no due date</div>
+      </div>
+      <div class="row">
+        <div class="t"><span class="id">EVD-022</span>Microsoft 365 security baseline</div>
+        <div class="meta"><span class="st bad">Missing</span>&nbsp;&nbsp;for CTL-SEC-04&nbsp;&nbsp;CISO</div>
+        <div class="when"><b>Request</b>no due date</div>
+      </div>
+      <div class="more">Show 14 more evidence items</div>
+
+      <div class="group"><b>Unable to conclude</b><span>8 requirements</span></div>
+      <div class="row">
+        <div class="t">No demonstrated control (NO_ASSURANCE gate)</div>
+        <div class="meta"><span class="st neutral">Unable to conclude</span>&nbsp;&nbsp;8 requirements in 4 frameworks</div>
+        <div class="when"><b>Plan tests</b></div>
+      </div>
+    </section>
+
+    <section class="detail">
+      <div class="dhead">
+        <div class="id">Control CTL-IAM-03</div>
+        <h2>Privileged access management (just-in-time admin)</h2>
+      </div>
+      <div class="facts">
+        <span class="st bad">Ineffective</span><span><b>Key control</b></span><span>Identity &amp; access</span><span>Owner <b>CISO</b></span><span>Last tested <b>12 Nov 2026</b></span>
+      </div>
+
+      <div class="sec">
+        <h3>Why it is failing</h3>
+        <p>The operating test on 12 Nov 2026 found 2 standing Global Administrator accounts and 5 permanent Azure Owner assignments. Because this is a key control, the CRITICAL_CONTROL gate sets every requirement it maps to as Not met, whatever the other controls score.</p>
+      </div>
+
+      <div class="sec">
+        <h3>What it affects</h3>
+        <div class="kv">
+          <span>DORA Art. 9(4)(c), least-privilege access management</span><span class="st bad">Not met</span>
+          <span>NIST CSF PR.AA-05, least privilege and separation of duties</span><span class="st bad">Not met</span>
+          <span>ISO/IEC 27001 Annex A 8.2, privileged access</span><span class="st bad">Not met</span>
+          <span>Risk R-15, misuse of standing privileged access <span class="r">residual 6.5, appetite 4</span></span><span class="st warn">Above appetite</span>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3>Evidence</h3>
+        <div class="ev">
+          <b>EVD-016</b><span>Privileged role assignment report, configuration export, dated 12 Nov 2026</span><span class="st good">Available</span>
+          <span class="loc">1.1 of 3 months of validity used. GRC://it/pim-roles-2026-11.csv</span>
+        </div>
+        <div class="note">Conclusion basis: Demonstrated. Tested, with sufficient current evidence.</div>
+      </div>
+
+      <div class="sec">
+        <h3>How the score was calculated</h3>
+        <div class="calc"><span>Implementation</span><b>0.5</b><span>× Design</span><b>0.6</b><span>× Operating</span><b>0.0</b><span>=</span><b>0.00</b></div>
+        <div class="note">Same result on the demonstrated, prudent and asserted bases. Factors from config/methodology.yaml.</div>
+      </div>
+
+      <div class="sec" style="border-bottom:0">
+        <h3>Next action</h3>
+        <p><b>RA-008</b> Remediate privileged access management. P1, open, due 12 Feb 2027. Owner CISO, accountable COO.</p>
+        <p class="note" style="font-size:12.5px;color:var(--mute)">Closure needs a PIM export with zero standing privileged assignments, a SIEM alert rule with a test alert, and an independent retest.</p>
+        <div class="actions"><span class="btn primary">Open RA-008</span><span class="btn">Request evidence</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
