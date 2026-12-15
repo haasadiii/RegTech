@@ -28,3 +28,11 @@ testpaths = ["tests"]
 pythonpath = ["src", "app"]
 addopts = "-p no:cacheprovider"
 filterwarnings = ["ignore:Using `httpx` with `starlette.testclient` is deprecated"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E9", "F"]
+ignore = ["F841"]  # one unused local in the V2 executive report; kept as is

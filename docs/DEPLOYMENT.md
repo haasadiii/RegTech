@@ -59,17 +59,29 @@ docker run --rm -p 8000:8000 regtech-drci-v3:3.0.0 api --host 0.0.0.0    # API
 - bandit, pip-audit and the secret scan;
 - a Docker build with a health-endpoint smoke test.
 
-**It has not been executed on GitHub** for this release, because nothing was pushed.
+The workflow runs on GitHub on every push to `main` and on every pull request. It also checks linting and formatting with ruff.
 
-## 4. Low-cost demonstration hosting (options only, nothing deployed)
+## 4. Low-cost demonstration hosting
 
-No public deployment exists. If the author decides to publish a demo, these are suitable low-cost options:
+The offline dashboard (synthetic data) is published on GitHub Pages at <https://haasadiii.github.io/RegTech/> by `.github/workflows/pages.yml`. To host the full interactive application, these are suitable low-cost options:
 
 | Option | Notes |
 |---|---|
 | Streamlit Community Cloud | Free tier, deploys from a public GitHub repository. Set `REGTECH_WORKSPACE_MODE=per_session` as a secret/env setting. `requirements.txt` is used. |
 | Hugging Face Spaces (Docker) | The free CPU tier can run the Dockerfile as is (port 8501). |
 | Any container host (Fly.io, Render, Azure Container Apps, Cloud Run) | Use the Docker image. Configure scale-to-zero to avoid cost and keep per-session workspaces. |
+
+### Streamlit Community Cloud
+
+The app adds `src/` to the import path itself, so no `PYTHONPATH` is needed.
+
+1. Sign in at <https://share.streamlit.io> with your GitHub account and choose **Create app**, then **Deploy a public app from GitHub**.
+2. Repository `haasadiii/RegTech`, branch `main`, main file path `app/streamlit_app.py`.
+3. Under **Advanced settings**, choose Python 3.13 and add this line to **Secrets**:
+   ```toml
+   REGTECH_WORKSPACE_MODE = "per_session"
+   ```
+4. Deploy. Dependencies come from `requirements.txt`.
 
 Before publishing:
 1. Keep per-session mode on.

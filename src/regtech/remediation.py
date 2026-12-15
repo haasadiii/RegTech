@@ -127,7 +127,9 @@ ACCOUNTABLE = {
 }
 
 
-def _priority(ca: ControlAssessment, gate_reqs: list[str], above_appetite_primary: list[str], deficient: bool) -> tuple[str, str]:
+def _priority(
+    ca: ControlAssessment, gate_reqs: list[str], above_appetite_primary: list[str], deficient: bool
+) -> tuple[str, str]:
     if ca.key_control_failed:
         return "P1", "Key control failed"
     if gate_reqs:
@@ -136,15 +138,18 @@ def _priority(ca: ControlAssessment, gate_reqs: list[str], above_appetite_primar
         return "P1", "Deficient primary control for risk(s) above appetite: " + ", ".join(above_appetite_primary)
     if deficient:
         return "P2", f"Control assessed {ca.assessed_effectiveness}"
-    if ca.key_control and (not ca.tested or ca.control.operating_effectiveness != "Effective" or not ca.evidence_sufficient):
+    if ca.key_control and (
+        not ca.tested or ca.control.operating_effectiveness != "Effective" or not ca.evidence_sufficient
+    ):
         return "P2", "Key control not demonstrated, with exceptions or with insufficient evidence"
     if not ca.tested:
         return "P2", "Operating effectiveness not demonstrated"
     return "P3", "Test exceptions or evidence refresh on a non-key control"
 
 
-def build_actions(ds: Dataset, cas: dict[str, ControlAssessment], ras: list, risk_assessments: list, gaps: list[dict],
-                  plans: dict) -> list[Action]:
+def build_actions(
+    ds: Dataset, cas: dict[str, ControlAssessment], ras: list, risk_assessments: list, gaps: list[dict], plans: dict
+) -> list[Action]:
     m = ds.methodology["remediation"]
     gaps_by_control: dict[str, list[str]] = {}
     for g in gaps:
@@ -162,18 +167,26 @@ def build_actions(ds: Dataset, cas: dict[str, ControlAssessment], ras: list, ris
         ca = cas[cid]
         c = ca.control
         reqs = sorted(r.id for r in ds.requirements if cid in r.controls)
-        gate_reqs = sorted(ra.req.id for ra in ras if "CRITICAL_CONTROL" in ra.gates and cid in ra.req.controls and ca.key_control_failed)
+        gate_reqs = sorted(
+            ra.req.id
+            for ra in ras
+            if "CRITICAL_CONTROL" in ra.gates and cid in ra.req.controls and ca.key_control_failed
+        )
         risks = sorted(rk.id for rk in ds.risks if any(l.control_id == cid for l in rk.controls))
         above_primary = sorted(
-            rk.id for rk in ds.risks
-            if status[rk.id] != "Within appetite" and any(l.control_id == cid and l.relevance == "primary" for l in rk.controls)
+            rk.id
+            for rk in ds.risks
+            if status[rk.id] != "Within appetite"
+            and any(l.control_id == cid and l.relevance == "primary" for l in rk.controls)
         )
         prio, reason = _priority(ca, gate_reqs, above_primary, ca.deficient)
         plan = plans.get(cid, {})
         steps = list(plan.get("actions", []))
         ev_gaps = [e for e in ca.evidence if e.status != "Available"]
         if ev_gaps:
-            steps.append("Produce or refresh evidence: " + ", ".join(f"{e.evidence.id} ({e.status.lower()})" for e in ev_gaps))
+            steps.append(
+                "Produce or refresh evidence: " + ", ".join(f"{e.evidence.id} ({e.status.lower()})" for e in ev_gaps)
+            )
         if not ca.tested and not any("test" in s.lower() for s in steps):
             steps.append("Perform an operating-effectiveness test and file the workpaper")
         if c.operating_effectiveness == "Effective with exceptions" and cid not in plans:
@@ -182,7 +195,7 @@ def build_actions(ds: Dataset, cas: dict[str, ControlAssessment], ras: list, ris
             steps = ["Re-perform the control test and confirm the gap is closed"]
         due = ds.as_of + timedelta(days=m["due_days"][prio])
         retester = m["retester"][prio]
-        if retester == c.owner:          # independence: the owner never retests its own action
+        if retester == c.owner:  # independence: the owner never retests its own action
             retester = "Internal Audit"
         actions.append(
             Action(
@@ -205,7 +218,10 @@ def build_actions(ds: Dataset, cas: dict[str, ControlAssessment], ras: list, ris
                 retester=retester,
                 retest_planned=due + timedelta(days=m["retest_lag_days"]),
                 closure_evidence_required=plan.get(
-                    "closure_evidence", "Refreshed evidence items: " + ", ".join(e.evidence.id for e in ev_gaps) if ev_gaps else "Retest workpaper"
+                    "closure_evidence",
+                    "Refreshed evidence items: " + ", ".join(e.evidence.id for e in ev_gaps)
+                    if ev_gaps
+                    else "Retest workpaper",
                 ),
                 approver=m["approver"][prio],
             )

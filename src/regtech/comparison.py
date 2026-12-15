@@ -21,23 +21,73 @@ from .mapping import GATE_TEXT, LEGAL_CATEGORIES
 V1_EVIDENCE_FACTOR = {"all_available": 1.0, "some_outdated_or_missing": 0.85, "all_missing": 0.6, "none": 0.6}
 
 FEATURES = [
-    ("Compliance conclusion", "Mean control score x evidence factor; thresholds only",
-     "Ordered gates: design gap, critical key-control failure, no assurance, then caps for evidence, testing and deficiency"),
-    ("Outdated / missing evidence", "Reduced the score by 15% — could still be Compliant (e.g. DORA-09-4D)",
-     "Evidence gate: cannot be Compliant/Aligned; Unable to conclude if no current evidence at all"),
-    ("Failed key control", "Averaged with other controls", "Critical-control gate: Non-compliant regardless of average"),
-    ("Untested controls", "Half credit (0.5) everywhere", "No credit on the headline basis; Unable to conclude when nothing is demonstrated"),
-    ("Control dimensions", "One score and rating", "Maturity (0-5), assessed effectiveness, evidence sufficiency and three scores kept separate"),
-    ("Conclusion categories", "Compliant / Partially / Non-compliant", "Adds 'Unable to conclude'; records score-only status and gates triggered"),
-    ("Residual risk basis", "Prudent (untested = 0.5)", "Demonstrated (untested = 0) headline; prudent and asserted shown as sensitivity"),
+    (
+        "Compliance conclusion",
+        "Mean control score x evidence factor; thresholds only",
+        "Ordered gates: design gap, critical key-control failure, no assurance, then caps for evidence, testing and deficiency",
+    ),
+    (
+        "Outdated / missing evidence",
+        "Reduced the score by 15% — could still be Compliant (e.g. DORA-09-4D)",
+        "Evidence gate: cannot be Compliant/Aligned; Unable to conclude if no current evidence at all",
+    ),
+    (
+        "Failed key control",
+        "Averaged with other controls",
+        "Critical-control gate: Non-compliant regardless of average",
+    ),
+    (
+        "Untested controls",
+        "Half credit (0.5) everywhere",
+        "No credit on the headline basis; Unable to conclude when nothing is demonstrated",
+    ),
+    (
+        "Control dimensions",
+        "One score and rating",
+        "Maturity (0-5), assessed effectiveness, evidence sufficiency and three scores kept separate",
+    ),
+    (
+        "Conclusion categories",
+        "Compliant / Partially / Non-compliant",
+        "Adds 'Unable to conclude'; records score-only status and gates triggered",
+    ),
+    (
+        "Residual risk basis",
+        "Prudent (untested = 0.5)",
+        "Demonstrated (untested = 0) headline; prudent and asserted shown as sensitivity",
+    ),
     ("Sensitivity analysis", "None", "Untested-credit sweep 0-1 and per-control testing priorities"),
-    ("Remediation", "Gap register only", "Tracker with root cause, action plan, owner, due date, independent retest, closure evidence and approval workflow"),
-    ("Third-party risk", "Register fields only", "Tiering, assurance scoring, technology due diligence, RFI bank (28 questions), RFP evaluation matrix"),
-    ("Policies", "None", "5 generated documents: information security, access control, incident response, AI governance, awareness"),
+    (
+        "Remediation",
+        "Gap register only",
+        "Tracker with root cause, action plan, owner, due date, independent retest, closure evidence and approval workflow",
+    ),
+    (
+        "Third-party risk",
+        "Register fields only",
+        "Tiering, assurance scoring, technology due diligence, RFI bank (28 questions), RFP evaluation matrix",
+    ),
+    (
+        "Policies",
+        "None",
+        "5 generated documents: information security, access control, incident response, AI governance, awareness",
+    ),
     ("Data store", "CSV / JSON", "Adds a SQLite database and 11 standalone SQL queries incl. reconciliation checks"),
-    ("Excel workpapers", "Values only", "Formula-driven controls, evidence, requirements, risk and RFP sheets with engine reconciliation checks"),
-    ("Reference verification", "Source register", "Per-reference verification status and a register of 10 unresolved / resolved interpretations"),
-    ("Automated tests", "46", "Expanded suite: gates, missing/outdated evidence, key-control failure, conditional applicability, residual bases, remediation workflow, SQL, Excel recalculation, V1 regression"),
+    (
+        "Excel workpapers",
+        "Values only",
+        "Formula-driven controls, evidence, requirements, risk and RFP sheets with engine reconciliation checks",
+    ),
+    (
+        "Reference verification",
+        "Source register",
+        "Per-reference verification status and a register of 10 unresolved / resolved interpretations",
+    ),
+    (
+        "Automated tests",
+        "46",
+        "Expanded suite: gates, missing/outdated evidence, key-control failure, conditional applicability, residual bases, remediation workflow, SQL, Excel recalculation, V1 regression",
+    ),
 ]
 
 
@@ -58,13 +108,27 @@ def v1_requirement(ra, cas, ds) -> tuple[str, float | None]:
         f = V1_EVIDENCE_FACTOR["some_outdated_or_missing"]
     score = round(mean(ca.scores["prudent"] for ca in mapped) * f, 3)
     t = m["thresholds"]
-    status = labels["met"] if score >= t["fully_met"] else labels["partial"] if score >= t["partially_met"] else labels["not_met"]
+    status = (
+        labels["met"]
+        if score >= t["fully_met"]
+        else labels["partial"]
+        if score >= t["partially_met"]
+        else labels["not_met"]
+    )
     return status, score
 
 
 def _rank(status: str) -> int:
-    return {"Compliant": 3, "Aligned": 3, "Partially compliant": 2, "Partially aligned": 2, "Unable to conclude": 1,
-            "Non-compliant": 0, "Not aligned": 0, "Not applicable": -1}[status]
+    return {
+        "Compliant": 3,
+        "Aligned": 3,
+        "Partially compliant": 2,
+        "Partially aligned": 2,
+        "Unable to conclude": 1,
+        "Non-compliant": 0,
+        "Not aligned": 0,
+        "Not applicable": -1,
+    }[status]
 
 
 def requirement_comparison(res) -> list[dict]:
@@ -90,9 +154,13 @@ def requirement_comparison(res) -> list[dict]:
                 "V2 demonstrated score": ra.compliance_score,
                 "V2 gates": "; ".join(ra.gates),
                 "Change": change,
-                "Why": ("; ".join(GATE_TEXT[g] for g in ra.gates) if ra.gates
-                        else "Demonstrated-score basis: untested controls earn no credit")
-                if change != "Unchanged" else "",
+                "Why": (
+                    "; ".join(GATE_TEXT[g] for g in ra.gates)
+                    if ra.gates
+                    else "Demonstrated-score basis: untested controls earn no credit"
+                )
+                if change != "Unchanged"
+                else "",
             }
         )
     return rows
@@ -103,7 +171,13 @@ def risk_comparison(res) -> list[dict]:
     for ra in sorted(res.risks, key=lambda r: r.risk.id):
         app = (ra.appetite, ra.tolerance)
         v1 = ra.residual_by_basis["prudent"]
-        v1_status = "Within appetite" if v1 <= app[0] else "Above appetite (within tolerance)" if v1 <= app[1] else "Outside tolerance"
+        v1_status = (
+            "Within appetite"
+            if v1 <= app[0]
+            else "Above appetite (within tolerance)"
+            if v1 <= app[1]
+            else "Outside tolerance"
+        )
         rows.append(
             {
                 "Risk ID": ra.risk.id,
@@ -136,8 +210,7 @@ def summary(res) -> dict:
         "v2_risks_above_appetite": sum(1 for r in rk if r["V2 status"] != "Within appetite"),
         "risks_status_changed": sum(1 for r in rk if r["Change"] != "Unchanged"),
         "reviewer_cases": {
-            rid: next(r for r in req if r["Requirement ID"] == rid)
-            for rid in ("DORA-09-4D", "GDPR-32", "ISO-A.8.24")
+            rid: next(r for r in req if r["Requirement ID"] == rid) for rid in ("DORA-09-4D", "GDPR-32", "ISO-A.8.24")
         },
     }
 
@@ -157,7 +230,9 @@ def comparison_markdown(res, n_tests: int | None = None) -> str:
         "|---|---|---|---|---|",
     ]
     for rid, r in s["reviewer_cases"].items():
-        lines.append(f"| {rid} | {r['V1 status']} ({r['V1 score']}) | {r['V2 conclusion']} | {r['V2 gates']} | {r['Why']} |")
+        lines.append(
+            f"| {rid} | {r['V1 status']} ({r['V1 score']}) | {r['V2 conclusion']} | {r['V2 gates']} | {r['Why']} |"
+        )
     lines += [
         "",
         "## Headline numbers",
@@ -178,12 +253,32 @@ def comparison_markdown(res, n_tests: int | None = None) -> str:
         if area == "Automated tests" and n_tests:
             v2 = str(n_tests)
         lines.append(f"| {area} | {v1} | {v2} |")
-    lines += ["", "## Requirement conclusions that changed", "", "| Requirement | V1 | V2 | Gates | Change |", "|---|---|---|---|---|"]
+    lines += [
+        "",
+        "## Requirement conclusions that changed",
+        "",
+        "| Requirement | V1 | V2 | Gates | Change |",
+        "|---|---|---|---|---|",
+    ]
     for r in req:
         if r["Change"] != "Unchanged":
-            lines.append(f"| {r['Requirement ID']} | {r['V1 status']} | {r['V2 conclusion']} | {r['V2 gates']} | {r['Change']} |")
-    lines += ["", "## Risk appetite status", "", "| Risk | V1 residual | V1 status | V2 residual | V2 status | If assertions proven |", "|---|---|---|---|---|---|"]
+            lines.append(
+                f"| {r['Requirement ID']} | {r['V1 status']} | {r['V2 conclusion']} | {r['V2 gates']} | {r['Change']} |"
+            )
+    lines += [
+        "",
+        "## Risk appetite status",
+        "",
+        "| Risk | V1 residual | V1 status | V2 residual | V2 status | If assertions proven |",
+        "|---|---|---|---|---|---|",
+    ]
     for r in rk:
-        lines.append(f"| {r['Risk ID']} | {r['V1 residual (prudent)']} | {r['V1 status']} | {r['V2 residual (demonstrated)']} | {r['V2 status']} | {r['V2 residual if assertions proven']} |")
-    lines += ["", "*All organisational data is synthetic. No real control testing, audit assurance or legal compliance is claimed.*", ""]
+        lines.append(
+            f"| {r['Risk ID']} | {r['V1 residual (prudent)']} | {r['V1 status']} | {r['V2 residual (demonstrated)']} | {r['V2 status']} | {r['V2 residual if assertions proven']} |"
+        )
+    lines += [
+        "",
+        "*All organisational data is synthetic. No real control testing, audit assurance or legal compliance is claimed.*",
+        "",
+    ]
     return "\n".join(lines)

@@ -3,6 +3,7 @@
 Needs `pip install markdown playwright` and a Chromium/Chrome browser.
 Usage: python scripts/render_docs.py [--chrome /usr/bin/google-chrome]
 """
+
 import argparse
 from pathlib import Path
 
@@ -32,6 +33,7 @@ def render(md_path: Path, pdf_path: Path, chrome: str | None) -> int:
         page.pdf(path=str(pdf_path), format="A4", print_background=True, prefer_css_page_size=True)
         b.close()
     from pypdf import PdfReader  # noqa: PLC0415
+
     return len(PdfReader(str(pdf_path)).pages)
 
 

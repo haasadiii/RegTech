@@ -49,9 +49,9 @@ class ControlAssessment:
     control: Control
     implementation_factor: float
     design_factor: float
-    operating_factor: Optional[float]      # None when not tested
-    operating_basis: str                    # Demonstrated | Stale test | Not tested
-    scores: dict                            # basis -> 0..1
+    operating_factor: Optional[float]  # None when not tested
+    operating_basis: str  # Demonstrated | Stale test | Not tested
+    scores: dict  # basis -> 0..1
     assessed_effectiveness: str
     maturity_level: int
     maturity_label: str
@@ -163,7 +163,9 @@ def maturity_level(control: Control, basis: str, ev_sufficiency: str) -> int:
     return level
 
 
-def assess_control(control: Control, methodology: dict, evidence: list[EvidenceStatus], as_of: date) -> ControlAssessment:
+def assess_control(
+    control: Control, methodology: dict, evidence: list[EvidenceStatus], as_of: date
+) -> ControlAssessment:
     ce = methodology["control_effectiveness"]
     impl = ce["implementation_factor"][control.implementation_status]
     des = ce["design_factor"][control.design_effectiveness]
@@ -176,7 +178,7 @@ def assess_control(control: Control, methodology: dict, evidence: list[EvidenceS
         if basis == DEMONSTRATED:
             op = tested_factor
         elif basis == STALE and b == "asserted":
-            op = tested_factor               # the last (stale) result is the assertion
+            op = tested_factor  # the last (stale) result is the assertion
         else:
             op = credit[b]
         scores[b] = round(impl * des * op, 4)

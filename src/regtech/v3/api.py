@@ -23,7 +23,7 @@ from typing import Any, Literal, Optional
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import V3_VERSION
@@ -33,14 +33,23 @@ from .platform import SOURCE_CATEGORY, Platform
 from .scenarios import HYPOTHETICAL, TEMPLATES, ScenarioInput, simulate
 from .service import control_decision_trace, control_state
 
-DISCLAIMER = ("Synthetic portfolio data (fictional entity). Not legal advice, not an audit opinion. "
-              "Independent project by Hamid Asadi; no affiliation with any firm or authority.")
-LABEL = {"met": "Met", "partial": "Partially met", "not_met": "Not met", "unable": "Unable to conclude", "na": "Not applicable"}
+DISCLAIMER = (
+    "Synthetic portfolio data (fictional entity). Not legal advice, not an audit opinion. "
+    "Independent project by Hamid Asadi; no affiliation with any firm or authority."
+)
+LABEL = {
+    "met": "Met",
+    "partial": "Partially met",
+    "not_met": "Not met",
+    "unable": "Unable to conclude",
+    "na": "Not applicable",
+}
 
 app = FastAPI(
     title="RegTech DRCI V3 API",
     version=V3_VERSION,
-    description="Read-only analytical endpoints and stateless calculators over the evidence-gated RegTech DRCI engine. " + DISCLAIMER,
+    description="Read-only analytical endpoints and stateless calculators over the evidence-gated RegTech DRCI engine. "
+    + DISCLAIMER,
     contact={"name": "Hamid Asadi (portfolio project)"},
     license_info={"name": "MIT"},
 )
@@ -227,33 +236,72 @@ class AIClassifyOut(BaseModel):
 @app.get("/health", response_model=Health, tags=["meta"])
 def health() -> Health:
     pf = platform()
-    return Health(status="ok", version=V3_VERSION, assessment_date=str(pf.svc.assessment_date), workspace_revision=pf.svc.ws.revision(),
-                  audit_chain_ok=pf.svc.ws.verify_audit_chain()["ok"])
+    return Health(
+        status="ok",
+        version=V3_VERSION,
+        assessment_date=str(pf.svc.assessment_date),
+        workspace_revision=pf.svc.ws.revision(),
+        audit_chain_ok=pf.svc.ws.verify_audit_chain()["ok"],
+    )
 
 
 @app.get("/api/v1/kpis", response_model=list[KPIOut], tags=["dashboard"])
 def kpis() -> list[KPIOut]:
-    return [KPIOut(key=k.key, label=k.label, value=k.value, display=k.display, severity=k.severity, definition=k.help, drill_down_page=k.page)
-            for k in platform().kpis()]
+    return [
+        KPIOut(
+            key=k.key,
+            label=k.label,
+            value=k.value,
+            display=k.display,
+            severity=k.severity,
+            definition=k.help,
+            drill_down_page=k.page,
+        )
+        for k in platform().kpis()
+    ]
 
 
 def _req_out(r, ver) -> dict:
     v = ver.get(r.req.id, {})
-    return dict(id=r.req.id, framework=r.req.framework, reference=r.req.ref, title=r.req.title, source_type=SOURCE_CATEGORY.get(r.category, r.category),
-                applicability=r.req.applicability_status, conclusion=LABEL[r.status_class], gates=list(r.gates),
-                evidence_sufficiency=r.evidence_sufficiency, demonstrated_score=r.compliance_score,
-                verification_status=v.get("Verification status", ""), controls=list(r.req.controls))
+    return dict(
+        id=r.req.id,
+        framework=r.req.framework,
+        reference=r.req.ref,
+        title=r.req.title,
+        source_type=SOURCE_CATEGORY.get(r.category, r.category),
+        applicability=r.req.applicability_status,
+        conclusion=LABEL[r.status_class],
+        gates=list(r.gates),
+        evidence_sufficiency=r.evidence_sufficiency,
+        demonstrated_score=r.compliance_score,
+        verification_status=v.get("Verification status", ""),
+        controls=list(r.req.controls),
+    )
 
 
 @app.get("/api/v1/requirements", response_model=Page, tags=["regulatory"], responses=ERR)
-def requirements(framework: Optional[str] = Query(None, max_length=20, pattern=r"^[A-Z0-9_]+$"),
-                 conclusion: Optional[Literal["Met", "Partially met", "Not met", "Unable to conclude", "Not applicable"]] = None,
-                 q: Optional[str] = Query(None, max_length=100), limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0)) -> Page:
+def requirements(
+    framework: Optional[str] = Query(None, max_length=20, pattern=r"^[A-Z0-9_]+$"),
+    conclusion: Optional[Literal["Met", "Partially met", "Not met", "Unable to conclude", "Not applicable"]] = None,
+    q: Optional[str] = Query(None, max_length=100),
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+) -> Page:
     res = platform().snapshot().result
     ver = {r["Requirement ID"]: r for r in res.reference_register}
-    items = [r for r in res.requirements if (not framework or r.req.framework == framework) and (not conclusion or LABEL[r.status_class] == conclusion)
-             and (not q or q.lower() in f"{r.req.id} {r.req.ref} {r.req.title}".lower())]
-    return Page(total=len(items), limit=limit, offset=offset, items=[RequirementOut(**_req_out(r, ver)) for r in items[offset:offset + limit]])
+    items = [
+        r
+        for r in res.requirements
+        if (not framework or r.req.framework == framework)
+        and (not conclusion or LABEL[r.status_class] == conclusion)
+        and (not q or q.lower() in f"{r.req.id} {r.req.ref} {r.req.title}".lower())
+    ]
+    return Page(
+        total=len(items),
+        limit=limit,
+        offset=offset,
+        items=[RequirementOut(**_req_out(r, ver)) for r in items[offset : offset + limit]],
+    )
 
 
 @app.get("/api/v1/requirements/{req_id}", response_model=RequirementDetail, tags=["regulatory"], responses=ERR)
@@ -264,22 +312,44 @@ def requirement(req_id: str) -> RequirementDetail:
         raise HTTPException(404, f"requirement {req_id[:40]} not found")
     ver = {x["Requirement ID"]: x for x in res.reference_register}
     v = ver.get(r.req.id, {})
-    return RequirementDetail(**_req_out(r, ver), summary=r.req.summary, rationale=r.rationale,
-                             official_quote=v.get("Verbatim quote (official text)", "") or "", source_url=r.req.source_url,
-                             interpretations=[i["ID"] for i in res.interpretations if r.req.id in i["Affects"]])
+    return RequirementDetail(
+        **_req_out(r, ver),
+        summary=r.req.summary,
+        rationale=r.rationale,
+        official_quote=v.get("Verbatim quote (official text)", "") or "",
+        source_url=r.req.source_url,
+        interpretations=[i["ID"] for i in res.interpretations if r.req.id in i["Affects"]],
+    )
 
 
 def _ctl_out(cid, ca) -> dict:
-    return dict(id=cid, name=ca.control.name, domain=ca.control.domain, owner=ca.control.owner, key_control=ca.key_control, state=control_state(ca),
-                tested=ca.tested, evidence_sufficiency=ca.evidence_sufficiency, demonstrated_score=ca.scores["demonstrated"], maturity=ca.maturity_level)
+    return dict(
+        id=cid,
+        name=ca.control.name,
+        domain=ca.control.domain,
+        owner=ca.control.owner,
+        key_control=ca.key_control,
+        state=control_state(ca),
+        tested=ca.tested,
+        evidence_sufficiency=ca.evidence_sufficiency,
+        demonstrated_score=ca.scores["demonstrated"],
+        maturity=ca.maturity_level,
+    )
 
 
 @app.get("/api/v1/controls", response_model=list[ControlOut], tags=["controls"], responses=ERR)
-def controls(state: Optional[Literal["Effective", "Partially effective", "Ineffective", "Not tested", "Insufficient evidence"]] = None,
-             key_only: bool = False) -> list[ControlOut]:
+def controls(
+    state: Optional[
+        Literal["Effective", "Partially effective", "Ineffective", "Not tested", "Insufficient evidence"]
+    ] = None,
+    key_only: bool = False,
+) -> list[ControlOut]:
     res = platform().snapshot().result
-    return [ControlOut(**_ctl_out(cid, ca)) for cid, ca in res.controls.items()
-            if (not state or control_state(ca) == state) and (not key_only or ca.key_control)]
+    return [
+        ControlOut(**_ctl_out(cid, ca))
+        for cid, ca in res.controls.items()
+        if (not state or control_state(ca) == state) and (not key_only or ca.key_control)
+    ]
 
 
 @app.get("/api/v1/controls/{control_id}", response_model=ControlDetail, tags=["controls"], responses=ERR)
@@ -288,17 +358,35 @@ def control(control_id: str) -> ControlDetail:
     ca = res.controls.get(control_id)
     if ca is None:
         raise HTTPException(404, f"control {control_id[:40]} not found")
-    return ControlDetail(**_ctl_out(control_id, ca), decision_trace=control_decision_trace(ca, res.dataset.methodology),
-                         evidence=[{"id": e.evidence.id, "title": e.evidence.title, "date": str(e.evidence.date or ""), "status": e.status}
-                                   for e in ca.evidence])
+    return ControlDetail(
+        **_ctl_out(control_id, ca),
+        decision_trace=control_decision_trace(ca, res.dataset.methodology),
+        evidence=[
+            {"id": e.evidence.id, "title": e.evidence.title, "date": str(e.evidence.date or ""), "status": e.status}
+            for e in ca.evidence
+        ],
+    )
 
 
 @app.get("/api/v1/risks", response_model=list[RiskOut], tags=["risk"])
 def risks() -> list[RiskOut]:
     res = platform().snapshot().result
-    return [RiskOut(id=ra.risk.id, title=ra.risk.title, category=ra.risk.category, inherent=ra.inherent_score, residual_demonstrated=ra.residual_score,
-                    residual_prudent=ra.residual_by_basis["prudent"], residual_asserted=ra.residual_by_basis["asserted"], appetite=ra.appetite,
-                    tolerance=ra.tolerance, appetite_status=ra.appetite_status, calculation_trace=ra.calculation_trace) for ra in res.risks]
+    return [
+        RiskOut(
+            id=ra.risk.id,
+            title=ra.risk.title,
+            category=ra.risk.category,
+            inherent=ra.inherent_score,
+            residual_demonstrated=ra.residual_score,
+            residual_prudent=ra.residual_by_basis["prudent"],
+            residual_asserted=ra.residual_by_basis["asserted"],
+            appetite=ra.appetite,
+            tolerance=ra.tolerance,
+            appetite_status=ra.appetite_status,
+            calculation_trace=ra.calculation_trace,
+        )
+        for ra in res.risks
+    ]
 
 
 @app.get("/api/v1/scenarios/templates", tags=["risk"])
@@ -306,15 +394,32 @@ def scenario_templates() -> dict[str, str]:
     return TEMPLATES
 
 
-@app.post("/api/v1/scenarios/simulate", response_model=ScenarioOut, tags=["risk"], responses=ERR,
-          summary="Hypothetical scenario (never persisted, never changes the assessment)")
+@app.post(
+    "/api/v1/scenarios/simulate",
+    response_model=ScenarioOut,
+    tags=["risk"],
+    responses=ERR,
+    summary="Hypothetical scenario (never persisted, never changes the assessment)",
+)
 def scenario(inp: ScenarioInput) -> ScenarioOut:
     sr = simulate(platform().snapshot().result, inp)
-    return ScenarioOut(label=HYPOTHETICAL, risk_id=sr.risk_id, rows=sr.rows, controls=sr.controls, explanation=sr.explanation, warnings=sr.warnings)
+    return ScenarioOut(
+        label=HYPOTHETICAL,
+        risk_id=sr.risk_id,
+        rows=sr.rows,
+        controls=sr.controls,
+        explanation=sr.explanation,
+        warnings=sr.warnings,
+    )
 
 
-@app.post("/api/v1/dora/incidents/classify", response_model=IncidentClassifyOut, tags=["DORA"], responses=ERR,
-          summary="Classify an ICT incident (RTS (EU) 2024/1772) and compute illustrative report deadlines (RTS (EU) 2025/301)")
+@app.post(
+    "/api/v1/dora/incidents/classify",
+    response_model=IncidentClassifyOut,
+    tags=["DORA"],
+    responses=ERR,
+    summary="Classify an ICT incident (RTS (EU) 2024/1772) and compute illustrative report deadlines (RTS (EU) 2025/301)",
+)
 def incident_classify(body: IncidentClassifyIn) -> IncidentClassifyOut:
     c = classify(body.inputs)
     dl = []
@@ -324,16 +429,29 @@ def incident_classify(body: IncidentClassifyIn) -> IncidentClassifyOut:
         dl.append(gdpr_breach_deadline(body.aware_at))
     for r in dl:
         r["Deadline"] = r["Deadline"].isoformat(timespec="minutes")
-    return IncidentClassifyOut(major=c.major, critical_services=c.critical_services, other_thresholds_met=c.other_thresholds_met,
-                               thresholds={k: {"met": v[0], "detail": v[1]} for k, v in c.thresholds.items()}, explanation=c.explanation,
-                               deadlines=dl, notice=NOT_SUBMITTED)
+    return IncidentClassifyOut(
+        major=c.major,
+        critical_services=c.critical_services,
+        other_thresholds_met=c.other_thresholds_met,
+        thresholds={k: {"met": v[0], "detail": v[1]} for k, v in c.thresholds.items()},
+        explanation=c.explanation,
+        deadlines=dl,
+        notice=NOT_SUBMITTED,
+    )
 
 
-@app.post("/api/v1/ai/classify", response_model=AIClassifyOut, tags=["AI governance"], responses=ERR,
-          summary="Rule-based AI Act screening (not a legal determination)")
+@app.post(
+    "/api/v1/ai/classify",
+    response_model=AIClassifyOut,
+    tags=["AI governance"],
+    responses=ERR,
+    summary="Rule-based AI Act screening (not a legal determination)",
+)
 def ai_classify(body: AIClassifyIn) -> AIClassifyOut:
     c = classify_ai(body.answers, body.role, platform().svc.assessment_date)
-    return AIClassifyOut(category=c.category, high_risk=c.high_risk, steps=c.steps, obligations=c.obligations, flags=c.flags)
+    return AIClassifyOut(
+        category=c.category, high_risk=c.high_risk, steps=c.steps, obligations=c.obligations, flags=c.flags
+    )
 
 
 @app.get("/api/v1/vendors/comparison", tags=["third parties"])
@@ -345,8 +463,18 @@ def vendor_comparison() -> dict:
 def remediation_actions(overdue_only: bool = False) -> list[dict]:
     pf = platform()
     acts = pf.overdue() if overdue_only else pf.actions()
-    return [{"id": a.id, "control": a.control_id, "title": a.title, "priority": a.priority, "owner": a.owner, "status": a.status,
-             "due": a.due.isoformat()} for a in acts]
+    return [
+        {
+            "id": a.id,
+            "control": a.control_id,
+            "title": a.title,
+            "priority": a.priority,
+            "owner": a.owner,
+            "status": a.status,
+            "due": a.due.isoformat(),
+        }
+        for a in acts
+    ]
 
 
 @app.get("/api/v1/verification/register", tags=["regulatory"])

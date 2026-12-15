@@ -72,7 +72,7 @@ def appetite_status(residual: float, appetite: float, tolerance: float) -> str:
 class _Link:
     ca: ControlAssessment
     relevance: str
-    component: str           # likelihood | impact
+    component: str  # likelihood | impact
     override: Optional[float]
     note: str = ""
 
@@ -284,7 +284,9 @@ def assess_risk(risk: Risk, ds: Dataset, cas: dict[str, ControlAssessment]) -> R
         for l in sorted(links, key=lambda x: (x.score(credit, asserted), x.ca.control.id))
         if l.score(credit, asserted) < 0.75
     ][:3]
-    overrides = [f"{l.ca.control.id} set to {l.override:.2f} for this risk: {l.note}" for l in links if l.override is not None]
+    overrides = [
+        f"{l.ca.control.id} set to {l.override:.2f} for this risk: {l.note}" for l in links if l.override is not None
+    ]
 
     trace = (
         f"Basis={basis} (untested credit {credit}). L={L} ({m['likelihood_scale'][L]['label']}); impact dims "
@@ -343,6 +345,7 @@ def assess_risks(ds: Dataset, cas: dict[str, ControlAssessment]) -> list[RiskAss
 
 # --------------------------------------------------------------------------- sensitivity
 
+
 def credit_sweep(ds: Dataset, cas: dict[str, ControlAssessment]) -> list[dict]:
     """Portfolio view of residual risk as credit for untested controls varies."""
     m = ds.methodology
@@ -360,7 +363,9 @@ def credit_sweep(ds: Dataset, cas: dict[str, ControlAssessment]) -> list[dict]:
                 "Total residual": round(sum(r for r, _ in results), 1),
                 "Risks above appetite": sum(1 for _, s in results if s != WITHIN),
                 "Risks outside tolerance": sum(1 for _, s in results if s == OUTSIDE),
-                "Interpretation": {0.0: "Demonstrated (headline)", 0.5: "Prudent (V1)", 1.0: "Asserted"}.get(credit, ""),
+                "Interpretation": {0.0: "Demonstrated (headline)", 0.5: "Prudent (V1)", 1.0: "Asserted"}.get(
+                    credit, ""
+                ),
             }
         )
     return rows
@@ -373,7 +378,7 @@ def testing_priorities(ds: Dataset, cas: dict[str, ControlAssessment]) -> list[d
     basis_credit, _ = _basis_credit(m, m["residual_basis"])
     rows = []
     for cid, ca in cas.items():
-        if ca.tested or ca.scores["asserted"] == 0:   # nothing to prove for a non-implemented control
+        if ca.tested or ca.scores["asserted"] == 0:  # nothing to prove for a non-implemented control
             continue
         affected = [rk for rk in ds.risks if any(l.control_id == cid and l.score_override is None for l in rk.controls)]
         if not affected:
@@ -385,13 +390,14 @@ def testing_priorities(ds: Dataset, cas: dict[str, ControlAssessment]) -> list[d
             base = residual_for(rk, ds, links, basis_credit)["residual"]
             for l in links:
                 if l.ca.control.id == cid:
-                    l.override = ca.scores["asserted"]   # this control proven at its asserted level
+                    l.override = ca.scores["asserted"]  # this control proven at its asserted level
             up = residual_for(rk, ds, links, basis_credit)["residual"]
             delta += base - up
             risk_ids.append(rk.id)
-            if appetite_status(base, app["appetite"], app["tolerance"]) != WITHIN and appetite_status(
-                up, app["appetite"], app["tolerance"]
-            ) == WITHIN:
+            if (
+                appetite_status(base, app["appetite"], app["tolerance"]) != WITHIN
+                and appetite_status(up, app["appetite"], app["tolerance"]) == WITHIN
+            ):
                 moved.append(rk.id)
         rows.append(
             {
@@ -406,8 +412,13 @@ def testing_priorities(ds: Dataset, cas: dict[str, ControlAssessment]) -> list[d
                 "Downside if test fails": "None vs headline (headline already gives no credit)",
             }
         )
-    rows.sort(key=lambda r: (-len([x for x in r["Risks brought within appetite"].split("; ") if x]),
-                             -r["Residual reduction if proven (sum)"], r["Control ID"]))
+    rows.sort(
+        key=lambda r: (
+            -len([x for x in r["Risks brought within appetite"].split("; ") if x]),
+            -r["Residual reduction if proven (sum)"],
+            r["Control ID"],
+        )
+    )
     for i, r in enumerate(rows, 1):
         r["Testing priority"] = i
     return rows

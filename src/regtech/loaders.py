@@ -181,9 +181,7 @@ def load_dataset(root: Path, config_path: Optional[Path] = None) -> Dataset:
     tps = _read_yaml(syn_dir / "third_parties.yaml")["third_parties"]
 
     input_files = sorted(
-        [str(config_path)]
-        + [str(p) for p in reg_dir.rglob("*.yaml")]
-        + [str(p) for p in syn_dir.glob("*.yaml")]
+        [str(config_path)] + [str(p) for p in reg_dir.rglob("*.yaml")] + [str(p) for p in syn_dir.glob("*.yaml")]
     )
 
     order = {k: i for i, k in enumerate(frameworks)}

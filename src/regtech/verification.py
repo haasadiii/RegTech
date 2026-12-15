@@ -54,26 +54,50 @@ def reference_register(ds: Dataset, ver: dict) -> list[dict]:
         entry = {**ver["framework_defaults"].get(r.framework, {}), **ver["references"].get(r.id, {})}
         v2_status = entry.get("status", "pending_paragraph")
         status, source, note = v2_status, entry.get("source", r.source_url), entry.get("note", "")
-        extra = {"CELEX": "", "OJ reference": "", "Provision checked": "", "Verbatim quote (official text)": "",
-                 "Source SHA-256": "", "Verified on (V3)": "", "Method": ""}
+        extra = {
+            "CELEX": "",
+            "OJ reference": "",
+            "Provision checked": "",
+            "Verbatim quote (official text)": "",
+            "Source SHA-256": "",
+            "Verified on (V3)": "",
+            "Method": "",
+        }
         chk = checks.get(r.id)
         if chk and chk.get("status") == "verified_official":
             status, source, note = "verified_official", chk["source_url"], chk.get("note") or note
-            extra.update({
-                "CELEX": chk["celex"], "OJ reference": chk["oj_reference"], "Provision checked": chk["provision_checked"],
-                "Verbatim quote (official text)": chk["verbatim_quote"], "Source SHA-256": sources.get(chk["celex"], {}).get("sha256", ""),
-                "Verified on (V3)": ver["v3_checks"].get("verified_on", ""), "Method": chk["method"],
-            })
+            extra.update(
+                {
+                    "CELEX": chk["celex"],
+                    "OJ reference": chk["oj_reference"],
+                    "Provision checked": chk["provision_checked"],
+                    "Verbatim quote (official text)": chk["verbatim_quote"],
+                    "Source SHA-256": sources.get(chk["celex"], {}).get("sha256", ""),
+                    "Verified on (V3)": ver["v3_checks"].get("verified_on", ""),
+                    "Method": chk["method"],
+                }
+            )
         elif r.framework == "CSSF" and r.id in cssf:
             c = cssf[r.id]
             source = c["url"]
             note = f"cssf.lu page title: {c['page_title']}" + (f"; {c['correction']}" if c.get("correction") else "")
-            extra.update({"Provision checked": "Circular landing page (title, dates)", "Verified on (V3)": manual.get("verified_on", ""),
-                          "Method": cssf.get("method", "")})
+            extra.update(
+                {
+                    "Provision checked": "Circular landing page (title, dates)",
+                    "Verified on (V3)": manual.get("verified_on", ""),
+                    "Method": cssf.get("method", ""),
+                }
+            )
         elif r.framework == "NIST_CSF" and manual.get("nist"):
             n = manual["nist"]
-            extra.update({"Provision checked": "Subcategory identifier (Appendix A)", "Source SHA-256": n["sha256"],
-                          "Verified on (V3)": manual.get("verified_on", ""), "Method": n["method"]})
+            extra.update(
+                {
+                    "Provision checked": "Subcategory identifier (Appendix A)",
+                    "Source SHA-256": n["sha256"],
+                    "Verified on (V3)": manual.get("verified_on", ""),
+                    "Method": n["method"],
+                }
+            )
         rows.append(
             {
                 "Requirement ID": r.id,
@@ -84,7 +108,9 @@ def reference_register(ds: Dataset, ver: dict) -> list[dict]:
                 "Source checked": source,
                 "Note": note,
                 "Interpretations relied on": "; ".join(interp_by_req.get(r.id, [])),
-                "Checked on": ver["checked_on"] if status == v2_status and not extra["Verified on (V3)"] else extra["Verified on (V3)"],
+                "Checked on": ver["checked_on"]
+                if status == v2_status and not extra["Verified on (V3)"]
+                else extra["Verified on (V3)"],
                 "V2 status": v2_status,
                 **extra,
             }
@@ -98,9 +124,19 @@ def level2_register(ver: dict) -> list[dict]:
     out = []
     for cid, c in checks.items():
         if cid.startswith(("LEVEL2", "AIA-113", "DORA-64", "DORA-16", "SUPP-")):
-            out.append({"Check ID": cid, "Document": c["document"], "CELEX": c["celex"], "OJ reference": c["oj_reference"],
-                        "Provision": c["provision_checked"], "Verbatim quote": c["verbatim_quote"], "Note": c["note"],
-                        "Status": c["status"], "Source URL": c["source_url"]})
+            out.append(
+                {
+                    "Check ID": cid,
+                    "Document": c["document"],
+                    "CELEX": c["celex"],
+                    "OJ reference": c["oj_reference"],
+                    "Provision": c["provision_checked"],
+                    "Verbatim quote": c["verbatim_quote"],
+                    "Note": c["note"],
+                    "Status": c["status"],
+                    "Source URL": c["source_url"],
+                }
+            )
     return out
 
 
@@ -108,18 +144,44 @@ def source_documents(ver: dict) -> list[dict]:
     """Regulatory source register: one row per official document actually retrieved in V3."""
     rows = []
     for celex, s in ((ver.get("v3_checks") or {}).get("sources") or {}).items():
-        rows.append({"CELEX": celex, "Document": s["title"], "OJ reference": s["oj"], "ELI": s["eli"],
-                     "Retrieved from": s["retrieved_from"], "SHA-256": s["sha256"],
-                     "Retrieved on": (ver.get("v3_checks") or {}).get("verified_on", "")})
+        rows.append(
+            {
+                "CELEX": celex,
+                "Document": s["title"],
+                "OJ reference": s["oj"],
+                "ELI": s["eli"],
+                "Retrieved from": s["retrieved_from"],
+                "SHA-256": s["sha256"],
+                "Retrieved on": (ver.get("v3_checks") or {}).get("verified_on", ""),
+            }
+        )
     manual = ver.get("v3_manual") or {}
     if manual.get("nist"):
         n = manual["nist"]
-        rows.append({"CELEX": "", "Document": n["document"], "OJ reference": "", "ELI": n["source_url"],
-                     "Retrieved from": n["source_url"], "SHA-256": n["sha256"], "Retrieved on": manual.get("verified_on", "")})
+        rows.append(
+            {
+                "CELEX": "",
+                "Document": n["document"],
+                "OJ reference": "",
+                "ELI": n["source_url"],
+                "Retrieved from": n["source_url"],
+                "SHA-256": n["sha256"],
+                "Retrieved on": manual.get("verified_on", ""),
+            }
+        )
     for cid, c in (manual.get("cssf") or {}).items():
         if isinstance(c, dict):
-            rows.append({"CELEX": "", "Document": c["page_title"], "OJ reference": "", "ELI": c["url"],
-                         "Retrieved from": c["url"], "SHA-256": "", "Retrieved on": manual.get("verified_on", "")})
+            rows.append(
+                {
+                    "CELEX": "",
+                    "Document": c["page_title"],
+                    "OJ reference": "",
+                    "ELI": c["url"],
+                    "Retrieved from": c["url"],
+                    "SHA-256": "",
+                    "Retrieved on": manual.get("verified_on", ""),
+                }
+            )
     return rows
 
 
@@ -142,10 +204,19 @@ def validate_verification(ds: Dataset, ver: dict) -> list[str]:
     problems = [f"verification.yaml references unknown requirement {k}" for k in ver["references"] if k not in ids]
     for it in ver["interpretations"]:
         problems += [f"{it['id']} affects unknown requirement {a}" for a in it["affects"] if a not in ids]
-    problems += [f"unknown status {v['status']} for {k}" for k, v in ver["references"].items() if v["status"] not in STATUS_MEANING]
+    problems += [
+        f"unknown status {v['status']} for {k}"
+        for k, v in ver["references"].items()
+        if v["status"] not in STATUS_MEANING
+    ]
     for k, v in ((ver.get("v3_checks") or {}).get("checks") or {}).items():
         if v.get("status") != "verified_official":
             problems.append(f"V3 verification anchor not found for {k}")
-        if "-" in k and k.split("-")[0] in ("DORA", "GDPR", "AIA") and not k.startswith(("DORA-64", "DORA-16", "AIA-113")) and k not in ids:
+        if (
+            "-" in k
+            and k.split("-")[0] in ("DORA", "GDPR", "AIA")
+            and not k.startswith(("DORA-64", "DORA-16", "AIA-113"))
+            and k not in ids
+        ):
             problems.append(f"verification_v3_checks.yaml references unknown requirement {k}")
     return problems

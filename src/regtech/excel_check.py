@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import os
 import shutil
+
 # security review (B404): runs the local LibreOffice binary with a fixed argv
 import subprocess  # nosec B404
 import tempfile
@@ -46,17 +47,29 @@ def recalculated_copy(path: Path, timeout: int = 120) -> Path | None:
     env = {**os.environ, "SAL_USE_VCLPLUGIN": "svp"}
     uri = profile.as_uri()
     # security review (B603): fixed argv, no shell
-    subprocess.run([exe, "--headless", "--terminate_after_init", f"-env:UserInstallation={uri}"],  # nosec B603
-                   capture_output=True, timeout=timeout, env=env)
+    subprocess.run(
+        [exe, "--headless", "--terminate_after_init", f"-env:UserInstallation={uri}"],  # nosec B603
+        capture_output=True,
+        timeout=timeout,
+        env=env,
+    )
     macro_dir = profile / "user" / "basic" / "Standard"
     if not macro_dir.exists():
         return None
     (macro_dir / "Module1.xba").write_text(MACRO)
     # security review (B603): fixed argv, no shell
     subprocess.run(  # nosec B603
-        [exe, "--headless", "--norestore", f"-env:UserInstallation={uri}",
-         "vnd.sun.star.script:Standard.Module1.RecalculateAndSave?language=Basic&location=application", str(copy)],
-        capture_output=True, timeout=timeout, env=env,
+        [
+            exe,
+            "--headless",
+            "--norestore",
+            f"-env:UserInstallation={uri}",
+            "vnd.sun.star.script:Standard.Module1.RecalculateAndSave?language=Basic&location=application",
+            str(copy),
+        ],
+        capture_output=True,
+        timeout=timeout,
+        env=env,
     )
     return copy
 

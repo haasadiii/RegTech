@@ -17,12 +17,36 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 IMPLEMENTATION = Literal["Implemented", "Partially implemented", "Planned", "Not implemented"]
 DESIGN = Literal["Effective", "Partially effective", "Ineffective"]
 OPERATING = Literal["Effective", "Effective with exceptions", "Ineffective", "Not tested"]
-SAMPLING = Literal["Not applicable (no sample)", "Random", "Haphazard", "Judgemental / risk-based", "Full population", "Inquiry and inspection only"]
-EVIDENCE_TYPES = Literal["Policy", "Standard", "Procedure", "Board minutes", "Report", "System report", "System export",
-                         "Configuration export", "Test workpaper", "Review records", "Risk assessment", "Contract",
-                         "Attendance record", "Audit report", "Register extract", "Other"]
+SAMPLING = Literal[
+    "Not applicable (no sample)",
+    "Random",
+    "Haphazard",
+    "Judgemental / risk-based",
+    "Full population",
+    "Inquiry and inspection only",
+]
+EVIDENCE_TYPES = Literal[
+    "Policy",
+    "Standard",
+    "Procedure",
+    "Board minutes",
+    "Report",
+    "System report",
+    "System export",
+    "Configuration export",
+    "Test workpaper",
+    "Review records",
+    "Risk assessment",
+    "Contract",
+    "Attendance record",
+    "Audit report",
+    "Register extract",
+    "Other",
+]
 CLASSIFICATION = Literal["Public", "Internal", "Confidential (synthetic)", "Restricted (synthetic)"]
-REMEDIATION_STATUS = Literal["In progress", "Ready for retest", "Retest passed", "Retest failed", "Closed", "Risk accepted"]
+REMEDIATION_STATUS = Literal[
+    "In progress", "Ready for retest", "Retest passed", "Retest failed", "Closed", "Risk accepted"
+]
 
 _CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 ID_PATTERNS = {
@@ -107,8 +131,11 @@ class ControlTestInput(_Model):
         op = self.operating_effectiveness
         if op == "Not tested" and (self.sample_size or self.exceptions):
             raise ValueError("'Not tested' cannot carry a sample or exceptions")
-        if op in ("Effective", "Effective with exceptions", "Ineffective") and self.sample_size == 0 \
-                and self.sampling_method != "Inquiry and inspection only":
+        if (
+            op in ("Effective", "Effective with exceptions", "Ineffective")
+            and self.sample_size == 0
+            and self.sampling_method != "Inquiry and inspection only"
+        ):
             raise ValueError("an operating-effectiveness conclusion needs a sample (or 'Inquiry and inspection only')")
         if op == "Effective" and self.exceptions:
             raise ValueError("'Effective' is not allowed when exceptions were found")

@@ -34,7 +34,9 @@ def test_testing_priorities_only_untested_controls(result):
     for row in result.testing_priorities:
         assert not result.controls[row["Control ID"]].tested
         assert row["Residual reduction if proven (sum)"] >= 0
-    assert [r["Testing priority"] for r in result.testing_priorities] == list(range(1, len(result.testing_priorities) + 1))
+    assert [r["Testing priority"] for r in result.testing_priorities] == list(
+        range(1, len(result.testing_priorities) + 1)
+    )
 
 
 def test_headline_basis_is_configurable(ds):

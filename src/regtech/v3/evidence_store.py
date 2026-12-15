@@ -25,13 +25,47 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ALLOWED = {
-    ".pdf": "pdf", ".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg", ".txt": "text", ".csv": "text",
-    ".md": "text", ".json": "json", ".xlsx": "ooxml", ".docx": "ooxml",
+    ".pdf": "pdf",
+    ".png": "png",
+    ".jpg": "jpeg",
+    ".jpeg": "jpeg",
+    ".txt": "text",
+    ".csv": "text",
+    ".md": "text",
+    ".json": "json",
+    ".xlsx": "ooxml",
+    ".docx": "ooxml",
 }
-DANGEROUS = {".exe", ".dll", ".bat", ".cmd", ".com", ".scr", ".js", ".vbs", ".ps1", ".sh", ".jar", ".msi", ".hta",
-             ".html", ".htm", ".svg", ".xlsm", ".docm", ".pptm", ".php", ".py", ".lnk", ".iso", ".zip", ".7z", ".rar"}
+DANGEROUS = {
+    ".exe",
+    ".dll",
+    ".bat",
+    ".cmd",
+    ".com",
+    ".scr",
+    ".js",
+    ".vbs",
+    ".ps1",
+    ".sh",
+    ".jar",
+    ".msi",
+    ".hta",
+    ".html",
+    ".htm",
+    ".svg",
+    ".xlsm",
+    ".docm",
+    ".pptm",
+    ".php",
+    ".py",
+    ".lnk",
+    ".iso",
+    ".zip",
+    ".7z",
+    ".rar",
+}
 MAGIC = {"pdf": [b"%PDF-"], "png": [b"\x89PNG\r\n\x1a\n"], "jpeg": [b"\xff\xd8\xff"], "ooxml": [b"PK\x03\x04"]}
-MAX_ZIP_RATIO = 100            # uncompressed / compressed
+MAX_ZIP_RATIO = 100  # uncompressed / compressed
 MAX_ZIP_UNCOMPRESSED = 50 * 1024 * 1024
 
 
@@ -62,7 +96,11 @@ def validate_upload(filename: str, data: bytes, max_bytes: int) -> ValidatedFile
     if len(data) == 0:
         raise UploadRejected("empty file")
     if len(data) > max_bytes:
-        raise UploadRejected(f"file exceeds the {max_bytes // (1024 * 1024) or max_bytes} MB limit" if max_bytes >= 1024 * 1024 else "file too large")
+        raise UploadRejected(
+            f"file exceeds the {max_bytes // (1024 * 1024) or max_bytes} MB limit"
+            if max_bytes >= 1024 * 1024
+            else "file too large"
+        )
     display = safe_display_name(filename)
     lowered = str(filename).lower()
     suffixes = re.findall(r"\.[a-z0-9]{1,5}", lowered.replace("\\", "/").split("/")[-1])
@@ -94,7 +132,9 @@ def validate_upload(filename: str, data: bytes, max_bytes: int) -> ValidatedFile
                 json.loads(text)
             except json.JSONDecodeError:
                 raise UploadRejected("invalid JSON") from None
-    return ValidatedFile(data, ext, kind if kind != "ooxml" else ext.lstrip("."), hashlib.sha256(data).hexdigest(), display)
+    return ValidatedFile(
+        data, ext, kind if kind != "ooxml" else ext.lstrip("."), hashlib.sha256(data).hexdigest(), display
+    )
 
 
 def _check_ooxml(data: bytes, ext: str) -> None:
@@ -127,7 +167,7 @@ class EvidenceStore:
         if not re.fullmatch(r"EVD-\d{3}", evidence_id):
             raise UploadRejected("invalid evidence id")
         target = (self.base / evidence_id / f"v{version}_{vf.sha256[:12]}{vf.extension}").resolve()
-        if self.base not in target.parents:          # defence in depth against traversal
+        if self.base not in target.parents:  # defence in depth against traversal
             raise UploadRejected("invalid storage path")
         return target
 

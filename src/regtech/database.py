@@ -52,7 +52,6 @@ CREATE TABLE interpretations (id TEXT PRIMARY KEY, topic TEXT, status TEXT, affe
 
 
 def build_database(res, path: Path) -> Path:
-    from .tprm import rfp_evaluation  # local import avoids a cycle
 
     path = Path(path)
     if path.exists():
@@ -61,80 +60,221 @@ def build_database(res, path: Path) -> Path:
     con = sqlite3.connect(path)
     try:
         con.executescript(SCHEMA)
-        ins = lambda table, rows: con.executemany(  # noqa: E731
-            # security review (B608): table names are code constants; values bound
-            f"INSERT INTO {table} VALUES ({','.join('?' * len(rows[0]))})", rows  # nosec B608
-        ) if rows else None
+        ins = lambda table, rows: (
+            con.executemany(  # noqa: E731
+                # security review (B608): table names are code constants; values bound
+                f"INSERT INTO {table} VALUES ({','.join('?' * len(rows[0]))})",  # nosec B608
+                rows,
+            )
+            if rows
+            else None
+        )
         k = res.kpis()
-        ins("run_metadata", [
-            ("project", "RegTech DRCI"), ("version", "2.0.0"), ("assessment_as_of", ds.as_of.isoformat()),
-            ("methodology_version", ds.methodology["methodology_version"]), ("residual_basis", ds.methodology["residual_basis"]),
-            ("synthetic", "All organisational data is synthetic (fictional entity)"),
-            ("requirements_met", str(k["requirements_met"])), ("risks_above_appetite", str(k["risks_above_appetite"])),
-        ])
-        ins("frameworks", [(f.key, f.title, f.category, f.url, f.status_on_verification) for f in ds.frameworks.values()])
+        ins(
+            "run_metadata",
+            [
+                ("project", "RegTech DRCI"),
+                ("version", "2.0.0"),
+                ("assessment_as_of", ds.as_of.isoformat()),
+                ("methodology_version", ds.methodology["methodology_version"]),
+                ("residual_basis", ds.methodology["residual_basis"]),
+                ("synthetic", "All organisational data is synthetic (fictional entity)"),
+                ("requirements_met", str(k["requirements_met"])),
+                ("risks_above_appetite", str(k["risks_above_appetite"])),
+            ],
+        )
+        ins(
+            "frameworks",
+            [(f.key, f.title, f.category, f.url, f.status_on_verification) for f in ds.frameworks.values()],
+        )
         ver = {r["Requirement ID"]: r["Verification status"] for r in res.reference_register}
-        ins("requirements", [
-            (ra.req.id, ra.req.framework, ra.req.ref, ra.req.title, ra.req.source_url, ra.req.applicability_status,
-             ra.baseline_status, ra.compliance_status, ra.status_class, "; ".join(ra.gates), ra.compliance_score,
-             ra.asserted_score, ra.evidence_sufficiency, ra.maturity_min, ra.effectiveness_summary, ra.owner,
-             ra.frequency, ver.get(ra.req.id))
-            for ra in res.requirements
-        ])
+        ins(
+            "requirements",
+            [
+                (
+                    ra.req.id,
+                    ra.req.framework,
+                    ra.req.ref,
+                    ra.req.title,
+                    ra.req.source_url,
+                    ra.req.applicability_status,
+                    ra.baseline_status,
+                    ra.compliance_status,
+                    ra.status_class,
+                    "; ".join(ra.gates),
+                    ra.compliance_score,
+                    ra.asserted_score,
+                    ra.evidence_sufficiency,
+                    ra.maturity_min,
+                    ra.effectiveness_summary,
+                    ra.owner,
+                    ra.frequency,
+                    ver.get(ra.req.id),
+                )
+                for ra in res.requirements
+            ],
+        )
         ins("requirement_controls", [(r.id, c) for r in ds.requirements for c in r.controls])
         ins("requirement_risks", [(r.id, k_) for r in ds.requirements for k_ in r.risks])
         ins("requirement_themes", [(r.id, t) for r in ds.requirements for t in r.themes])
-        ins("controls", [
-            (cid, ca.control.name, ca.control.domain, ca.control.type, ca.control.automation, ca.control.frequency,
-             ca.control.owner, int(ca.key_control), ca.control.implementation_status, ca.control.design_effectiveness,
-             ca.control.operating_effectiveness, ca.control.last_test_date.isoformat() if ca.control.last_test_date else None,
-             ca.operating_basis, ca.maturity_level, ca.assessed_effectiveness, ca.evidence_sufficiency,
-             ca.scores["demonstrated"], ca.scores["prudent"], ca.scores["asserted"])
-            for cid, ca in res.controls.items()
-        ])
-        ins("evidence", [
-            (e.evidence.id, cid, e.evidence.title, e.evidence.evidence_type,
-             e.evidence.date.isoformat() if e.evidence.date else None, e.age_months, e.validity_months, e.status)
-            for cid, ca in res.controls.items() for e in ca.evidence
-        ])
-        ins("risks", [
-            (ra.risk.id, ra.risk.title, ra.risk.category, ra.risk.owner, ra.likelihood, ra.impact, ra.inherent_score,
-             ra.inherent_rating, ra.residual_by_basis["demonstrated"], ra.residual_by_basis["prudent"],
-             ra.residual_by_basis["asserted"], ra.residual_rating, ra.appetite, ra.tolerance, ra.appetite_status,
-             ra.status_by_basis["asserted"], int(ra.breach_due_to_untested), ra.treatment_decision,
-             ra.plan_due.isoformat() if ra.plan_due else None)
-            for ra in res.risks
-        ])
-        ins("risk_controls", [(r.id, l.control_id, l.relevance, l.score_override) for r in ds.risks for l in r.controls])
-        ins("gaps", [
-            (g["Gap ID"], g["Gap type"], g["Reference"], g["Framework"], g["Description"], g["Severity"], g["Owner"],
-             g["Linked risks"], g["Linked requirements"], g["Linked controls"])
-            for g in res.gaps
-        ])
-        ins("remediation_actions", [
-            (a.id, a.control_id, a.priority, a.priority_reason, a.root_cause_category, a.root_cause, a.owner,
-             a.opened.isoformat(), a.due.isoformat(), a.status, a.retester, a.retest_planned.isoformat(),
-             a.retest_result, a.approver, "Approved" if a.approved_by else "Pending")
-            for a in res.actions
-        ])
+        ins(
+            "controls",
+            [
+                (
+                    cid,
+                    ca.control.name,
+                    ca.control.domain,
+                    ca.control.type,
+                    ca.control.automation,
+                    ca.control.frequency,
+                    ca.control.owner,
+                    int(ca.key_control),
+                    ca.control.implementation_status,
+                    ca.control.design_effectiveness,
+                    ca.control.operating_effectiveness,
+                    ca.control.last_test_date.isoformat() if ca.control.last_test_date else None,
+                    ca.operating_basis,
+                    ca.maturity_level,
+                    ca.assessed_effectiveness,
+                    ca.evidence_sufficiency,
+                    ca.scores["demonstrated"],
+                    ca.scores["prudent"],
+                    ca.scores["asserted"],
+                )
+                for cid, ca in res.controls.items()
+            ],
+        )
+        ins(
+            "evidence",
+            [
+                (
+                    e.evidence.id,
+                    cid,
+                    e.evidence.title,
+                    e.evidence.evidence_type,
+                    e.evidence.date.isoformat() if e.evidence.date else None,
+                    e.age_months,
+                    e.validity_months,
+                    e.status,
+                )
+                for cid, ca in res.controls.items()
+                for e in ca.evidence
+            ],
+        )
+        ins(
+            "risks",
+            [
+                (
+                    ra.risk.id,
+                    ra.risk.title,
+                    ra.risk.category,
+                    ra.risk.owner,
+                    ra.likelihood,
+                    ra.impact,
+                    ra.inherent_score,
+                    ra.inherent_rating,
+                    ra.residual_by_basis["demonstrated"],
+                    ra.residual_by_basis["prudent"],
+                    ra.residual_by_basis["asserted"],
+                    ra.residual_rating,
+                    ra.appetite,
+                    ra.tolerance,
+                    ra.appetite_status,
+                    ra.status_by_basis["asserted"],
+                    int(ra.breach_due_to_untested),
+                    ra.treatment_decision,
+                    ra.plan_due.isoformat() if ra.plan_due else None,
+                )
+                for ra in res.risks
+            ],
+        )
+        ins(
+            "risk_controls", [(r.id, l.control_id, l.relevance, l.score_override) for r in ds.risks for l in r.controls]
+        )
+        ins(
+            "gaps",
+            [
+                (
+                    g["Gap ID"],
+                    g["Gap type"],
+                    g["Reference"],
+                    g["Framework"],
+                    g["Description"],
+                    g["Severity"],
+                    g["Owner"],
+                    g["Linked risks"],
+                    g["Linked requirements"],
+                    g["Linked controls"],
+                )
+                for g in res.gaps
+            ],
+        )
+        ins(
+            "remediation_actions",
+            [
+                (
+                    a.id,
+                    a.control_id,
+                    a.priority,
+                    a.priority_reason,
+                    a.root_cause_category,
+                    a.root_cause,
+                    a.owner,
+                    a.opened.isoformat(),
+                    a.due.isoformat(),
+                    a.status,
+                    a.retester,
+                    a.retest_planned.isoformat(),
+                    a.retest_result,
+                    a.approver,
+                    "Approved" if a.approved_by else "Pending",
+                )
+                for a in res.actions
+            ],
+        )
         ins("action_gaps", [(a.id, g) for a in res.actions for g in a.gap_ids])
         tiers = {t["Third party"]: t for t in res.third_party_tiers}
-        ins("third_parties", [
-            (tp["id"], tp["name"], int(bool(tp.get("real_entity"))), int(tp["supports_cif"]), tiers[tp["id"]]["Tier"],
-             tiers[tp["id"]]["Inherent score"], tiers[tp["id"]]["Assurance score"], tiers[tp["id"]]["Overall concern"],
-             int(bool(tp.get("designated_ctpp"))))
-            for tp in ds.third_parties
-        ])
+        ins(
+            "third_parties",
+            [
+                (
+                    tp["id"],
+                    tp["name"],
+                    int(bool(tp.get("real_entity"))),
+                    int(tp["supports_cif"]),
+                    tiers[tp["id"]]["Tier"],
+                    tiers[tp["id"]]["Inherent score"],
+                    tiers[tp["id"]]["Assurance score"],
+                    tiers[tp["id"]]["Overall concern"],
+                    int(bool(tp.get("designated_ctpp"))),
+                )
+                for tp in ds.third_parties
+            ],
+        )
         ins("third_party_cifs", [(tp["id"], c) for tp in ds.third_parties for c in tp["cif"]])
-        ins("due_diligence", [
-            (d["Third party"], d["Check"], d["Due-diligence check"], d["Result"], d["Observed (register)"], d["Reference"])
-            for d in res.due_diligence
-        ])
+        ins(
+            "due_diligence",
+            [
+                (
+                    d["Third party"],
+                    d["Check"],
+                    d["Due-diligence check"],
+                    d["Result"],
+                    d["Observed (register)"],
+                    d["Reference"],
+                )
+                for d in res.due_diligence
+            ],
+        )
         rfp = res.rfp
-        ins("rfp_scores", [
-            (r["Bidder"], r["Name"], c["id"], c["name"], c["weight"], r[c["id"]], int(r["Qualified"] == "No"))
-            for r in rfp["results"] for c in rfp["criteria"]
-        ])
+        ins(
+            "rfp_scores",
+            [
+                (r["Bidder"], r["Name"], c["id"], c["name"], c["weight"], r[c["id"]], int(r["Qualified"] == "No"))
+                for r in rfp["results"]
+                for c in rfp["criteria"]
+            ],
+        )
         ins("interpretations", [(i["ID"], i["Topic"], i["Status"], i["Affects"]) for i in res.interpretations])
         con.commit()
     finally:

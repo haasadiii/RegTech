@@ -26,7 +26,7 @@ from .dora import concentration, contract_gaps, exit_strategy_assessment
 from .schemas import clean_name, clean_text
 from .workspace import Workspace, utcnow
 
-CRITICAL_FLOOR = 0      # a criterion score <= this disqualifies
+CRITICAL_FLOOR = 0  # a criterion score <= this disqualifies
 
 
 class BidderInput(BaseModel):
@@ -96,10 +96,18 @@ class VendorService:
         existing = [b["id"] for b in doc["bidders"]] + [b["id"] for b in self.submitted_bidders()]
         n = 1 + max(int(x[1:]) for x in existing if x[1:].isdigit())
         bid = f"B{n}"
-        payload = {"name": inp.name, "scores": inp.scores, "knock_out_failed": sorted(inp.knock_out_failed), "notes": inp.notes, "synthetic": True}
+        payload = {
+            "name": inp.name,
+            "scores": inp.scores,
+            "knock_out_failed": sorted(inp.knock_out_failed),
+            "notes": inp.notes,
+            "synthetic": True,
+        }
         with self.ws.transaction() as con:
-            con.execute("INSERT INTO vendor_submissions (bidder_id, payload, created_by, created_at) VALUES (?,?,?,?)",
-                        (bid, json.dumps(payload), actor, utcnow()))
+            con.execute(
+                "INSERT INTO vendor_submissions (bidder_id, payload, created_by, created_at) VALUES (?,?,?,?)",
+                (bid, json.dumps(payload), actor, utcnow()),
+            )
             self.ws.audit(con, actor, role, "vendor:bidder_added", "bidder", bid, payload)
         return bid
 
@@ -125,22 +133,44 @@ class VendorService:
                 reasons.append("knock-out: " + ", ".join(b["knock_out_failed"]))
             if floor:
                 reasons.append("critical floor (score 0): " + ", ".join(floor))
-            rows.append({"Bidder": b["id"], "Name": b["name"], **{c: b["scores"][c] for c in w},
-                         "Weighted score (0-5)": round(weighted, 2), "Weighted score (%)": round(100 * weighted / 5, 1),
-                         "Disqualification": "; ".join(reasons) or "—", "Qualified": "No" if reasons else "Yes",
-                         "Notes": b.get("notes", ""), "Source": b["source"]})
-        q = sorted([r for r in rows if r["Qualified"] == "Yes"], key=lambda r: (-r["Weighted score (%)"], -r["C2"], -r["C1"], r["Bidder"]))
+            rows.append(
+                {
+                    "Bidder": b["id"],
+                    "Name": b["name"],
+                    **{c: b["scores"][c] for c in w},
+                    "Weighted score (0-5)": round(weighted, 2),
+                    "Weighted score (%)": round(100 * weighted / 5, 1),
+                    "Disqualification": "; ".join(reasons) or "—",
+                    "Qualified": "No" if reasons else "Yes",
+                    "Notes": b.get("notes", ""),
+                    "Source": b["source"],
+                }
+            )
+        q = sorted(
+            [r for r in rows if r["Qualified"] == "Yes"],
+            key=lambda r: (-r["Weighted score (%)"], -r["C2"], -r["C1"], r["Bidder"]),
+        )
         for i, r in enumerate(q, 1):
             r["Rank"] = i
         for r in rows:
             r.setdefault("Rank", "Disqualified")
         top_overall = max(rows, key=lambda r: r["Weighted score (%)"]) if rows else None
         concealed = top_overall and top_overall["Qualified"] == "No"
-        return {"tender": doc["tender"], "criteria": criteria, "weights": w, "rows": rows,
-                "recommended": q[0]["Bidder"] if q else None, "tie_break": doc.get("tie_break", ""),
-                "highest_scorer_disqualified": bool(concealed),
-                "note": ("The highest weighted score belongs to a disqualified bidder: disqualification rules are applied "
-                         "before ranking, so the aggregate score cannot override a critical deficiency.") if concealed else ""}
+        return {
+            "tender": doc["tender"],
+            "criteria": criteria,
+            "weights": w,
+            "rows": rows,
+            "recommended": q[0]["Bidder"] if q else None,
+            "tie_break": doc.get("tie_break", ""),
+            "highest_scorer_disqualified": bool(concealed),
+            "note": (
+                "The highest weighted score belongs to a disqualified bidder: disqualification rules are applied "
+                "before ranking, so the aggregate score cannot override a critical deficiency."
+            )
+            if concealed
+            else "",
+        }
 
     # ------------------------------------------------------------------ vendor profile and report
     def profile(self, ds, result, tp_id: str) -> dict:
@@ -156,8 +186,18 @@ class VendorService:
         ctl_ids = {l.control_id for ra in risks for l in ra.risk.controls}
         actions = [a for a in result.actions if a.control_id in ctl_ids and a.control_id.startswith("CTL-TPR")]
         last_dd = date.fromisoformat(str(tp["last_due_diligence"]))
-        return {"tp": tp, "tier": tier, "due_diligence": dd, "concentration": conc, "contract": cg, "exit": ex,
-                "risks": risks, "actions": actions, "last_dd": last_dd, "review_frequency": tier["Review frequency"]}
+        return {
+            "tp": tp,
+            "tier": tier,
+            "due_diligence": dd,
+            "concentration": conc,
+            "contract": cg,
+            "exit": ex,
+            "risks": risks,
+            "actions": actions,
+            "last_dd": last_dd,
+            "review_frequency": tier["Review frequency"],
+        }
 
     def report_html(self, ds, result, tp_id: str) -> str:
         p = self.profile(ds, result, tp_id)
@@ -172,28 +212,40 @@ class VendorService:
             return f"<table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>"
 
         dd_fail = [r for r in p["due_diligence"] if r["Result"] != "Pass"]
-        risks = [{"Risk": ra.risk.id, "Title": ra.risk.title, "Residual": ra.residual_score, "Status": ra.appetite_status} for ra in p["risks"]]
-        acts = [{"Action": a.id, "Control": a.control_id, "Priority": a.priority, "Status": a.status, "Due": a.due.isoformat()} for a in p["actions"]]
+        risks = [
+            {"Risk": ra.risk.id, "Title": ra.risk.title, "Residual": ra.residual_score, "Status": ra.appetite_status}
+            for ra in p["risks"]
+        ]
+        acts = [
+            {
+                "Action": a.id,
+                "Control": a.control_id,
+                "Priority": a.priority,
+                "Status": a.status,
+                "Due": a.due.isoformat(),
+            }
+            for a in p["actions"]
+        ]
         return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Vendor assessment {e(tp_id)}</title>
 <style>body{{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:960px;margin:2rem auto;color:#1b2a3a;line-height:1.45}}
 h1{{color:#0b3a5b}}table{{border-collapse:collapse;width:100%;font-size:.85rem;margin:.5rem 0 1.2rem}}th,td{{border:1px solid #c9d3dd;padding:4px 6px;text-align:left;vertical-align:top}}
 th{{background:#eef3f7}}.banner{{background:#fff4e5;border:1px solid #e0a040;padding:.6rem;font-size:.85rem}}</style></head><body>
 <div class="banner">SYNTHETIC portfolio demonstration (RegTech DRCI V3, independent project by Hamid Asadi). Fictional entity and providers
 except where marked 'Real entity'. Not an audit opinion, not legal advice, not a vendor certification.</div>
-<h1>Vendor risk assessment — {e(tp['name'])} ({e(tp_id)})</h1>
-<p>Assessment date: {e(ds.as_of.isoformat())} · Services: {e('; '.join(tp['services']))} · Supports CIF: {e('Yes' if tp['supports_cif'] else 'No')}
-· Data location: {e(tp['data_location'])}</p>
+<h1>Vendor risk assessment — {e(tp["name"])} ({e(tp_id)})</h1>
+<p>Assessment date: {e(ds.as_of.isoformat())} · Services: {e("; ".join(tp["services"]))} · Supports CIF: {e("Yes" if tp["supports_cif"] else "No")}
+· Data location: {e(tp["data_location"])}</p>
 <h2>1. Tiering and overall concern</h2>
-{table([t], ['Tier', 'Inherent score', 'Assurance score', 'Overall concern', 'Assurance gaps', 'Review frequency', 'Due diligence age (months)', 'Notes'])}
+{table([t], ["Tier", "Inherent score", "Assurance score", "Overall concern", "Assurance gaps", "Review frequency", "Due diligence age (months)", "Notes"])}
 <h2>2. Technology due diligence — exceptions</h2>
-{table(dd_fail, ['Check', 'Domain', 'Due-diligence check', 'Observed (register)', 'Result', 'Reference', 'Follow-up RFI questions'])}
+{table(dd_fail, ["Check", "Domain", "Due-diligence check", "Observed (register)", "Result", "Reference", "Follow-up RFI questions"])}
 <h2>3. Concentration and substitutability</h2>
-{table([p['concentration']], ['CIFs supported', 'Share of CIFs (%)', 'Substitutability', 'Annual spend (EUR k)', 'Designated CTPP'])}
+{table([p["concentration"]], ["CIFs supported", "Share of CIFs (%)", "Substitutability", "Annual spend (EUR k)", "Designated CTPP"])}
 <h2>4. Contractual requirements (DORA Art. 30)</h2>
-{table([p['contract']] if p['contract'] else [], ['Register status (Art. 30)', 'Clauses present', 'Clauses reviewed', 'Missing clauses', 'Consistency check'])}
+{table([p["contract"]] if p["contract"] else [], ["Register status (Art. 30)", "Clauses present", "Clauses reviewed", "Missing clauses", "Consistency check"])}
 <h2>5. Exit strategy (DORA Art. 28(8))</h2>
-{table([p['exit']] if p['exit'] else [], ['Exit plan (register)', 'Alternative identified', 'Transition period (months)', 'Last review', 'Assessment'])}
-<h2>6. Linked ICT risks</h2>{table(risks, ['Risk', 'Title', 'Residual', 'Status'])}
-<h2>7. Third-party remediation actions</h2>{table(acts, ['Action', 'Control', 'Priority', 'Status', 'Due'])}
+{table([p["exit"]] if p["exit"] else [], ["Exit plan (register)", "Alternative identified", "Transition period (months)", "Last review", "Assessment"])}
+<h2>6. Linked ICT risks</h2>{table(risks, ["Risk", "Title", "Residual", "Status"])}
+<h2>7. Third-party remediation actions</h2>{table(acts, ["Action", "Control", "Priority", "Status", "Due"])}
 <p style="font-size:.8rem;color:#555">Generated by RegTech DRCI V3 from the synthetic dataset. Scores are ordinal judgements per the documented methodology.</p>
 </body></html>"""

@@ -53,14 +53,24 @@ def tier_third_parties(ds: Dataset) -> list[dict]:
             "data_location": _location_score(tp["data_location"]),
         }
         inherent = round(sum(w[k] * v for k, v in factors.items()), 2)
-        tier = "Tier 1" if inherent >= cfg["tier_thresholds"]["tier1"] else "Tier 2" if inherent >= cfg["tier_thresholds"]["tier2"] else "Tier 3"
+        tier = (
+            "Tier 1"
+            if inherent >= cfg["tier_thresholds"]["tier1"]
+            else "Tier 2"
+            if inherent >= cfg["tier_thresholds"]["tier2"]
+            else "Tier 3"
+        )
 
         dd_age = months_between(date.fromisoformat(str(tp["last_due_diligence"])), ds.as_of)
         age_cfg = af["due_diligence_age_months"]
         assurance_parts = {
             "contract": af["contract"].get(tp["art30_contract_status"], af["contract"]["default"]),
             "exit_plan": af["exit_plan"].get(tp["exit_plan"].split(" (")[0], af["exit_plan"]["default"]),
-            "due_diligence_currency": 1.0 if dd_age <= age_cfg["current"] else 0.5 if dd_age <= age_cfg["aging"] else 0.0,
+            "due_diligence_currency": 1.0
+            if dd_age <= age_cfg["current"]
+            else 0.5
+            if dd_age <= age_cfg["aging"]
+            else 0.0,
             "subcontractors_documented": 1.0 if tp.get("subcontractors_documented") else 0.0,
             "due_diligence_before_contract": 1.0 if tp.get("due_diligence_before_contract") else 0.0,
         }
@@ -74,9 +84,13 @@ def tier_third_parties(ds: Dataset) -> list[dict]:
         gaps = [k.replace("_", " ") for k, v in assurance_parts.items() if v < 1.0]
         notes = []
         if tp.get("designated_ctpp"):
-            notes.append("Designated CTPP (ESAs, 18 Nov 2025): ESA oversight does not reduce the entity's own responsibility (DORA Art. 28(1)).")
+            notes.append(
+                "Designated CTPP (ESAs, 18 Nov 2025): ESA oversight does not reduce the entity's own responsibility (DORA Art. 28(1))."
+            )
         if "Not required" in tp["exit_plan"]:
-            notes.append("Exit-plan exemption for a regulated provider is an UNRESOLVED interpretation (see interpretations register INT-07).")
+            notes.append(
+                "Exit-plan exemption for a regulated provider is an UNRESOLVED interpretation (see interpretations register INT-07)."
+            )
         rows.append(
             {
                 "Third party": tp["id"],

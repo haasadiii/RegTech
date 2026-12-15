@@ -87,13 +87,13 @@ class RequirementAssessment:
     # --- V2: four separated dimensions -------------------------------------
     maturity_min: Optional[int]
     maturity_mean: Optional[float]
-    effectiveness_summary: str          # worst assessed effectiveness of mapped controls
-    evidence_sufficiency: str           # Sufficient | Insufficient | No evidence | n/a
-    compliance_score: Optional[float]   # demonstrated basis
+    effectiveness_summary: str  # worst assessed effectiveness of mapped controls
+    evidence_sufficiency: str  # Sufficient | Insufficient | No evidence | n/a
+    compliance_score: Optional[float]  # demonstrated basis
     asserted_score: Optional[float]
-    baseline_status: str                # score-only status before gates
-    compliance_status: str              # regulatory assessment conclusion (after gates)
-    status_class: str                   # met | partial | not_met | unable | na
+    baseline_status: str  # score-only status before gates
+    compliance_status: str  # regulatory assessment conclusion (after gates)
+    status_class: str  # met | partial | not_met | unable | na
     gates: list[str] = field(default_factory=list)
     testing_gap: bool = False
     evidence_gaps: list[str] = field(default_factory=list)
@@ -152,7 +152,12 @@ def _implementation_status(cas: list[ControlAssessment]) -> str:
 
 
 def _label(cls: str, labels: dict) -> str:
-    return {"met": labels["met"], "partial": labels["partial"], "not_met": labels["not_met"], "unable": labels["unable"]}[cls]
+    return {
+        "met": labels["met"],
+        "partial": labels["partial"],
+        "not_met": labels["not_met"],
+        "unable": labels["unable"],
+    }[cls]
 
 
 def assess_requirement(req: Requirement, ds: Dataset, cas: dict[str, ControlAssessment]) -> RequirementAssessment:
@@ -199,18 +204,36 @@ def assess_requirement(req: Requirement, ds: Dataset, cas: dict[str, ControlAsse
 
     if req.applicability_status == "Not applicable":
         return RequirementAssessment(
-            **common, implementation_status="Not applicable", maturity_min=None, maturity_mean=None,
-            effectiveness_summary="n/a", evidence_sufficiency="n/a", compliance_score=None, asserted_score=None,
-            baseline_status="Not applicable", compliance_status="Not applicable", status_class="na",
+            **common,
+            implementation_status="Not applicable",
+            maturity_min=None,
+            maturity_mean=None,
+            effectiveness_summary="n/a",
+            evidence_sufficiency="n/a",
+            compliance_score=None,
+            asserted_score=None,
+            baseline_status="Not applicable",
+            compliance_status="Not applicable",
+            status_class="na",
             rationale=f"Not applicable: {req.applicability_rationale}",
         )
     if not mapped:
         gates = ["DESIGN_GAP"] if g["design_gap"] else []
         return RequirementAssessment(
-            **common, implementation_status="No control mapped", maturity_min=0, maturity_mean=0.0,
-            effectiveness_summary="No control", evidence_sufficiency="No evidence", compliance_score=0.0,
-            asserted_score=0.0, baseline_status=labels["not_met"], compliance_status=labels["not_met"],
-            status_class="not_met", gates=gates, testing_gap=True, rationale=GATE_TEXT["DESIGN_GAP"],
+            **common,
+            implementation_status="No control mapped",
+            maturity_min=0,
+            maturity_mean=0.0,
+            effectiveness_summary="No control",
+            evidence_sufficiency="No evidence",
+            compliance_score=0.0,
+            asserted_score=0.0,
+            baseline_status=labels["not_met"],
+            compliance_status=labels["not_met"],
+            status_class="not_met",
+            gates=gates,
+            testing_gap=True,
+            rationale=GATE_TEXT["DESIGN_GAP"],
         )
 
     demo = round(mean(ca.scores[m["score_basis"]] for ca in mapped), 3)
@@ -249,10 +272,12 @@ def assess_requirement(req: Requirement, ds: Dataset, cas: dict[str, ControlAsse
     worst = min((ca.assessed_effectiveness for ca in mapped), key=EFFECTIVENESS_ORDER.index)
     suff = "Sufficient" if not ev_bad else "Insufficient"
     parts = [
-        "Controls: " + ", ".join(
+        "Controls: "
+        + ", ".join(
             f"{d['id']}{' [KEY]' if d['key'] else ''} {d['rating'].lower()} (demonstrated {d['score']:.2f}, maturity {d['maturity']}, evidence {d['evidence'].lower()})"
             for d in details
-        ) + ".",
+        )
+        + ".",
         f"Mean demonstrated score {demo:.2f} (asserted {asserted:.2f}) -> score-only status {_label(baseline, labels)}.",
     ]
     for gate in gates:
@@ -293,6 +318,7 @@ def assess_requirements(ds: Dataset, cas: dict[str, ControlAssessment]) -> list[
 
 
 # --------------------------------------------------------------------------- crosswalk
+
 
 def theme_matrix(ds: Dataset) -> list[dict]:
     """Theme x framework matrix of requirement IDs (illustrative thematic crosswalk)."""
@@ -368,6 +394,7 @@ def control_coverage(ds: Dataset, cas: dict[str, ControlAssessment]) -> list[dic
 
 
 # --------------------------------------------------------------------------- gaps
+
 
 def gap_register(ds: Dataset, ras: list[RequirementAssessment], cas: dict[str, ControlAssessment]) -> list[dict]:
     """Requirement, control, control-exception and evidence gaps."""
@@ -461,7 +488,11 @@ def gap_register(ds: Dataset, ras: list[RequirementAssessment], cas: dict[str, C
                         "Reference": es.evidence.id,
                         "Framework": "",
                         "Description": f"{es.evidence.title} ({cid}) is {es.status.lower()}"
-                        + (f": {es.age_months} months old vs {es.validity_months}-month validity" if es.status == OUTDATED else ""),
+                        + (
+                            f": {es.age_months} months old vs {es.validity_months}-month validity"
+                            if es.status == OUTDATED
+                            else ""
+                        ),
                         "Severity": "Medium" if (es.status == MISSING or ca.key_control) else "Low",
                         "Owner": c.owner,
                         "Linked risks": "",

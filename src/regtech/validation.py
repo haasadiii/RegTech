@@ -18,7 +18,7 @@ VALID_RELEVANCE = {"primary", "supporting"}
 
 @dataclass(frozen=True)
 class Issue:
-    level: str   # ERROR | WARNING
+    level: str  # ERROR | WARNING
     code: str
     message: str
 
@@ -112,9 +112,7 @@ def validate(ds: Dataset) -> list[Issue]:
         if c.last_test_date and c.last_test_date > ds.as_of:
             err("FUTURE_DATE", f"{c.id}: test date after assessment date")
 
-    used = {c for r in ds.requirements for c in r.controls} | {
-        l.control_id for rk in ds.risks for l in rk.controls
-    }
+    used = {c for r in ds.requirements for c in r.controls} | {l.control_id for rk in ds.risks for l in rk.controls}
     for cid in ds.controls:
         if "#dup" not in cid and cid not in used:
             warn("ORPHAN_CONTROL", f"{cid}: not mapped to any requirement or risk")

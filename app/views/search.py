@@ -12,7 +12,9 @@ if q:
     hits = []
     for r in res.requirements:
         if ql in f"{r.req.id} {r.req.ref} {r.req.title} {r.req.summary}".lower():
-            hits.append({"Type": "Requirement", "ID": r.req.id, "Title": f"{r.req.ref} — {r.req.title}", "Page": "Regulatory"})
+            hits.append(
+                {"Type": "Requirement", "ID": r.req.id, "Title": f"{r.req.ref} — {r.req.title}", "Page": "Regulatory"}
+            )
     for cid, ca in res.controls.items():
         if ql in f"{cid} {ca.control.name} {ca.control.owner} {ca.control.description}".lower():
             hits.append({"Type": "Control", "ID": cid, "Title": ca.control.name, "Page": "Controls"})
