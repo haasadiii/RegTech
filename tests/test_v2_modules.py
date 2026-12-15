@@ -2,7 +2,6 @@
 
 import json
 import shutil
-from datetime import date
 from pathlib import Path
 
 import pytest
@@ -17,13 +16,16 @@ from regtech.remediation import WorkflowError, apply_updates
 
 # ------------------------------------------------------------------ remediation
 
+
 def test_every_gap_has_an_action(result):
     rec = result.remediation_reconciliation
     assert rec["uncovered"] == [] and rec["covered"] == rec["gaps"] == len(result.gaps)
 
 
 def test_no_remediation_progress_is_claimed(result):
-    assert all(a.status == "Open" and a.retest_result == "Not performed" and a.approved_by is None for a in result.actions)
+    assert all(
+        a.status == "Open" and a.retest_result == "Not performed" and a.approved_by is None for a in result.actions
+    )
 
 
 def test_priorities_and_deadlines(result, base_ds):
@@ -44,7 +46,13 @@ def test_workflow_happy_path(ds):
     a = _action(res)
     upd = [
         {"action_id": a.id, "status": "In progress", "date": "2027-01-05", "by": a.owner},
-        {"action_id": a.id, "status": "Ready for retest", "date": "2027-02-01", "by": a.owner, "closure_evidence": "PIM export"},
+        {
+            "action_id": a.id,
+            "status": "Ready for retest",
+            "date": "2027-02-01",
+            "by": a.owner,
+            "closure_evidence": "PIM export",
+        },
         {"action_id": a.id, "status": "Retest passed", "date": "2027-02-20", "by": "Internal Audit"},
         {"action_id": a.id, "status": "Closed", "date": "2027-02-25", "by": "CRO"},
     ]
@@ -57,11 +65,21 @@ def test_workflow_happy_path(ds):
     "updates,msg",
     [
         ([{"status": "Closed", "date": "2027-01-01", "by": "CRO"}], "not allowed"),
-        ([{"status": "In progress", "date": "2027-01-01", "by": "x"},
-          {"status": "Ready for retest", "date": "2027-01-02", "by": "x"}], "closure evidence"),
-        ([{"status": "In progress", "date": "2027-01-01", "by": "x"},
-          {"status": "Ready for retest", "date": "2027-01-02", "by": "x", "closure_evidence": "e"},
-          {"status": "Retest passed", "date": "2027-01-03", "by": "OWNER"}], "independent"),
+        (
+            [
+                {"status": "In progress", "date": "2027-01-01", "by": "x"},
+                {"status": "Ready for retest", "date": "2027-01-02", "by": "x"},
+            ],
+            "closure evidence",
+        ),
+        (
+            [
+                {"status": "In progress", "date": "2027-01-01", "by": "x"},
+                {"status": "Ready for retest", "date": "2027-01-02", "by": "x", "closure_evidence": "e"},
+                {"status": "Retest passed", "date": "2027-01-03", "by": "OWNER"},
+            ],
+            "independent",
+        ),
         ([{"status": "Risk accepted", "date": "2027-01-01", "by": "OWNER"}], "approver"),
     ],
 )
@@ -79,6 +97,7 @@ def test_workflow_rules_enforced(result, updates, msg):
 
 
 # ------------------------------------------------------------------ third-party risk
+
 
 def test_third_party_tiering(result):
     t = {r["Third party"]: r for r in result.third_party_tiers}
@@ -113,6 +132,7 @@ def test_rfi_bank(result):
 
 # ------------------------------------------------------------------ SQLite + SQL
 
+
 def test_sql_layer(result, root, tmp_path):
     db = build_database(result, tmp_path / "t.db")
     out = run_sql_files(db, root / "sql", tmp_path / "res")
@@ -122,12 +142,17 @@ def test_sql_layer(result, root, tmp_path):
     for fs in result.framework_summary:
         row = by_fw[fs["Framework"]]
         assert (row["met"], row["partial"], row["not_met"], row["unable_to_conclude"]) == (
-            fs["Met"], fs["Partial"], fs["Not met"], fs["Unable to conclude"])
+            fs["Met"],
+            fs["Partial"],
+            fs["Not met"],
+            fs["Unable to conclude"],
+        )
     assert {r["control_id"] for r in out["03_key_control_failures"]} == {"CTL-IAM-03", "CTL-TPR-03", "CTL-TPR-05"}
     assert len(out["06_risks_above_appetite"]) == result.kpis()["risks_above_appetite"]
 
 
 # ------------------------------------------------------------------ documents
+
 
 def test_policies_render(result, root, tmp_path):
     paths = render_policies(result.dataset, result.controls, root, tmp_path)
@@ -147,6 +172,7 @@ def test_reports_carry_disclaimers(result):
 
 # ------------------------------------------------------------------ verification
 
+
 def test_reference_verification_register(result):
     reg = {r["Requirement ID"]: r for r in result.reference_register}
     assert len(reg) == len(result.requirements)
@@ -158,6 +184,7 @@ def test_reference_verification_register(result):
 
 
 # ------------------------------------------------------------------ V1 vs V2
+
 
 def test_v1_reimplementation_matches_published_v1(result):
     v1 = json.loads((Path(__file__).parent / "fixtures" / "v1_reference.json").read_text())["requirements"]
@@ -176,7 +203,10 @@ def test_comparison_summary(result):
 
 # ------------------------------------------------------------------ Excel working papers
 
-@pytest.mark.skipif(shutil.which("soffice") is None and shutil.which("libreoffice") is None, reason="LibreOffice not installed")
+
+@pytest.mark.skipif(
+    shutil.which("soffice") is None and shutil.which("libreoffice") is None, reason="LibreOffice not installed"
+)
 def test_excel_formulas_reconcile_with_engine(result, tmp_path):
     from regtech.excel_check import verify_workbook
     from regtech.reporting import write_excel

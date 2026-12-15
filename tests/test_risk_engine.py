@@ -15,7 +15,16 @@ from regtech.risk import (
 
 @pytest.mark.parametrize(
     "score,expected",
-    [(1, "Low"), (4, "Low"), (4.1, "Moderate"), (9, "Moderate"), (9.01, "High"), (14, "High"), (14.5, "Critical"), (25, "Critical")],
+    [
+        (1, "Low"),
+        (4, "Low"),
+        (4.1, "Moderate"),
+        (9, "Moderate"),
+        (9.01, "High"),
+        (14, "High"),
+        (14.5, "Critical"),
+        (25, "Critical"),
+    ],
 )
 def test_rating_band_boundaries(base_ds, score, expected):
     assert rating_for(score, base_ds.methodology) == expected
@@ -30,9 +39,9 @@ def test_impact_aggregation_max_and_weighted(ds):
 
 
 def test_residual_component_bounds():
-    assert residual_component(5, 0.0, 0.8) == 5           # no controls -> unchanged
+    assert residual_component(5, 0.0, 0.8) == 5  # no controls -> unchanged
     assert residual_component(5, 1.0, 0.8) == pytest.approx(1.8)  # floor = 1 + 4 x 0.2
-    assert residual_component(1, 1.0, 0.8) == 1           # cannot go below 1
+    assert residual_component(1, 1.0, 0.8) == 1  # cannot go below 1
     for lvl in range(1, 6):
         for ce in (0, 0.25, 0.5, 0.75, 1):
             assert 1 <= residual_component(lvl, ce, 0.8) <= lvl
@@ -68,7 +77,11 @@ def test_risk_specific_override_is_used_and_traced(result):
 def test_better_controls_never_increase_residual(ds):
     before = {r.risk.id: r.residual_score for r in assess_dataset(ds).risks}
     for c in ds.controls.values():
-        c.implementation_status, c.design_effectiveness, c.operating_effectiveness = "Implemented", "Effective", "Effective"
+        c.implementation_status, c.design_effectiveness, c.operating_effectiveness = (
+            "Implemented",
+            "Effective",
+            "Effective",
+        )
         if c.last_test_date is None:
             c.last_test_date = ds.as_of
     after = {r.risk.id: r.residual_score for r in assess_dataset(ds).risks}
@@ -103,6 +116,15 @@ def test_heat_maps_place_every_risk_once(result):
 
 
 def test_all_nine_risk_categories_covered(result):
-    expected = {"Cybersecurity", "Operational", "Cloud security", "Data privacy", "AI governance",
-                "Third-party ICT", "Access management", "Business continuity", "Information security"}
+    expected = {
+        "Cybersecurity",
+        "Operational",
+        "Cloud security",
+        "Data privacy",
+        "AI governance",
+        "Third-party ICT",
+        "Access management",
+        "Business continuity",
+        "Information security",
+    }
     assert {r.risk.category for r in result.risks} == expected

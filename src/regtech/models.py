@@ -35,7 +35,7 @@ class Requirement:
     title: str
     summary: str
     source_url: str
-    applicability_status: str          # Applicable | Conditional | Not applicable
+    applicability_status: str  # Applicable | Conditional | Not applicable
     applicability_condition: str
     applicability_rationale: str
     themes: list[str]
@@ -102,7 +102,7 @@ class Risk:
     owner: str
     likelihood: int
     likelihood_rationale: str
-    impact: dict[str, int]            # full dimension names -> 1..5
+    impact: dict[str, int]  # full dimension names -> 1..5
     controls: list[RiskControlLink]
 
 

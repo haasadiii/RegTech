@@ -63,8 +63,11 @@ def test_status_labels_follow_source_category(result):
         if ra.status_class == "na":
             continue
         legal = ra.category in LEGAL_CATEGORIES
-        allowed = ({"Compliant", "Partially compliant", "Non-compliant"} if legal
-                   else {"Aligned", "Partially aligned", "Not aligned"}) | {"Unable to conclude"}
+        allowed = (
+            {"Compliant", "Partially compliant", "Non-compliant"}
+            if legal
+            else {"Aligned", "Partially aligned", "Not aligned"}
+        ) | {"Unable to conclude"}
         assert ra.compliance_status in allowed, ra.req.id
 
 
@@ -73,7 +76,13 @@ def test_gates_explain_every_departure_from_score(result, base_ds):
     for ra in result.requirements:
         if ra.compliance_score is None:
             continue
-        baseline = "met" if ra.compliance_score >= t["fully_met"] else "partial" if ra.compliance_score >= t["partially_met"] else "not_met"
+        baseline = (
+            "met"
+            if ra.compliance_score >= t["fully_met"]
+            else "partial"
+            if ra.compliance_score >= t["partially_met"]
+            else "not_met"
+        )
         if not ra.gates:
             assert ra.status_class == baseline, ra.req.id
         elif "CRITICAL_CONTROL" in ra.gates:
@@ -98,10 +107,23 @@ def test_control_mappings_are_flagged_illustrative(result):
 
 
 def test_required_spec_fields_present(result):
-    required = ["Requirement ID", "Framework", "Reference", "Official source URL", "Requirement summary (paraphrased)",
-                "Applicability conditions", "Associated risks", "Control objective", "Proposed controls",
-                "Required evidence", "Control owner", "Assessment frequency", "Implementation status",
-                "Assessment rationale", "Obligation nature"]
+    required = [
+        "Requirement ID",
+        "Framework",
+        "Reference",
+        "Official source URL",
+        "Requirement summary (paraphrased)",
+        "Applicability conditions",
+        "Associated risks",
+        "Control objective",
+        "Proposed controls",
+        "Required evidence",
+        "Control owner",
+        "Assessment frequency",
+        "Implementation status",
+        "Assessment rationale",
+        "Obligation nature",
+    ]
     for ra in result.requirements:
         row = ra.as_row({r.id: r.title for r in result.dataset.risks})
         for f in required:
@@ -124,7 +146,8 @@ def test_overlaps_cross_frameworks_and_share_controls(result):
 
 def test_dora_and_nist_overlap_on_core_themes(result):
     pairs = {(o["Framework A"], o["Framework B"]) for o in result.overlaps} | {
-        (o["Framework B"], o["Framework A"]) for o in result.overlaps}
+        (o["Framework B"], o["Framework A"]) for o in result.overlaps
+    }
     for other in ("NIST_CSF", "GDPR", "ISO27001", "CSSF"):
         assert ("DORA", other) in pairs
 

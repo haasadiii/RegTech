@@ -17,27 +17,41 @@ from .models import Dataset
 
 DOCS = {
     "information_security_policy": {
-        "doc_id": "ACFM-POL-ISP", "owner": "CISO", "approver": "Board of Directors",
+        "doc_id": "ACFM-POL-ISP",
+        "owner": "CISO",
+        "approver": "Board of Directors",
         "review": "Annual and after major ICT incidents (DORA Art. 6(5))",
-        "controls": lambda c: c.domain in ("Governance", "Information security", "Asset management", "Risk management", "Cloud security"),
+        "controls": lambda c: (
+            c.domain in ("Governance", "Information security", "Asset management", "Risk management", "Cloud security")
+        ),
     },
     "access_control_policy": {
-        "doc_id": "ACFM-POL-ACP", "owner": "CISO", "approver": "CRO (Conducting Officer — Risk)",
-        "review": "Annual", "controls": lambda c: c.domain == "Identity & access",
+        "doc_id": "ACFM-POL-ACP",
+        "owner": "CISO",
+        "approver": "CRO (Conducting Officer — Risk)",
+        "review": "Annual",
+        "controls": lambda c: c.domain == "Identity & access",
     },
     "incident_response_procedure": {
-        "doc_id": "ACFM-PRC-IRP", "owner": "CISO", "approver": "CRO (Conducting Officer — Risk)",
+        "doc_id": "ACFM-PRC-IRP",
+        "owner": "CISO",
+        "approver": "CRO (Conducting Officer — Risk)",
         "review": "Annual and after each major incident or exercise",
         "controls": lambda c: c.domain in ("Incident management", "Detection") or c.id in ("CTL-PRV-05", "CTL-BCM-04"),
     },
     "ai_governance_policy": {
-        "doc_id": "ACFM-POL-AIG", "owner": "Head of Data & AI", "approver": "Board of Directors",
+        "doc_id": "ACFM-POL-AIG",
+        "owner": "Head of Data & AI",
+        "approver": "Board of Directors",
         "review": "Annual and on AI Act guidance or amendments",
         "controls": lambda c: c.domain == "AI governance" or c.id in ("CTL-PRV-02", "CTL-PRV-03", "CTL-TPR-02"),
     },
     "security_awareness_programme": {
-        "doc_id": "ACFM-PRG-AWR", "owner": "CISO (with DPO and Head of Data & AI)", "approver": "CRO (Conducting Officer — Risk)",
-        "review": "Annual", "controls": lambda c: c.domain == "Awareness" or c.id in ("CTL-AI-02", "CTL-GOV-02"),
+        "doc_id": "ACFM-PRG-AWR",
+        "owner": "CISO (with DPO and Head of Data & AI)",
+        "approver": "CRO (Conducting Officer — Risk)",
+        "review": "Annual",
+        "controls": lambda c: c.domain == "Awareness" or c.id in ("CTL-AI-02", "CTL-GOV-02"),
     },
 }
 

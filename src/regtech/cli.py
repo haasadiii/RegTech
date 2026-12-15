@@ -1,14 +1,14 @@
 """Command-line interface (V2).
 
-    regtech run            full pipeline -> outputs/ (CSV, JSON, Excel, HTML, SQLite, SQL results,
-                           policies, executive report, V1 vs V2 comparison, manifest)
-    regtech validate       data-integrity checks only
-    regtech summary        console summary
-    regtech requirements   [--framework DORA] [--status not_met|partial|met|unable|na]
-    regtech risk R-07      one risk with its calculation trace
-    regtech sql            (re)build the SQLite DB and run sql/*.sql
-    regtech verify-excel   recalculate the workbook with LibreOffice and reconcile
-    regtech remediation    list remediation actions
+regtech run            full pipeline -> outputs/ (CSV, JSON, Excel, HTML, SQLite, SQL results,
+                       policies, executive report, V1 vs V2 comparison, manifest)
+regtech validate       data-integrity checks only
+regtech summary        console summary
+regtech requirements   [--framework DORA] [--status not_met|partial|met|unable|na]
+regtech risk R-07      one risk with its calculation trace
+regtech sql            (re)build the SQLite DB and run sql/*.sql
+regtech verify-excel   recalculate the workbook with LibreOffice and reconcile
+regtech remediation    list remediation actions
 """
 
 from __future__ import annotations
@@ -40,34 +40,50 @@ def cmd_validate(args) -> int:
     for i in issues:
         print(f"[{i.level}] {i.code}: {i.message}")
     n_err = sum(i.level == "ERROR" for i in issues)
-    print(f"{len(ds.requirements)} requirements, {len(ds.controls)} controls, {len(ds.evidence)} evidence items, "
-          f"{len(ds.risks)} risks checked: {n_err} errors, {len(issues) - n_err} warnings.")
+    print(
+        f"{len(ds.requirements)} requirements, {len(ds.controls)} controls, {len(ds.evidence)} evidence items, "
+        f"{len(ds.risks)} risks checked: {n_err} errors, {len(issues) - n_err} warnings."
+    )
     return 1 if has_errors(issues) else 0
 
 
 def _print_summary(res) -> None:
     k = res.kpis()
-    print(f"\n{PROJECT_NAME} v{__version__} — {res.dataset.company['entity']['legal_name']} — as of {res.dataset.as_of}")
+    print(
+        f"\n{PROJECT_NAME} v{__version__} — {res.dataset.company['entity']['legal_name']} — as of {res.dataset.as_of}"
+    )
     print("SYNTHETIC DATA — no legal compliance, audit assurance or real control testing is claimed.")
     print("-" * 100)
-    print(f"Requirements: {k['requirements_total']} ({k['requirements_applicable']} applicable) | met {k['requirements_met']} | "
-          f"partial {k['requirements_partial']} | not met {k['requirements_not_met']} | unable {k['requirements_unable']} | "
-          f"gate-limited {k['requirements_gate_limited']}")
-    print(f"Controls: {k['controls_effective']}/{k['controls_total']} effective | key failed {k['controls_key_failed']}/{k['controls_key']} | "
-          f"not demonstrated {k['controls_not_demonstrated']} | evidence insufficient {k['controls_evidence_insufficient']}")
-    print(f"Risks ({k['residual_basis']} basis): above appetite {k['risks_above_appetite']} "
-          f"(if assertions proven: {k['risks_above_appetite_if_asserted']}) | outside tolerance {k['risks_outside_tolerance']}")
-    print(f"Remediation: {k['remediation_actions']} actions (P1 {k['remediation_p1']}), gaps without action {k['gaps_without_action']}")
+    print(
+        f"Requirements: {k['requirements_total']} ({k['requirements_applicable']} applicable) | met {k['requirements_met']} | "
+        f"partial {k['requirements_partial']} | not met {k['requirements_not_met']} | unable {k['requirements_unable']} | "
+        f"gate-limited {k['requirements_gate_limited']}"
+    )
+    print(
+        f"Controls: {k['controls_effective']}/{k['controls_total']} effective | key failed {k['controls_key_failed']}/{k['controls_key']} | "
+        f"not demonstrated {k['controls_not_demonstrated']} | evidence insufficient {k['controls_evidence_insufficient']}"
+    )
+    print(
+        f"Risks ({k['residual_basis']} basis): above appetite {k['risks_above_appetite']} "
+        f"(if assertions proven: {k['risks_above_appetite_if_asserted']}) | outside tolerance {k['risks_outside_tolerance']}"
+    )
+    print(
+        f"Remediation: {k['remediation_actions']} actions (P1 {k['remediation_p1']}), gaps without action {k['gaps_without_action']}"
+    )
     print("-" * 100)
     print(f"{'Framework':<10}{'Req':>5}{'Met':>6}{'Part':>6}{'Not':>6}{'Unable':>8}{'N/A':>6}{'Gated':>7}")
     for f in res.framework_summary:
-        print(f"{f['Framework']:<10}{f['Requirements']:>5}{f['Met']:>6}{f['Partial']:>6}{f['Not met']:>6}"
-              f"{f['Unable to conclude']:>8}{f['Not applicable']:>6}{f['Gate-limited']:>7}")
+        print(
+            f"{f['Framework']:<10}{f['Requirements']:>5}{f['Met']:>6}{f['Partial']:>6}{f['Not met']:>6}"
+            f"{f['Unable to conclude']:>8}{f['Not applicable']:>6}{f['Gate-limited']:>7}"
+        )
     print("-" * 100)
     print(f"{'Risk':<6}{'Category':<22}{'Inh':>5}{'Res(D)':>8}{'Res(A)':>8}  Appetite status")
     for ra in res.risks:
-        print(f"{ra.risk.id:<6}{ra.risk.category:<22}{ra.inherent_score:>5}{ra.residual_score:>8}"
-              f"{ra.residual_by_basis['asserted']:>8}  {ra.appetite_status}")
+        print(
+            f"{ra.risk.id:<6}{ra.risk.category:<22}{ra.inherent_score:>5}{ra.residual_score:>8}"
+            f"{ra.residual_by_basis['asserted']:>8}  {ra.appetite_status}"
+        )
 
 
 def cmd_run(args) -> int:
@@ -133,8 +149,10 @@ def cmd_requirements(args) -> int:
         if args.status and ra.status_class != args.status:
             continue
         score = "  n/a" if ra.compliance_score is None else f"{ra.compliance_score:5.2f}"
-        print(f"{ra.req.id:<16}{ra.req.framework:<10}{ra.req.ref:<30.30}{score}  {ra.compliance_status:<20} "
-              f"{','.join(ra.gates):<26} {ra.req.title}")
+        print(
+            f"{ra.req.id:<16}{ra.req.framework:<10}{ra.req.ref:<30.30}{score}  {ra.compliance_status:<20} "
+            f"{','.join(ra.gates):<26} {ra.req.title}"
+        )
     return 0
 
 
@@ -177,7 +195,9 @@ def cmd_remediation(args) -> int:
     res = run_assessment(args.root, args.config)
     for a in res.actions:
         print(f"{a.id} {a.priority} {a.control_id:<11} due {a.due} {a.status:<10} {a.owner:<36} {a.priority_reason}")
-    print(f"\n{len(res.actions)} actions; gaps covered {res.remediation_reconciliation['covered']}/{res.remediation_reconciliation['gaps']}")
+    print(
+        f"\n{len(res.actions)} actions; gaps covered {res.remediation_reconciliation['covered']}/{res.remediation_reconciliation['gaps']}"
+    )
     return 0
 
 

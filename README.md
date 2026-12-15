@@ -1,10 +1,18 @@
 # RegTech DRCI V3: Digital Risk & Compliance Intelligence
 
+[![CI](https://github.com/haasadiii/RegTech/actions/workflows/ci.yml/badge.svg)](https://github.com/haasadiii/RegTech/actions/workflows/ci.yml)
+[![Live dashboard](https://img.shields.io/badge/live%20demo-dashboard-0b4f8a)](https://haasadiii.github.io/RegTech/)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)
+![Tests](https://img.shields.io/badge/tests-243%20passing-success)
+[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+
 **Evidence-gated GRC platform for a (fictional) Luxembourg fund manager: DORA · GDPR · EU AI Act · CSSF · NIST CSF 2.0 · ISO/IEC 27001**
 
 **Author:** Hamid Asadi, University of Luxembourg (Digital Transformation, FinTech, Technology Risk, Digital Security and Compliance)
 
 > **Independent, AI-assisted portfolio project.** It is not affiliated with, or endorsed by, any consulting firm, supervisor or standards body. All organisational data (Ardenne Crest Fund Management S.A., its systems, people, tests, evidence, incidents, vendors and AI systems) is **synthetic**. It is not a certified GRC product, not an audit engagement and not legal advice. See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+
+**[▶ Open the live dashboard](https://haasadiii.github.io/RegTech/)** to see the full assessment of record in your browser, with nothing to install. To run the interactive application with its workflows, follow the [5-minute local setup](#try-it-5-minutes) or the [Streamlit Community Cloud steps](docs/DEPLOYMENT.md#streamlit-community-cloud).
 
 ![Executive dashboard](docs/screenshots/02_dashboard.png)
 
@@ -114,7 +122,7 @@ Installation, Docker, CI, hosting options and reset are covered in [docs/DEPLOYM
 | [Portfolio case study (PDF)](docs/deliverables/RegTech_V3_Portfolio_Case_Study.pdf) · [Executive report (PDF)](docs/deliverables/RegTech_V3_Executive_Report.pdf) | Project scope, methodology and synthetic results |
 | [Offline dashboard (HTML)](docs/sample/RegTech_V3_Interactive_Dashboard.html) · [Assessment (XLSX)](docs/sample/RegTech_V3_Assessment.xlsx) | Download and open locally; synthetic demonstration outputs |
 | [Methodology (V2)](docs/methodology.md) · [Regulatory sources](docs/regulatory_sources.md) | Gates, scores, formulas; verification approach |
-| [CHANGELOG](CHANGELOG.md) · [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md) · [PROGRESS](PROGRESS.md) · [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) | Project records |
+| [CHANGELOG](CHANGELOG.md) · [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md) · [Implementation plan and progress](docs/history/) | Project records |
 
 ## Repository layout
 

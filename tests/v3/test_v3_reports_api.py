@@ -1,4 +1,5 @@
 """Report generation, workbook/SQL reconciliation, HTML/CSV injection safety, dashboard consistency and the REST API."""
+
 import json
 import re
 import shutil
@@ -16,10 +17,11 @@ def test_kpis_are_derived_from_engine_data(pf_ro):
     k = {x.key: x for x in pf_ro.kpis()}
     snap = pf_ro.snapshot()
     res = snap.result
-    assert len(k) >= 15 and all(x.page for x in k.values())                         # every KPI drills down to a page
+    assert len(k) >= 15 and all(x.page for x in k.values())  # every KPI drills down to a page
     risks_above = sum(1 for r in res.risks if r.appetite_status != "Within appetite")
     assert k["risks_above"].value == risks_above
     from regtech.v3.service import control_state
+
     eff = sum(control_state(ca) == "Effective" for ca in res.controls.values())
     assert k["ctl_effective"].value == eff
     assert k["overdue"].value == len(pf_ro.overdue())
@@ -29,7 +31,9 @@ def test_framework_posture_sums_to_requirements(pf_ro):
     rows = pf_ro.framework_posture()
     assert sum(r["Requirements"] for r in rows) == len(pf_ro.snapshot().result.requirements)
     for r in rows:
-        assert r["Met"] + r["Partial"] + r["Not met"] + r["Unable to conclude"] + r["Not applicable"] == r["Requirements"]
+        assert (
+            r["Met"] + r["Partial"] + r["Not met"] + r["Unable to conclude"] + r["Not applicable"] == r["Requirements"]
+        )
     assert {r["Category"] for r in rows} >= {"legal_requirement", "voluntary_framework"}
 
 
@@ -50,6 +54,7 @@ def test_manifest_hashes_match_files(built):
 
 def test_workbook_preserves_v2_sheets(built, pf_ro):
     from openpyxl import load_workbook
+
     out, _ = built
     xlsx = next(out.rglob("*.xlsx"))
     names = load_workbook(xlsx, read_only=True).sheetnames
@@ -58,7 +63,9 @@ def test_workbook_preserves_v2_sheets(built, pf_ro):
     assert len(names) >= 29 + 21
 
 
-@pytest.mark.skipif(shutil.which("soffice") is None, reason="LibreOffice not installed — workbook recalculation not run")
+@pytest.mark.skipif(
+    shutil.which("soffice") is None, reason="LibreOffice not installed — workbook recalculation not run"
+)
 def test_workbook_recalculates_without_errors(built):
     out, m = built
     r = json.loads((out / "excel_verification.json").read_text())
@@ -79,13 +86,26 @@ def test_sql_reconciles_with_python(built, pf_ro):
 def test_html_report_is_self_contained_and_escapes_data(pf):
     from regtech.v3.schemas import EvidenceMetadata
     from datetime import date
+
     payload = "</script><script>alert('x')</script><!--"
-    pf.svc.register_evidence(EvidenceMetadata(control_id="CTL-IAM-03", title=payload, evidence_type="Other", classification="Internal",
-                                              owner="CISO", evidence_date=date(2026, 12, 1), synthetic_confirmation=True), "a.txt", b"x", "U")
+    pf.svc.register_evidence(
+        EvidenceMetadata(
+            control_id="CTL-IAM-03",
+            title=payload,
+            evidence_type="Other",
+            classification="Internal",
+            owner="CISO",
+            evidence_date=date(2026, 12, 1),
+            synthetic_confirmation=True,
+        ),
+        "a.txt",
+        b"x",
+        "U",
+    )
     html = reports.interactive_html(pf)
     assert "alert('x')</script>" not in html
     assert "Content-Security-Policy" in html
-    assert not re.search(r"<(script|link)[^>]+src=[\"']https?://", html)               # no external assets
+    assert not re.search(r"<(script|link)[^>]+src=[\"']https?://", html)  # no external assets
     assert "synthetic" in html.lower()
 
 
@@ -133,26 +153,39 @@ def test_requirements_pagination_and_filters(client):
     assert d["total"] > 0 and all(i["framework"] == "DORA" for i in d["items"])
 
 
-@pytest.mark.parametrize("q", ["' OR 1=1 --", "\"; DROP TABLE requirements; --", "<script>alert(1)</script>", "%", "_"])
+@pytest.mark.parametrize("q", ["' OR 1=1 --", '"; DROP TABLE requirements; --', "<script>alert(1)</script>", "%", "_"])
 def test_search_is_injection_safe(client, q):
     r = client.get("/api/v1/requirements", params={"q": q})
     assert r.status_code == 200 and r.json()["total"] < 113
 
 
 def test_consistent_error_envelope(client):
-    for r in (client.get("/api/v1/requirements/NOPE-1"), client.get("/api/v1/controls/CTL-XXX-99"),
-              client.post("/api/v1/scenarios/simulate", json={"template": "Ransomware", "likelihood": 9}),
-              client.post("/api/v1/scenarios/simulate", content=b"{bad json", headers={"content-type": "application/json"}),
-              client.delete("/api/v1/kpis")):
+    for r in (
+        client.get("/api/v1/requirements/NOPE-1"),
+        client.get("/api/v1/controls/CTL-XXX-99"),
+        client.post("/api/v1/scenarios/simulate", json={"template": "Ransomware", "likelihood": 9}),
+        client.post("/api/v1/scenarios/simulate", content=b"{bad json", headers={"content-type": "application/json"}),
+        client.delete("/api/v1/kpis"),
+    ):
         body = r.json()
-        assert r.status_code in (400, 404, 405, 422) and set(body) == {"error"} and {"code", "message"} <= set(body["error"])
+        assert (
+            r.status_code in (400, 404, 405, 422)
+            and set(body) == {"error"}
+            and {"code", "message"} <= set(body["error"])
+        )
 
 
 def test_simulate_and_classify_endpoints(client):
     r = client.post("/api/v1/scenarios/simulate", json={"template": "Ransomware", "remediate_controls": []})
     assert r.status_code == 200 and r.json()["label"].startswith("HYPOTHETICAL")
-    r = client.post("/api/v1/dora/incidents/classify", json={"inputs": {"malicious_unauthorised_access": True},
-                                                             "aware_at": "2026-11-10T09:00", "classified_at": "2026-11-10T10:00"})
+    r = client.post(
+        "/api/v1/dora/incidents/classify",
+        json={
+            "inputs": {"malicious_unauthorised_access": True},
+            "aware_at": "2026-11-10T09:00",
+            "classified_at": "2026-11-10T10:00",
+        },
+    )
     assert r.status_code == 200 and r.json()["major"] is True
     assert r.json()["notice"].startswith("Illustrative") and len(r.json()["deadlines"]) == 3
     r = client.post("/api/v1/ai/classify", json={"role": "deployer", "answers": {"annex_iii_area": "4(a)"}})

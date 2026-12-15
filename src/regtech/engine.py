@@ -60,7 +60,9 @@ class AssessmentResult:
     # ------------------------------------------------------------ KPIs
     def kpis(self) -> dict:
         applicable = [r for r in self.requirements if r.status_class != "na"]
-        legal = [r for r in applicable if r.category in ("legal_requirement", "level2_binding", "supervisory_requirement")]
+        legal = [
+            r for r in applicable if r.category in ("legal_requirement", "level2_binding", "supervisory_requirement")
+        ]
         dora = [r for r in applicable if r.req.framework == "DORA"]
         risks = self.risks
         cs = self.controls.values()
@@ -101,9 +103,15 @@ class AssessmentResult:
             "gaps_without_action": len(self.remediation_reconciliation["uncovered"]),
             "third_parties_tier1": sum(1 for t in self.third_party_tiers if t["Tier"] == "Tier 1"),
             "third_parties_high_concern": sum(1 for t in self.third_party_tiers if t["Overall concern"] == "High"),
-            "references_verified_official": sum(1 for r in self.reference_register if r["Verification status"] == "verified_official"),
-            "references_pending": sum(1 for r in self.reference_register if r["Verification status"] == "pending_paragraph"),
-            "interpretations_unresolved": sum(1 for i in self.interpretations if i["Status"].startswith(("Unresolved", "Assumption"))),
+            "references_verified_official": sum(
+                1 for r in self.reference_register if r["Verification status"] == "verified_official"
+            ),
+            "references_pending": sum(
+                1 for r in self.reference_register if r["Verification status"] == "pending_paragraph"
+            ),
+            "interpretations_unresolved": sum(
+                1 for i in self.interpretations if i["Status"].startswith(("Unresolved", "Assumption"))
+            ),
             "gaps_total": len(self.gaps),
             "gaps_high": sum(1 for g in self.gaps if g["Severity"] == "High"),
             "overlap_pairs": len(self.overlaps),
@@ -119,8 +127,9 @@ def run_assessment(root: Path, config_path: Optional[Path] = None, strict: bool 
     return assess_dataset(load_dataset(Path(root), config_path), strict=strict, root=Path(root))
 
 
-def assess_dataset(ds: Dataset, strict: bool = True, root: Optional[Path] = None,
-                   remediation_updates: Optional[list] = None) -> AssessmentResult:
+def assess_dataset(
+    ds: Dataset, strict: bool = True, root: Optional[Path] = None, remediation_updates: Optional[list] = None
+) -> AssessmentResult:
     """Run every engine on an already-loaded dataset (used by tests and what-if analysis)."""
     root = Path(root) if root else Path(__file__).resolve().parents[2]
     issues = validate(ds)

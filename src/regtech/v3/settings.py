@@ -45,7 +45,7 @@ class Settings:
             mb = float(os.environ.get("REGTECH_MAX_UPLOAD_MB", "5"))
         except ValueError:
             mb = 5.0
-        mb = min(max(mb, 0.1), 25.0)               # secure default bounds
+        mb = min(max(mb, 0.1), 25.0)  # secure default bounds
         level = os.environ.get("REGTECH_LOG_LEVEL", "INFO").upper()
         if level not in ("DEBUG", "INFO", "WARNING", "ERROR"):
             level = "INFO"
@@ -57,7 +57,9 @@ class Settings:
             log_level=level,
             log_json=os.environ.get("REGTECH_LOG_JSON", "1") != "0",
             offline=os.environ.get("REGTECH_OFFLINE", "1") != "0",
-            workspace_mode="per_session" if os.environ.get("REGTECH_WORKSPACE_MODE", "shared") == "per_session" else "shared",
+            workspace_mode="per_session"
+            if os.environ.get("REGTECH_WORKSPACE_MODE", "shared") == "per_session"
+            else "shared",
         )
         values.update(overrides)
         return cls(**values)

@@ -1,5 +1,5 @@
 """Headless Streamlit smoke tests: every page renders without an exception against an isolated workspace."""
-import os
+
 from pathlib import Path
 
 import pytest
@@ -15,6 +15,7 @@ def isolated_env(tmp_path, monkeypatch):
     monkeypatch.setenv("REGTECH_EVIDENCE_DIR", str(tmp_path / "evidence"))
     monkeypatch.chdir(ROOT)
     import ui  # noqa: F401  (app/ on sys.path via conftest)
+
     ui._shared_platform.clear()
     yield
     ui._shared_platform.clear()
@@ -32,9 +33,12 @@ def test_page_renders(isolated_env, page):
     assert "synthetic" in text.lower() or "fictional" in text.lower() or page == "search.py"
 
 
-@pytest.mark.parametrize("raw", ["<script>alert(1)</script>", "<img src=x onerror=alert(1)>", "[click](javascript:alert(1))", "**bold**"])
+@pytest.mark.parametrize(
+    "raw", ["<script>alert(1)</script>", "<img src=x onerror=alert(1)>", "[click](javascript:alert(1))", "**bold**"]
+)
 def test_user_text_is_escaped_before_markdown(raw):
     import ui
+
     out = ui.esc(raw)
     assert "<" not in out and ">" not in out
     assert "](" not in out and "**" not in out
@@ -42,4 +46,7 @@ def test_user_text_is_escaped_before_markdown(raw):
 
 def test_role_switch_is_labelled_as_demo_not_security():
     from regtech.v3.service import ROLE_NOTICE
-    assert "not" in ROLE_NOTICE.lower() and ("security" in ROLE_NOTICE.lower() or "authentication" in ROLE_NOTICE.lower())
+
+    assert "not" in ROLE_NOTICE.lower() and (
+        "security" in ROLE_NOTICE.lower() or "authentication" in ROLE_NOTICE.lower()
+    )

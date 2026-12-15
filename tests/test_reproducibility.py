@@ -17,13 +17,25 @@ def test_end_to_end_outputs_are_reproducible(root, tmp_path):
     _run(root, a)
     _run(root, b)
 
-    deterministic = sorted(p.relative_to(a) for p in a.rglob("*") if p.suffix in {".csv", ".json", ".html", ".md"} and p.name != "run_manifest.json")
+    deterministic = sorted(
+        p.relative_to(a)
+        for p in a.rglob("*")
+        if p.suffix in {".csv", ".json", ".html", ".md"} and p.name != "run_manifest.json"
+    )
     assert len(deterministic) >= 40
     for rel in deterministic:
         assert sha256(a / rel) == sha256(b / rel), rel
 
     wb = load_workbook(a / "RegTech_DRCI_Assessment.xlsx")
-    for sheet in ("Reconciliation", "Controls WP", "Requirements WP", "Risk WP", "Remediation Tracker", "RFP Evaluation", "Heat Maps"):
+    for sheet in (
+        "Reconciliation",
+        "Controls WP",
+        "Requirements WP",
+        "Risk WP",
+        "Remediation Tracker",
+        "RFP Evaluation",
+        "Heat Maps",
+    ):
         assert sheet in wb.sheetnames
 
     manifest = json.loads((a / "run_manifest.json").read_text())

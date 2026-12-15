@@ -21,7 +21,10 @@ from typing import Any, Iterator, Optional
 GENESIS = "0" * 64
 
 MIGRATIONS: list[tuple[int, str, str]] = [
-    (1, "initial workspace schema", """
+    (
+        1,
+        "initial workspace schema",
+        """
 CREATE TABLE audit_log (
   seq INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL, actor TEXT NOT NULL, role TEXT NOT NULL,
   action TEXT NOT NULL, entity_type TEXT NOT NULL, entity_id TEXT NOT NULL, details TEXT NOT NULL,
@@ -69,10 +72,15 @@ CREATE TABLE ai_assessments (
 CREATE TABLE vendor_submissions (
   id INTEGER PRIMARY KEY AUTOINCREMENT, bidder_id TEXT NOT NULL UNIQUE, payload TEXT NOT NULL,
   created_by TEXT NOT NULL, created_at TEXT NOT NULL);
-"""),
-    (2, "workspace settings (assessment date)", """
+""",
+    ),
+    (
+        2,
+        "workspace settings (assessment date)",
+        """
 CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, set_by TEXT NOT NULL, set_at TEXT NOT NULL);
-"""),
+""",
+    ),
 ]
 
 
@@ -84,7 +92,9 @@ def canonical(obj: Any) -> str:
     return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":"), default=str)
 
 
-def event_hash(prev_hash: str, ts: str, actor: str, role: str, action: str, entity_type: str, entity_id: str, details: str) -> str:
+def event_hash(
+    prev_hash: str, ts: str, actor: str, role: str, action: str, entity_type: str, entity_id: str, details: str
+) -> str:
     material = "|".join([prev_hash, ts, actor, role, action, entity_type, entity_id, details])
     return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
@@ -124,7 +134,9 @@ class Workspace:
     def migrate(self) -> list[int]:
         applied = []
         with self._lock, self.connect() as con:
-            con.execute("CREATE TABLE IF NOT EXISTS schema_migrations (version INTEGER PRIMARY KEY, description TEXT, applied_at TEXT)")
+            con.execute(
+                "CREATE TABLE IF NOT EXISTS schema_migrations (version INTEGER PRIMARY KEY, description TEXT, applied_at TEXT)"
+            )
             done = {r[0] for r in con.execute("SELECT version FROM schema_migrations")}
             for version, desc, sql in MIGRATIONS:
                 if version in done:
@@ -139,8 +151,16 @@ class Workspace:
             return con.execute("SELECT COALESCE(MAX(version),0) FROM schema_migrations").fetchone()[0]
 
     # ------------------------------------------------------------------ audit log
-    def audit(self, con: sqlite3.Connection, actor: str, role: str, action: str, entity_type: str, entity_id: str,
-              details: Optional[dict] = None) -> str:
+    def audit(
+        self,
+        con: sqlite3.Connection,
+        actor: str,
+        role: str,
+        action: str,
+        entity_type: str,
+        entity_id: str,
+        details: Optional[dict] = None,
+    ) -> str:
         """Append an audit event inside the caller's transaction (so data + audit commit together)."""
         row = con.execute("SELECT hash FROM audit_log ORDER BY seq DESC LIMIT 1").fetchone()
         prev = row[0] if row else GENESIS
@@ -153,7 +173,9 @@ class Workspace:
         )
         return h
 
-    def audit_events(self, limit: Optional[int] = None, entity_type: Optional[str] = None, entity_id: Optional[str] = None) -> list[dict]:
+    def audit_events(
+        self, limit: Optional[int] = None, entity_type: Optional[str] = None, entity_id: Optional[str] = None
+    ) -> list[dict]:
         sql, args = "SELECT * FROM audit_log", []
         cond = []
         if entity_type:
@@ -178,10 +200,22 @@ class Workspace:
         prev = GENESIS
         for r in rows:
             if r["prev_hash"] != prev:
-                return {"ok": False, "events": len(rows), "first_broken_seq": r["seq"], "reason": "chain link broken (row deleted, inserted or reordered)"}
-            expect = event_hash(prev, r["ts"], r["actor"], r["role"], r["action"], r["entity_type"], r["entity_id"], r["details"])
+                return {
+                    "ok": False,
+                    "events": len(rows),
+                    "first_broken_seq": r["seq"],
+                    "reason": "chain link broken (row deleted, inserted or reordered)",
+                }
+            expect = event_hash(
+                prev, r["ts"], r["actor"], r["role"], r["action"], r["entity_type"], r["entity_id"], r["details"]
+            )
             if expect != r["hash"]:
-                return {"ok": False, "events": len(rows), "first_broken_seq": r["seq"], "reason": "event content altered"}
+                return {
+                    "ok": False,
+                    "events": len(rows),
+                    "first_broken_seq": r["seq"],
+                    "reason": "event content altered",
+                }
             prev = r["hash"]
         return {"ok": True, "events": len(rows), "first_broken_seq": None, "reason": "", "head": prev}
 
@@ -190,8 +224,18 @@ class Workspace:
         with self.connect() as con:
             return con.execute("SELECT COALESCE(MAX(seq),0) FROM audit_log").fetchone()[0]
 
-    CONTENT_TABLES = ("control_tests", "evidence_items", "risk_reassessments", "appetite_overrides", "remediation_events",
-                      "incidents", "incident_events", "ai_assessments", "vendor_submissions", "settings")
+    CONTENT_TABLES = (
+        "control_tests",
+        "evidence_items",
+        "risk_reassessments",
+        "appetite_overrides",
+        "remediation_events",
+        "incidents",
+        "incident_events",
+        "ai_assessments",
+        "vendor_submissions",
+        "settings",
+    )
 
     def has_content(self) -> bool:
         """True if any assessment input has been recorded (audit entries alone, e.g. a reset, do not count)."""
@@ -212,9 +256,22 @@ class Workspace:
             return [dict(r) for r in con.execute(sql, args)]
 
 
-_TABLES = {"control_tests", "evidence_items", "evidence_versions", "risk_reassessments", "appetite_overrides",
-           "remediation_events", "action_ids", "incidents", "incident_events", "ai_assessments", "vendor_submissions",
-           "audit_log", "schema_migrations", "settings"}
+_TABLES = {
+    "control_tests",
+    "evidence_items",
+    "evidence_versions",
+    "risk_reassessments",
+    "appetite_overrides",
+    "remediation_events",
+    "action_ids",
+    "incidents",
+    "incident_events",
+    "ai_assessments",
+    "vendor_submissions",
+    "audit_log",
+    "schema_migrations",
+    "settings",
+}
 # Developer-written clauses only: identifiers, comparison operators and '?' placeholders.
 import re as _re  # noqa: E402
 

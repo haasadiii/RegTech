@@ -14,6 +14,7 @@ def _ra(res, rid):
 
 # ------------------------------------------------------------------ reviewer findings (regression)
 
+
 @pytest.mark.parametrize("rid", ["DORA-09-4D", "GDPR-32", "ISO-A.8.24"])
 def test_reviewer_cases_no_longer_compliant(result, rid):
     ra = _ra(result, rid)
@@ -30,6 +31,7 @@ def test_refreshing_evd019_is_the_only_thing_blocking_dora_09_4d(ds):
 
 # ------------------------------------------------------------------ invariants
 
+
 def test_no_met_conclusion_masks_a_weakness(result):
     for ra in result.requirements:
         if ra.status_class != "met":
@@ -43,6 +45,7 @@ def test_no_met_conclusion_masks_a_weakness(result):
 
 
 # ------------------------------------------------------------------ missing / outdated evidence
+
 
 def test_missing_evidence_only_control_gives_unable_to_conclude(ds):
     # GV.OC-03 maps only to CTL-GOV-05, which has a single evidence item
@@ -70,8 +73,9 @@ def test_outdated_evidence_caps_at_partial(ds):
 
 # ------------------------------------------------------------------ critical (key) control failures
 
+
 def test_failed_key_control_forces_non_compliant(ds):
-    c = ds.controls["CTL-IAM-02"]          # key control; DORA-09-4D also maps CTL-SEC-02 (score 1.0)
+    c = ds.controls["CTL-IAM-02"]  # key control; DORA-09-4D also maps CTL-SEC-02 (score 1.0)
     c.operating_effectiveness = "Ineffective"
     ra = _ra(assess_dataset(ds), "DORA-09-4D")
     assert ra.compliance_status == "Non-compliant" and ra.gates == ["CRITICAL_CONTROL"]
@@ -79,7 +83,7 @@ def test_failed_key_control_forces_non_compliant(ds):
 
 
 def test_failed_non_key_control_does_not_trigger_critical_gate(ds):
-    ds.controls["CTL-SEC-01"].operating_effectiveness = "Ineffective"   # non-key
+    ds.controls["CTL-SEC-01"].operating_effectiveness = "Ineffective"  # non-key
     ra = _ra(assess_dataset(ds), "GDPR-24")
     assert "CRITICAL_CONTROL" not in ra.gates
     assert ra.status_class in ("partial", "not_met")
@@ -93,6 +97,7 @@ def test_shipped_key_control_failures(result):
 
 
 # ------------------------------------------------------------------ untested operating effectiveness
+
 
 def test_untested_only_control_gives_unable_to_conclude(result):
     ra = _ra(result, "DORA-19")
@@ -127,12 +132,14 @@ def test_stale_test_is_not_demonstrated(ds):
 
 # ------------------------------------------------------------------ gate configuration
 
+
 def test_disabling_evidence_cap_restores_score_only_result(ds):
     ds.methodology["compliance"]["gates"]["evidence_cap"] = False
     assert _ra(assess_dataset(ds), "DORA-09-4D").compliance_status == "Compliant"
 
 
 # ------------------------------------------------------------------ conditional applicability
+
 
 @pytest.mark.parametrize("rid", ["AIA-26", "AIA-50", "GDPR-22"])
 def test_conditional_requirements_are_assessed_with_rationale(result, rid):
@@ -156,6 +163,7 @@ def test_conditional_requires_rationale(ds):
 
 # ------------------------------------------------------------------ separated dimensions
 
+
 def test_dimensions_are_independent(result):
     iam03, sec02, inc02 = (result.controls[c] for c in ("CTL-IAM-03", "CTL-SEC-02", "CTL-INC-02"))
     assert iam03.evidence_sufficiency == "Sufficient" and iam03.assessed_effectiveness == "Ineffective"
@@ -164,7 +172,7 @@ def test_dimensions_are_independent(result):
 
 
 def test_maturity_rubric(result):
-    assert result.controls["CTL-TPR-05"].maturity_level == 1          # planned
-    assert result.controls["CTL-IAM-02"].maturity_level == 5          # automated, demonstrated, evidenced
-    assert result.controls["CTL-GOV-01"].maturity_level == 4          # manual, demonstrated, evidenced
-    assert result.controls["CTL-SEC-02"].maturity_level == 3          # evidence not current -> not "managed"
+    assert result.controls["CTL-TPR-05"].maturity_level == 1  # planned
+    assert result.controls["CTL-IAM-02"].maturity_level == 5  # automated, demonstrated, evidenced
+    assert result.controls["CTL-GOV-01"].maturity_level == 4  # manual, demonstrated, evidenced
+    assert result.controls["CTL-SEC-02"].maturity_level == 3  # evidence not current -> not "managed"

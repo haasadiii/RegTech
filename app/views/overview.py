@@ -7,10 +7,15 @@ res = p.snapshot().result
 k = res.kpis()
 
 st.title("RegTech DRCI — Digital Risk & Compliance Intelligence")
-st.markdown("##### Evidence-gated GRC assessment for a fictional Luxembourg fund management company (DORA · GDPR · EU AI Act · CSSF · NIST CSF 2.0 · ISO/IEC 27001)")
-st.warning("Independent, AI-assisted portfolio project by **Hamid Asadi** (University of Luxembourg). All organisational data, evidence, "
-           "incidents and vendors are **synthetic**. Not affiliated with any consulting firm or authority; not a certified product, "
-           "audit or legal advice.", icon="ℹ️")
+st.markdown(
+    "##### Evidence-gated GRC assessment for a fictional Luxembourg fund management company (DORA · GDPR · EU AI Act · CSSF · NIST CSF 2.0 · ISO/IEC 27001)"
+)
+st.warning(
+    "Independent, AI-assisted portfolio project by **Hamid Asadi** (University of Luxembourg). All organisational data, evidence, "
+    "incidents and vendors are **synthetic**. Not affiliated with any consulting firm or authority; not a certified product, "
+    "audit or legal advice.",
+    icon="ℹ️",
+)
 
 c1, c2 = st.columns([3, 2])
 with c1:
@@ -22,7 +27,8 @@ with c1:
         "- **Evidence gates**: no test → no credit; stale or missing evidence caps the conclusion; a failed key control means *not met*.\n"
         "- **Three residual-risk bases** (demonstrated / prudent / asserted) expose how much of the risk picture rests on untested assertions.\n"
         "- **Article-level traceability** to provisions re-read on the Official Journal text, with the source, quote and date recorded.\n"
-        "- **Workflows with segregation of duties**: control tests, evidence review, remediation closure and risk acceptance are audited in a hash-chained log.")
+        "- **Workflows with segregation of duties**: control tests, evidence review, remediation closure and risk acceptance are audited in a hash-chained log."
+    )
 with c2:
     st.subheader("Live headline (computed now)")
     a, b = st.columns(2)
@@ -30,19 +36,44 @@ with c2:
     b.metric("Unable to conclude", k["requirements_unable"])
     a.metric("Key controls failed", k["controls_key_failed"])
     b.metric("Risks above appetite", f"{k['risks_above_appetite']} / {k['risks_total']}")
-    a.metric("Open P1 actions", sum(1 for x in res.actions if x.priority == "P1" and x.status not in ("Closed", "Risk accepted")))
+    a.metric(
+        "Open P1 actions",
+        sum(1 for x in res.actions if x.priority == "P1" and x.status not in ("Closed", "Risk accepted")),
+    )
     b.metric("References verified (official text)", k["references_verified_official"])
 
 st.subheader("Guided demonstration (≈ 5 minutes)")
 steps = [
-    ("1 · Executive dashboard", "See posture by framework, risks above appetite and drill into any indicator.", "Dashboard", {}),
-    ("2 · A control failure", "CTL-IAM-03 (privileged access) is a key control that failed: watch the CRITICAL_CONTROL gate override averages.",
-     "Controls", {"control": "CTL-IAM-03"}),
-    ("3 · A risk scenario", "Run the ransomware template: inherent vs demonstrated / prudent / asserted vs hypothetical post-remediation.",
-     "Risk", {"tab": "simulator", "template": "Ransomware"}),
-    ("4 · Remediation with approvals", "Follow RA-008: closure is blocked until accepted evidence, an independent retest and an approver exist.",
-     "Remediation", {"action": "RA-008"}),
-    ("5 · Reports", "Download the Excel workbook, the interactive HTML report and PDF summaries generated from the same engine.", "Reports", {}),
+    (
+        "1 · Executive dashboard",
+        "See posture by framework, risks above appetite and drill into any indicator.",
+        "Dashboard",
+        {},
+    ),
+    (
+        "2 · A control failure",
+        "CTL-IAM-03 (privileged access) is a key control that failed: watch the CRITICAL_CONTROL gate override averages.",
+        "Controls",
+        {"control": "CTL-IAM-03"},
+    ),
+    (
+        "3 · A risk scenario",
+        "Run the ransomware template: inherent vs demonstrated / prudent / asserted vs hypothetical post-remediation.",
+        "Risk",
+        {"tab": "simulator", "template": "Ransomware"},
+    ),
+    (
+        "4 · Remediation with approvals",
+        "Follow RA-008: closure is blocked until accepted evidence, an independent retest and an approver exist.",
+        "Remediation",
+        {"action": "RA-008"},
+    ),
+    (
+        "5 · Reports",
+        "Download the Excel workbook, the interactive HTML report and PDF summaries generated from the same engine.",
+        "Reports",
+        {},
+    ),
 ]
 cols = st.columns(5)
 for i, (t, d, page, f) in enumerate(steps):
@@ -73,5 +104,6 @@ st.markdown(
     "- ISO/IEC 27001 references are **not verified** (licensed text not accessed); CSSF circular PDFs were identified on cssf.lu but not re-read paragraph by paragraph.\n"
     "- DORA incident reports and the Register of Information export are **illustrative** — not validated against the ESA taxonomy and never submitted.\n"
     "- Role switching is a **demonstration feature**, not authentication. AI Act classification is a rule-based screening aid, not a legal determination.\n"
-    "- Full list: `KNOWN_LIMITATIONS.md`.")
+    "- Full list: `KNOWN_LIMITATIONS.md`."
+)
 ui.footer()

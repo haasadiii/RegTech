@@ -41,15 +41,27 @@ PAGES = {
 }
 
 # Reference data-viz palette (validated slots; see docs/V3_ARCHITECTURE.md). Status colours always ship with a text label.
-CAT = {"light": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
-       "dark": ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"]}
+CAT = {
+    "light": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
+    "dark": ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"],
+}
 STATUS = {"good": "#0aac23", "warning": "#fbb315", "serious": "#f18a59", "critical": "#dc3c3d", "neutral": "#9c9c9c"}
 SEQ_BLUE = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 SEVERITY_ICON = {"good": "✅", "warn": "⚠️", "bad": "⛔", "neutral": "ℹ️"}
-COMPLIANCE_COLORS = {"Met": STATUS["good"], "Partially met": STATUS["warning"], "Not met": STATUS["critical"],
-                     "Unable to conclude": STATUS["neutral"], "Not applicable": "#d0d0d0"}
-STATE_COLORS = {"Effective": STATUS["good"], "Partially effective": STATUS["warning"], "Ineffective": STATUS["critical"],
-                "Not tested": STATUS["neutral"], "Insufficient evidence": STATUS["serious"]}
+COMPLIANCE_COLORS = {
+    "Met": STATUS["good"],
+    "Partially met": STATUS["warning"],
+    "Not met": STATUS["critical"],
+    "Unable to conclude": STATUS["neutral"],
+    "Not applicable": "#d0d0d0",
+}
+STATE_COLORS = {
+    "Effective": STATUS["good"],
+    "Partially effective": STATUS["warning"],
+    "Ineffective": STATUS["critical"],
+    "Not tested": STATUS["neutral"],
+    "Insufficient evidence": STATUS["serious"],
+}
 
 
 def mode() -> str:
@@ -74,7 +86,9 @@ def platform() -> Platform:
         if "platform" not in st.session_state:
             sid = uuid.uuid4().hex[:16]
             base = s.root / "var" / "sessions" / sid
-            st.session_state["platform"] = Platform(Settings.from_env(workspace_db=base / "workspace.db", evidence_dir=base / "evidence"))
+            st.session_state["platform"] = Platform(
+                Settings.from_env(workspace_db=base / "workspace.db", evidence_dir=base / "evidence")
+            )
         return st.session_state["platform"]
     return _shared_platform()
 
@@ -112,30 +126,50 @@ def sidebar(p: Platform):
     st.markdown(_CSS, unsafe_allow_html=True)
     with st.sidebar:
         st.markdown(f"**RegTech DRCI** · V{V3_VERSION}")
-        st.caption("Independent portfolio project by Hamid Asadi (University of Luxembourg). "
-                   "Synthetic data · not affiliated with any firm · not legal advice.")
-        q = st.text_input("Search everything", key="global_search", placeholder="e.g. Art. 28, CTL-IAM-03, ransomware",
-                          help="Searches requirements, controls, risks, evidence, actions, third parties and AI systems.")
+        st.caption(
+            "Independent portfolio project by Hamid Asadi (University of Luxembourg). "
+            "Synthetic data · not affiliated with any firm · not legal advice."
+        )
+        q = st.text_input(
+            "Search everything",
+            key="global_search",
+            placeholder="e.g. Art. 28, CTL-IAM-03, ransomware",
+            help="Searches requirements, controls, risks, evidence, actions, third parties and AI systems.",
+        )
         if q and st.session_state.get("_last_search") != q:
             st.session_state["_last_search"] = q
             st.switch_page(PAGES["Search"])
         with st.expander("Global filters", expanded=False):
             res = p.snapshot().result
             fws = sorted({r.req.framework for r in res.requirements})
-            st.multiselect("Frameworks", fws, key="flt_frameworks", help="Applied to requirement-based views and the dashboard.")
-            st.multiselect("Source type", ["Legal requirement (EU law)", "Supervisory requirement (CSSF)", "Voluntary framework",
-                                           "Voluntary standard", "Internal policy"], key="flt_source")
+            st.multiselect(
+                "Frameworks", fws, key="flt_frameworks", help="Applied to requirement-based views and the dashboard."
+            )
+            st.multiselect(
+                "Source type",
+                [
+                    "Legal requirement (EU law)",
+                    "Supervisory requirement (CSSF)",
+                    "Voluntary framework",
+                    "Voluntary standard",
+                    "Internal policy",
+                ],
+                key="flt_source",
+            )
         with st.expander("Demonstration identity", expanded=False):
             st.selectbox("Role (demo only)", ROLES, key="role")
             st.text_input("Your name (recorded in the audit trail)", key="actor", max_chars=60)
             st.caption(ROLE_NOTICE)
-        st.caption(f"Assessment date: **{p.svc.assessment_date}** · workspace revision {p.svc.ws.revision()}"
-                   + (" · private session workspace" if p.svc.settings.workspace_mode == "per_session" else ""))
+        st.caption(
+            f"Assessment date: **{p.svc.assessment_date}** · workspace revision {p.svc.ws.revision()}"
+            + (" · private session workspace" if p.svc.settings.workspace_mode == "per_session" else "")
+        )
         st.caption("Theme: app menu ⋮ → Settings → light / dark.")
 
 
 def filters_requirements(reqs):
     from regtech.v3.platform import SOURCE_CATEGORY
+
     fw = st.session_state.get("flt_frameworks") or []
     src = st.session_state.get("flt_source") or []
     out = []
@@ -178,9 +212,13 @@ def table(df: pd.DataFrame, key: str, height: int | None = None, select: bool = 
 
 
 def style_fig(fig, height: int = 360):
-    fig.update_layout(height=height, margin=dict(l=10, r=10, t=40, b=10),
-                      legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom", traceorder="normal"),
-                      font=dict(size=13), hoverlabel=dict(font_size=13))
+    fig.update_layout(
+        height=height,
+        margin=dict(l=10, r=10, t=40, b=10),
+        legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom", traceorder="normal"),
+        font=dict(size=13),
+        hoverlabel=dict(font_size=13),
+    )
     return fig
 
 
@@ -199,10 +237,14 @@ def run_action(fn, success: str):
     except ServiceError as e:
         st.error(f"Blocked: {e}")
         return None
-    except ValueError as e:      # pydantic ValidationError is a ValueError
+    except ValueError as e:  # pydantic ValidationError is a ValueError
         msg = str(e).split("\n")
-        st.error("Input rejected: " + "; ".join(m.strip() for m in msg[1:] if m.strip() and not m.strip().startswith("For further"))[:600]
-                 if len(msg) > 1 else f"Input rejected: {e}")
+        st.error(
+            "Input rejected: "
+            + "; ".join(m.strip() for m in msg[1:] if m.strip() and not m.strip().startswith("For further"))[:600]
+            if len(msg) > 1
+            else f"Input rejected: {e}"
+        )
         return None
     st.success(success)
     return out if out is not None else True
@@ -211,12 +253,16 @@ def run_action(fn, success: str):
 def role_gate(allowed: tuple[str, ...]) -> bool:
     if role() in allowed:
         return True
-    st.info(f"Switch the demonstration role to {' or '.join(allowed)} in the sidebar to use this form "
-            "(demo workflow guard — not a security boundary).")
+    st.info(
+        f"Switch the demonstration role to {' or '.join(allowed)} in the sidebar to use this form "
+        "(demo workflow guard — not a security boundary)."
+    )
     return False
 
 
 def footer():
     st.divider()
-    st.caption("RegTech DRCI V3 — independent, AI-assisted portfolio project by Hamid Asadi. All organisational data is synthetic. "
-               "Not a certified GRC product, not an audit engagement, not legal advice. No affiliation with any consulting firm or authority.")
+    st.caption(
+        "RegTech DRCI V3 — independent, AI-assisted portfolio project by Hamid Asadi. All organisational data is synthetic. "
+        "Not a certified GRC product, not an audit engagement, not legal advice. No affiliation with any consulting firm or authority."
+    )

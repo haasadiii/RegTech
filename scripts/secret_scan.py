@@ -4,6 +4,7 @@ Scans tracked text files for common credential formats and high-entropy assignme
 secret-like names. It is a CI guard-rail, not a replacement for a dedicated scanner
 (e.g. gitleaks / trufflehog), which can be run additionally where available.
 """
+
 from __future__ import annotations
 
 import math
@@ -23,7 +24,9 @@ PATTERNS = {
     "JWT": re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}"),
     "Password in URL": re.compile(r"[a-z]+://[^/\s:@]+:[^/\s:@]{6,}@"),
 }
-ASSIGN = re.compile(r"(?i)\b(password|passwd|secret|api[_-]?key|token|access[_-]?key)\b\s*[:=]\s*['\"]([^'\"\s]{12,})['\"]")
+ASSIGN = re.compile(
+    r"(?i)\b(password|passwd|secret|api[_-]?key|token|access[_-]?key)\b\s*[:=]\s*['\"]([^'\"\s]{12,})['\"]"
+)
 SKIP_SUFFIX = {".png", ".jpg", ".jpeg", ".pdf", ".xlsx", ".zip", ".db", ".ico", ".woff", ".woff2", ".ttf"}
 
 

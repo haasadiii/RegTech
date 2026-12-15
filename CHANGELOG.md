@@ -1,5 +1,14 @@
 # Changelog
 
+## Repository maintenance (2026-12-15)
+
+No change to the engine, the application or any result. All 243 tests pass. The V2 pipeline outputs (46 files) and the V3 build (85 files) were compared before and after: they are identical apart from the generation timestamp, which differs between any two runs.
+
+- **Live dashboard.** The offline V3 dashboard is deployed to GitHub Pages by `.github/workflows/pages.yml`.
+- **Streamlit Community Cloud ready.** `app/streamlit_app.py` adds `src/` to the import path itself, so `streamlit run app/streamlit_app.py` works without `PYTHONPATH`. This was tested in a clean process. The deployment steps are in `docs/DEPLOYMENT.md`.
+- **Code formatted with ruff** (line length 120). An AST comparison of all files confirmed no logic change, and 21 unused imports were removed. CI now checks linting and formatting.
+- **README** has CI, demo and test badges and a link to the live dashboard. The implementation plan, progress log and V1/V2 notes moved to `docs/history/`.
+
 ## 3.0.0 — 2026-12-15 (V3 Professional)
 
 The V2 engine is preserved unchanged as the single source of business logic (git tag `v2.0.0-baseline`). V3 adds an interactive application and service layer around it.
