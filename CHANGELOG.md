@@ -1,0 +1,63 @@
+# Changelog
+
+## 3.0.0 — 2026-12-15 (V3 Professional)
+
+The V2 engine is preserved unchanged as the single source of business logic (git tag `v2.0.0-baseline`). V3 adds an interactive application and service layer around it.
+
+### Added
+- **Interactive Streamlit application** with 13 pages: overview and guided demo, executive dashboard (18 KPIs with drill-down), regulatory intelligence, control assessment, evidence register, ICT risk and scenarios, DORA resilience, third-party risk, AI governance, remediation, reports and downloads, audit trail and administration, global search. It has light and dark themes and global filters.
+- **Service layer** (`src/regtech/v3/`): typed pydantic inputs, SQLite workspace with migrations, hash-chained audit log, safe evidence store (SHA-256, versions, upload validation), and engine-backed recalculation from reviewer-approved inputs only.
+- **Five explicit control states** (Effective, Partially effective, Ineffective, Not tested, Insufficient evidence) with full decision traces. Tests follow a draft → independent review workflow.
+- **Evidence register**: metadata, classification, validity and expiry monitoring, control and requirement mappings, review with segregation of duties, versions, integrity verification and bundled synthetic samples.
+- **Scenario simulator** with 8 templates. It compares inherent, demonstrated, prudent, asserted, hypothetical post-treatment and best-case results, and every hypothetical result is labelled.
+- **DORA workspace**:
+  - major-incident classification (RTS (EU) 2024/1772) and reporting deadlines (RTS (EU) 2025/301), with an incident workflow;
+  - RTO/RPO monitoring, testing register, contracts, exit strategies, concentration and the dependency map;
+  - an illustrative Register of Information export.
+- **Third-party workspace**: vendor profiles, multi-bidder comparison with knock-out and critical-floor disqualification applied before ranking, and downloadable vendor reports.
+- **AI governance**: inventory of 5 fictional systems and a rule-based AI Act screening with documented steps (as amended by Reg. (EU) 2026/1744). Also covers obligations with application dates, literacy, AI incidents and change history.
+- **Remediation workspace**: enforced transitions, closure only with accepted evidence plus an independent retest plus a different approver, board progress and a labelled what-if view.
+- **Read-only FastAPI** (OpenAPI) with stateless calculators and a consistent error envelope.
+- **Reports**:
+  - V3 workbook (the original 29 V2 sheets plus a V3 Read Me, 21 V3 sheets and a V3 Reconciliation sheet; LibreOffice-recalculated);
+  - SQLite database with 4 additional SQL queries reconciled with Python;
+  - standalone interactive HTML; executive PDF; 9 Markdown reports; vendor reports; manifest with SHA-256.
+- **Regulatory verification**: 71 anchored quotations checked against Official Journal texts retrieved from the Publications Office. The register now shows 93 references verified on official sources, 0 pending, 0 secondary-only, 18 ISO (licence required, not verified) and 2 internal. Also added: a source register, a regulatory change register (CHG-01…06) and verification dates.
+- **Tests**: 95 → 243 automated tests (95 preserved V2 regression tests), plus 27 browser E2E checks (Playwright) with real screenshots.
+- **Security**: threat model, security assessment, bandit (reviewed exceptions only), pip-audit, a repository secret scanner, upload hardening, XSS and CSV-injection guards, and security headers on the API.
+- **Packaging**: pinned requirements plus a lockfile, Dockerfile (non-root, health check, per-session demo workspaces), GitHub Actions workflow, Makefile, `.env.example`, and the CLI `python -m regtech.v3 app|api|build|demo|reset|verify-audit|health`.
+- **Documentation**: architecture and decisions, KNOWN_LIMITATIONS, test execution report, V2 vs V3 comparison, case study, and the interview and learning guide.
+
+### Fixed during V3
+- DORA-09-4C wording ("physical or logical") and CSSF labels (e.g. Circular 26/915), corrected after reading the official texts.
+- The guided demo could not be loaded after a clean reset, because the reset's own audit event made the workspace look non-empty (found by browser E2E).
+- The scenario simulator labelled unchanged default inputs as "hypothetical" (found by browser E2E).
+
+### Unchanged
+- Gate logic, residual-risk formula, appetite bands, remediation transitions and all V2 parameters in `config/methodology.yaml`. An empty V3 workspace reproduces the V2 headline KPIs exactly (tested).
+
+## 2.0.0 — 2026-12-15
+
+### Fixed (independent review findings)
+- Compliance conclusions no longer average away outdated or missing evidence. DORA-09-4D and GDPR-32 (V1: Compliant) are now Partially compliant (EVIDENCE_CAP); ISO-A.8.24 (V1: Aligned) is now Unable to conclude (NO_ASSURANCE).
+
+### Changed
+- Requirement conclusions are formed by ordered gates: DESIGN_GAP → CRITICAL_CONTROL → NO_ASSURANCE → score baseline → EVIDENCE/TESTING/DEFICIENCY caps. New conclusion: "Unable to conclude".
+- Controls carry four separate dimensions: maturity (0-5), operating basis, assessed effectiveness and evidence sufficiency, plus demonstrated, prudent and asserted scores. 15 key controls are designated.
+- Headline residual risk uses the demonstrated basis (untested = 0). Prudent (V1) and asserted residuals are reported as sensitivities.
+- Gap register adds control-exception gaps and links every gap to controls.
+
+### Added
+- Sensitivity analysis (credit sweep) and testing priorities for untested controls.
+- Remediation tracker with an enforced workflow (independent retest, closure evidence, approval); shipped with no progress claimed.
+- Third-party tiering and assurance, technology due diligence, RFI question bank, RFP evaluation matrix (synthetic bidders).
+- Generated policies: information security, access control, incident response, AI governance, awareness programme.
+- SQLite database and 11 standalone SQL queries, incl. reconciliation checks.
+- Formula-driven Excel working papers with a reconciliation sheet; LibreOffice recalculation check.
+- Reference-verification register (per requirement) and legal-interpretation register.
+- V1 re-implementation and V1 vs V2 comparison, verified against the published V1 outputs.
+- Executive report, two-page case study, demo script, interview guide, CI workflow.
+- Tests: 46 → 95.
+
+## 1.0.0 — 2026-12-14
+- Initial release: regulatory requirements database (113), mapping engine, ICT risk engine, Excel/HTML/CSV/JSON outputs, 46 tests.
