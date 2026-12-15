@@ -1,0 +1,13 @@
+# Remediation workflow events (status changes) — SYNTHETIC ENTITY
+#
+# Intentionally EMPTY: no remediation, retest or approval has taken place for
+# the fictional entity, and this project does not invent results. Every
+# action in the tracker is therefore "Open".
+#
+# Format (each event is validated by regtech.remediation.apply_updates):
+#   - {action_id: RA-001, status: "In progress",      date: 2027-01-10, by: "CISO"}
+#   - {action_id: RA-001, status: "Ready for retest", date: 2027-02-01, by: "CISO",
+#      closure_evidence: "PIM export 2027-02-01"}
+#   - {action_id: RA-001, status: "Retest passed",    date: 2027-02-20, by: "Internal Audit"}
+#   - {action_id: RA-001, status: "Closed",           date: 2027-02-25, by: "CRO"}
+updates: []

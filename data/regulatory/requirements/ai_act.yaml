@@ -1,0 +1,60 @@
+# =============================================================================
+# EU AI Act — Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744
+# (PHASE 2: scoped). The fictional ManCo is a DEPLOYER of an AI document-
+# processing system. Paraphrased summaries; illustrative control mappings.
+# Dates verified 2026-12-14 (see docs/regulatory_sources.md).
+# =============================================================================
+framework: AI_ACT
+default_source_url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+requirements:
+  - id: AIA-04
+    ref: "Art. 4 (as replaced by Reg. (EU) 2026/1744)"
+    source_url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj"
+    title: "AI literacy measures"
+    summary: "Providers and deployers take measures to support the development of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf, taking into account their knowledge, experience, training and the context of use. The amended article states that no specific literacy level of any individual has to be guaranteed."
+    applicability: {status: Applicable, condition: "Deployer of AI systems. Duty applies since 2 Feb 2025; amended wording since 27 Jul 2026."}
+    themes: [AI-LITERACY, AWARENESS, AI-GOV]
+    objective: "Staff using or overseeing AI receive role-based literacy measures."
+    controls: [CTL-AI-02]
+    risks: [R-09, R-11]
+    evidence: "AI literacy curriculum; completion records by role."
+  - id: AIA-05
+    ref: "Art. 5"
+    title: "Prohibited AI practices"
+    summary: "Certain AI practices are prohibited, for example manipulative or exploitative techniques causing significant harm, social scoring, and emotion recognition in the workplace except for medical or safety reasons. Deployers must not use AI systems for these practices."
+    applicability: {status: Applicable, condition: "All deployers; applies since 2 Feb 2025."}
+    themes: [AI-GOV]
+    objective: "Every AI use case is screened against Art. 5 before use."
+    controls: [CTL-AI-01, CTL-AI-05]
+    risks: [R-11]
+    evidence: "Art. 5 screening in AI inventory; acceptable-use policy."
+  - id: AIA-06
+    ref: "Art. 6(2), Annex III"
+    title: "High-risk classification of AI use cases"
+    summary: "AI systems used in Annex III areas, such as employment and worker management or creditworthiness assessment of natural persons, are high-risk unless an Art. 6(3) derogation applies. Classifying each use case decides which deployer obligations apply."
+    applicability: {status: Applicable, condition: "Classification needed for every AI system in use; it decides the obligations that follow."}
+    themes: [AI-GOV, RISK-ASSESS]
+    objective: "Each AI system has a documented, reviewed risk classification."
+    controls: [CTL-AI-01]
+    risks: [R-11]
+    evidence: "AI inventory with classification rationale per use case."
+  - id: AIA-26
+    ref: "Art. 26"
+    title: "Obligations of deployers of high-risk AI systems"
+    summary: "Deployers of high-risk AI systems use them according to the instructions for use, assign competent human oversight, ensure input data is relevant, monitor operation, keep logs, and inform affected workers. For Annex III systems these obligations apply from 2 Dec 2027 after the 2026 amendment."
+    applicability: {status: Conditional, condition: "Only if a high-risk (Annex III) AI system is deployed.", rationale: "No current use case is high-risk. The planned AI CV screening in the HR SaaS (Annex III, employment) would trigger this; readiness controls are assessed."}
+    themes: [AI-GOV]
+    objective: "Readiness to meet deployer duties before any high-risk use goes live."
+    controls: [CTL-AI-01, CTL-AI-03]
+    risks: [R-11]
+    evidence: "Readiness assessment; HR SaaS AI feature decision record."
+  - id: AIA-50
+    ref: "Art. 50(4)"
+    title: "Transparency for AI-generated or manipulated content"
+    summary: "Deployers that publish AI-generated or manipulated text to inform the public on matters of public interest disclose that it was artificially generated, unless it has undergone human review or editorial control with editorial responsibility. Deepfake content must also be disclosed. Applies since 2 Aug 2026."
+    applicability: {status: Conditional, condition: "Only if ACFM publishes AI-generated content for the public (e.g. market commentary) without editorial control.", rationale: "Marketing content is human-edited and approved by Compliance; acceptable-use policy requires disclosure otherwise."}
+    themes: [AI-GOV, COMMS]
+    objective: "AI-generated public content is either editorially controlled or labelled."
+    controls: [CTL-AI-05, CTL-AI-01]
+    risks: [R-11]
+    evidence: "Publication approval workflow; AUP clause on disclosure."

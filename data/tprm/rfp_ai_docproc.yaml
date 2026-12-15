@@ -1,0 +1,33 @@
+# SYNTHETIC RFP EVALUATION — FICTIONAL BIDDERS
+# Tender: alternative provider for AI-assisted KYC document extraction (supports
+# the exit strategy for TP-05, DORA Art. 28(8)). Bidders, answers and scores
+# are INVENTED to demonstrate the evaluation method. They describe no real company.
+synthetic: true
+tender: "RFP-2027-01 AI-assisted KYC document extraction (FICTIONAL)"
+scale: "0 = not met / no evidence, 1 = weak, 2 = partial, 3 = adequate, 4 = good, 5 = excellent (evidence-backed)"
+tie_break: "Higher score on C2, then C1"
+criteria:
+  - {id: C1, name: "Information security & certifications", weight: 0.15, rfi: [RFI-01, RFI-04, RFI-06]}
+  - {id: C2, name: "Data protection, location & transfers", weight: 0.20, rfi: [RFI-10, RFI-11, RFI-12]}
+  - {id: C3, name: "Resilience (RTO/RPO, DR testing)", weight: 0.15, rfi: [RFI-13, RFI-14, RFI-15]}
+  - {id: C4, name: "Incident notification & monitoring", weight: 0.10, rfi: [RFI-16, RFI-17]}
+  - {id: C5, name: "Audit, subcontracting & exit (DORA Art. 30)", weight: 0.15, rfi: [RFI-03, RFI-18, RFI-20]}
+  - {id: C6, name: "AI quality, transparency & data use", weight: 0.15, rfi: [RFI-24, RFI-25, RFI-26, RFI-27]}
+  - {id: C7, name: "Functional fit & cost", weight: 0.10, rfi: []}
+knock_out_questions: [RFI-03, RFI-05, RFI-08, RFI-10, RFI-11, RFI-13, RFI-16, RFI-18, RFI-20, RFI-24]
+bidders:
+  - id: B1
+    name: "Bidder Alpha (FICTIONAL)"
+    scores: {C1: 4, C2: 4, C3: 3, C4: 4, C5: 4, C6: 3, C7: 3}
+    knock_out_failed: []
+    notes: "EEA-only processing; DR test evidence older than 12 months."
+  - id: B2
+    name: "Bidder Beta (FICTIONAL)"
+    scores: {C1: 5, C2: 2, C3: 4, C4: 4, C5: 3, C6: 4, C7: 5}
+    knock_out_failed: [RFI-10]
+    notes: "Cannot restrict inference to the EEA (knock-out RFI-10)."
+  - id: B3
+    name: "Bidder Gamma (FICTIONAL)"
+    scores: {C1: 3, C2: 4, C3: 3, C4: 2, C5: 4, C6: 4, C7: 4}
+    knock_out_failed: []
+    notes: "Smaller provider; financial-stability review required."

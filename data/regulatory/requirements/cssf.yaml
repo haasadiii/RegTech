@@ -1,0 +1,65 @@
+# =============================================================================
+# CSSF circulars (Luxembourg national supervisory requirements)  (PHASE 2)
+# Paraphrased; status verified 2026-12-14. Circulars bind supervised entities
+# as the CSSF's supervisory expectations; they are not EU law.
+# =============================================================================
+framework: CSSF
+default_source_url: "https://www.cssf.lu/en/"
+requirements:
+  - id: CSSF-25-882
+    ref: "Circular CSSF 25/882 (as amended by CSSF 26/915)"
+    source_url: "https://www.cssf.lu/en/Document/circular-cssf-25-882/"
+    title: "Use of ICT third-party services by DORA entities"
+    summary: "Sets the CSSF's requirements for DORA entities using ICT third-party services, including how the register of information is maintained and submitted to the CSSF and national requirements kept in place, such as those on third-party ICT operation services."
+    applicability: {status: Applicable, condition: "All DORA entities supervised by the CSSF."}
+    themes: [TPRM]
+    objective: "Register and ICT third-party arrangements meet CSSF expectations."
+    controls: [CTL-TPR-01, CTL-TPR-02]
+    risks: [R-14]
+    evidence: "CSSF register submission; notification forms for CIF arrangements."
+  - id: CSSF-25-893
+    ref: "Circular CSSF 25/893 (as amended by CSSF 26/915)"
+    source_url: "https://www.cssf.lu/wp-content/uploads/cssf25_893.pdf"
+    title: "Modalities for reporting major ICT incidents and significant cyber threats"
+    summary: "Sets out the practical modalities DORA entities follow when reporting major ICT-related incidents and, voluntarily, significant cyber threats to the CSSF. DORA entities are no longer subject to Circular CSSF 24/847 for this purpose."
+    applicability: {status: Applicable, condition: "DORA entities supervised by the CSSF."}
+    themes: [REPORTING, INCIDENT]
+    objective: "Reports reach the CSSF through the right channel, format and timing."
+    controls: [CTL-INC-02]
+    risks: [R-18]
+    evidence: "Playbook mapped to CSSF channels; test submission."
+  - id: CSSF-25-892
+    ref: "Circular CSSF 25/892 (as amended by CSSF 26/915; Joint ESA GL JC 2024 34)"
+    source_url: "https://www.cssf.lu/en/Document/circular-cssf-25-892/"
+    title: "Estimation of aggregated annual costs and losses of major ICT incidents"
+    summary: "Applies the joint ESA guidelines on estimating aggregated annual gross and net costs and losses caused by major ICT-related incidents, which entities must be able to report to the CSSF on request (DORA Art. 11(10))."
+    applicability: {status: Applicable, condition: "DORA entities supervised by the CSSF."}
+    themes: [INCIDENT, LEARN]
+    objective: "Incident costs and losses are captured so they can be aggregated on request."
+    controls: [CTL-INC-03]
+    risks: [R-18]
+    evidence: "Incident cost-capture fields in PIRs; annual aggregation workbook."
+  - id: CSSF-22-806
+    ref: "Circular CSSF 22/806 Part I (as amended by CSSF 25/883 and 26/915)"
+    source_url: "https://www.cssf.lu/en/Document/circular-cssf-22-806/"
+    title: "Non-ICT outsourcing arrangements"
+    summary: "For DORA entities, the outsourcing circular now applies only to outsourcing arrangements that do not involve ICT (business-process outsourcing), such as the delegation of central administration; ICT outsourcing falls under DORA and Circular CSSF 25/882."
+    applicability: {status: Applicable, condition: "Non-ICT outsourcing only (e.g. central administration delegated to TP-02)."}
+    themes: [TPRM]
+    objective: "Business-process outsourcing is governed, notified and monitored."
+    controls: [CTL-TPR-02, CTL-TPR-04]
+    risks: [R-12]
+    evidence: "Outsourcing register; CSSF notifications; oversight reports."
+  - id: CSSF-20-750
+    ref: "Circular CSSF 20/750 (as amended by CSSF 22/828, 25/881 and 26/915)"
+    source_url: "https://www.cssf.lu/wp-content/uploads/cssf20_750eng.pdf"
+    title: "ICT and security risk management (non-DORA entities)"
+    summary: "Applies the EBA guidelines on ICT and security risk management to CSSF-supervised entities outside DORA's scope."
+    applicability: {status: "Not applicable", condition: "Entities outside DORA scope only.", rationale: "ACFM is a DORA entity (Art. 2(1)(k),(l)); references to 20/750 should be removed from internal policies."}
+    themes: [RMF]
+    objective: "n/a — confirm internal policies no longer cite 20/750."
+    controls: []
+    risks: []
+    evidence: "Policy review confirming references updated."
+    owner: "Head of Compliance"
+    frequency: Annual

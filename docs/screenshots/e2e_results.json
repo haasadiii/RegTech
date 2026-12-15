@@ -1,0 +1,162 @@
+{
+  "base": "http://127.0.0.1:8599",
+  "passed": 27,
+  "failed": 0,
+  "results": [
+    {
+      "name": "W1 overview renders without exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W1 overview states synthetic data and independence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W1 overview shows the guided demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W1 architecture diagram renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W2 dashboard renders without exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W2 every KPI tile offers a drill-down",
+      "ok": true,
+      "detail": "18 drill-down buttons"
+    },
+    {
+      "name": "W2 drill-down navigates to the underlying records",
+      "ok": true,
+      "detail": "/regulatory"
+    },
+    {
+      "name": "W3 simulator labels results HYPOTHETICAL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W3 simulator compares inherent / demonstrated / prudent / asserted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W3 simulator disclaims calibrated probabilities",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W4 mismatched file content is rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W4 synthetic sample registers as Pending review",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W5 audit chain verifies before demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W5 demo workflow loads through the service rules",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W5 audit chain still intact after the workflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W5 remediation tracker shows exactly one closed action (RA-008)",
+      "ok": true,
+      "detail": "1 of 40 actions"
+    },
+    {
+      "name": "W5 what-if view is labelled hypothetical",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W6 control workspace offers the five explicit V3 states",
+      "ok": true,
+      "detail": "Select all, Effective, Partially effective, Ineffective, Not tested, Insufficient evidence"
+    },
+    {
+      "name": "W6 state filter narrows the control list",
+      "ok": true,
+      "detail": "11 of 47 controls"
+    },
+    {
+      "name": "W7 dora renders with its key disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W7 third_parties renders with its key disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W7 ai renders with its key disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W7 regulatory renders with its key disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W7 reports renders with its key disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W8 dark theme applies",
+      "ok": true,
+      "detail": "rgb(17, 20, 24)"
+    },
+    {
+      "name": "W8 narrow viewport renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No uncaught browser errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "page_load_ms": {
+    "overview": 2205,
+    "dashboard": 2760,
+    "risk": 2315,
+    "evidence": 2172,
+    "audit": 2307,
+    "remediation": 2402,
+    "controls": 2015,
+    "dora": 2825,
+    "third_parties": 2584,
+    "ai": 2110,
+    "regulatory": 2069,
+    "reports": 2771
+  },
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "browser": "Chromium 158.0.8127.88 (Playwright, headless)",
+    "viewport": "1440x1000 @2x; 390x844 @2x"
+  }
+}

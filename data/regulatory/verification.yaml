@@ -1,0 +1,114 @@
+# =============================================================================
+# Reference verification register and legal-interpretation register (V2)
+# V2 checked 2026-12-14/15. V3 (2026-12-14) overlays official-text checks from
+# verification_v3_checks.yaml and verification_v3_manual.yaml (see verification.py).
+# Checked 2026-12-14/15. Status tells the reader HOW FAR each citation was
+# checked in this project; it is not a legal opinion.
+#
+#   verified_official   - provision confirmed on an official source (EUR-Lex,
+#                         NIST, CSSF, ESAs/Commission/NCA pages quoting it)
+#   verified_secondary  - confirmed only on a secondary reproduction of the
+#                         Official Journal text (e.g. legal-text portals)
+#   pending_paragraph   - article/subject consistent with official listings,
+#                         paragraph not yet checked against the official text
+#                         (EUR-Lex full text was not machine-readable here)
+#   licensed_text       - cannot be checked without a licensed copy (ISO)
+#   internal            - internal (synthetic) policy
+# =============================================================================
+checked_on: "2026-12-15"
+framework_defaults:
+  DORA:     {status: pending_paragraph}
+  NIST_CSF: {status: verified_official, source: "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf", note: "Subcategory ID and outcome confirmed in CSWP 29 Appendix A"}
+  GDPR:     {status: pending_paragraph}
+  AI_ACT:   {status: pending_paragraph}
+  ISO27001: {status: licensed_text, note: "Clause/control numbering per ISO/IEC 27001:2022; text paywalled and not reproduced"}
+  CSSF:     {status: verified_official, note: "Circular scope confirmed on cssf.lu"}
+  INTERNAL: {status: internal}
+references:
+  DORA-06-1:  {status: verified_secondary, source: "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1728965", note: "Well-documented framework (EP summary); annual review per secondary text"}
+  DORA-06-4:  {status: verified_official, source: "https://www.fma.gv.at/en/dora-ict-risk-management/", note: "NCA guidance discusses Art. 6(4) control-function independence"}
+  DORA-07:    {status: verified_secondary, source: "https://docs.modulos.ai/frameworks/dora/ict-risk-and-resilience-operations", note: "Art. 7 ICT systems, protocols and tools"}
+  DORA-08-1:  {status: verified_secondary, source: "https://advisera.com/dora-regulation/identification/", note: "Art. 8 text: classification reviewed at least yearly"}
+  DORA-08-2:  {status: verified_secondary, source: "https://www.springlex.eu/en/packages/dora/dora-regulation/article-8/", note: "Risk assessment on each major infrastructure change"}
+  DORA-08-7:  {status: verified_official, source: "https://www.eiopa.europa.eu/qa-regulation/questions-and-answers-database/dora033-2996_en", note: "EIOPA Q&A DORA033 quotes Art. 8(7)"}
+  DORA-11-1:  {status: verified_secondary, source: "https://advisera.com/dora-regulation/response-and-recovery/", note: "Art. 11(5) BIA quoted"}
+  DORA-11-6:  {status: verified_official, source: "https://www.esma.europa.eu/node/210149", note: "ESMA Q&A refers to Art. 11(6) testing"}
+  DORA-11-7:  {status: verified_secondary, source: "https://advisera.com/dora-regulation/response-and-recovery/", note: "Crisis management function quoted"}
+  DORA-12:    {status: verified_secondary, source: "https://www.springlex.eu/en/packages/dora/dora-regulation/article-12/", note: "RTO/RPO per function"}
+  DORA-19:    {status: verified_official, source: "https://eur-lex.europa.eu/eli/reg_del/2025/301/oj", note: "RTS (EU) 2025/301 refers to Art. 19(4); Art. 5 time limits confirmed"}
+  DORA-24:    {status: verified_secondary, source: "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1728965", note: "Testing programme for non-microenterprises; 24(6) annual CIF testing pending"}
+  DORA-28-1:  {status: verified_official, source: "https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2025_7388", note: "EBA Q&A quotes Art. 28(1)"}
+  DORA-28-3:  {status: verified_official, source: "https://www.bundesbank.de/en/service/reporting-systems/banking-supervision/digital-operational-resilience-act-dora--968534", note: "Register of information, Art. 28(3)"}
+  DORA-28-4:  {status: verified_secondary, source: "https://advisera.com/dora-regulation/general-principles/", note: "Pre-contract risk assessment incl. concentration"}
+  DORA-28-8:  {status: verified_secondary, source: "https://advisera.com/dora-regulation/general-principles/", note: "Exit strategies for ICT services supporting CIFs"}
+  DORA-29:    {status: verified_secondary, source: "https://www.legiscope.com/blog/dora-third-party-risk-management.html", note: "Substitutability and multiple arrangements"}
+  GDPR-30:    {status: verified_official, source: "https://cnpd.public.lu/en/professionnels/obligations/registre.html", note: "CNPD explains Art. 30(5) conditions"}
+  GDPR-22:    {status: pending_paragraph, source: "https://eur-lex.europa.eu/eli/reg/2016/679/art_22/oj/eng", note: "EUR-Lex article page exists; wording not machine-readable here"}
+  GDPR-44:    {status: pending_paragraph, source: "https://eur-lex.europa.eu/eli/reg/2016/679/art_46/oj/eng", note: "EUR-Lex article page exists; wording not machine-readable here"}
+  AIA-04:     {status: verified_official, source: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj", note: "Reg. (EU) 2026/1744 replaces Art. 4"}
+  AIA-26:     {status: verified_secondary, source: "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-high-risk-deadline-omnibus-20260/", note: "Annex III deferral to 2 Dec 2027 per secondary analyses of 2026/1744"}
+  AIA-50:     {status: verified_official, source: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50", note: "Commission AI Act Service Desk reproduces Art. 50(4)"}
+  CSSF-20-750: {status: verified_official, source: "https://www.cssf.lu/en/2025/04/updates-of-several-cssf-circulars-related-to-ict-risk-management-and-use-of-ict-third-parties-ict-outsourcing/"}
+
+# Judgement calls and legal interpretations the assessment relies on.
+interpretations:
+  - id: INT-01
+    topic: "AI KYC extraction is not an Annex III high-risk use"
+    position: "Extraction of identity-document fields with human review is not credit scoring, employment or another Annex III use, so Art. 26 deployer duties are conditional."
+    status: Unresolved
+    affects: [AIA-06, AIA-26]
+    resolution_path: "Legal review of the use case against Annex III and Art. 6(3); revisit if outputs feed automated decisions."
+  - id: INT-02
+    topic: "Art. 50(4) editorial-control exception for published content"
+    position: "Human-edited, Compliance-approved marketing content falls under the editorial-control exception."
+    status: Unresolved
+    affects: [AIA-50]
+    resolution_path: "The Commission's Art. 50 guidelines (C/2026/6005) read the exception narrowly; confirm the review process meets them."
+  - id: INT-03
+    topic: "TLPT not applicable"
+    position: "ACFM has not been identified by the CSSF for TLPT under Art. 26(8)."
+    status: "Assumption (synthetic)"
+    affects: [DORA-26]
+    resolution_path: "Confirm with CSSF correspondence; monitor annually."
+  - id: INT-04
+    topic: "Split treatment of the delegated fund administrator"
+    position: "Delegation of central administration is non-ICT outsourcing (CSSF 22/806 Part I); the ICT services embedded in it are DORA ICT third-party arrangements recorded in the register."
+    status: Unresolved
+    affects: [CSSF-22-806, DORA-28-3, DORA-30]
+    resolution_path: "Confirm against the CSSF FAQ and the 'ICT services' definition guidance (CSSF, April 2025)."
+  - id: INT-05
+    topic: "GDPR Art. 22 not triggered because of human review"
+    position: "Analysts review every AI-extracted field, so onboarding decisions are not based solely on automated processing."
+    status: Unresolved
+    affects: [GDPR-22]
+    resolution_path: "Show that review is meaningful (authority, time, override rates); the 2.4% QA error rate suggests automation bias should be tested."
+  - id: INT-06
+    topic: "Exit plan 'not required' for the regulated depositary bank (TP-07)"
+    position: "Recorded in the synthetic register as not required because the provider is a regulated entity."
+    status: "Unresolved — not supported by text found"
+    affects: [DORA-28-8]
+    resolution_path: "V3: Art. 28(8) re-read on the OJ text (2026-12-14): no exemption for regulated providers. Document an exit strategy or obtain a legal opinion."
+  - id: INT-07
+    topic: "Proportionality depth (DORA Art. 4)"
+    position: "Full Arts 5-15 framework applied with mid-size proportionality; Art. 16 simplified regime not available to ManCos/AIFMs."
+    status: "Resolved — Art. 16(1) entity list verified (ESMA Q&A 2292; V3: OJ text re-read)"
+    affects: [DORA-06-1]
+    resolution_path: "n/a"
+  - id: INT-08
+    topic: "GDPR Art. 30(5) record-keeping exemption"
+    position: "Not available despite fewer than 250 staff, because processing of investor data is not occasional."
+    status: "Resolved — verified with CNPD guidance"
+    affects: [GDPR-30]
+    resolution_path: "n/a"
+  - id: INT-09
+    topic: "Evidence validity windows"
+    position: "Evidence for continuous controls older than 3 months (annual: 13 months) is outdated."
+    status: "Methodology choice — not a legal requirement"
+    affects: [DORA-09-4D, GDPR-32, ISO-A.8.24]
+    resolution_path: "Calibrate with Internal Audit; parameters in config/methodology.yaml."
+  - id: INT-10
+    topic: "Pending GDPR amendments (Digital Omnibus, COM(2025) 837)"
+    position: "Not applied: proposal only (Council mandate 21 Oct 2026, no Parliament position)."
+    status: "Monitor"
+    affects: [GDPR-33]
+    resolution_path: "Re-check the EP Legislative Observatory before each assessment cycle."

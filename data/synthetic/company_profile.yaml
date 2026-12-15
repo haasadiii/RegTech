@@ -1,0 +1,64 @@
+# =============================================================================
+# SYNTHETIC DATA — FICTIONAL ENTITY
+# Ardenne Crest Fund Management S.A. does not exist. All names, figures,
+# systems, people, findings and evidence below are invented for a portfolio
+# project. Any resemblance to a real organisation is coincidental.
+# Real products (Microsoft 365, Microsoft Entra ID, Microsoft Azure) are named
+# only as technologies the fictional entity uses; nothing here describes how
+# any real provider performs.
+# =============================================================================
+
+synthetic: true
+entity:
+  legal_name: "Ardenne Crest Fund Management S.A. (FICTIONAL)"
+  short_name: "ACFM"
+  jurisdiction: "Grand Duchy of Luxembourg"
+  registered_office: "Kirchberg, Luxembourg City (fictional address)"
+  authorisations:
+    - "UCITS management company under Chapter 15 of the Law of 17 December 2010"
+    - "Authorised AIFM under the Law of 12 July 2013 (above AIFMD thresholds)"
+  supervisor: "CSSF"
+  data_protection_authority: "CNPD"
+  dora_classification:
+    financial_entity_type: "Management company (DORA Art. 2(1)(l)) and AIFM (DORA Art. 2(1)(k))"
+    microenterprise: false            # > 10 staff and > EUR 2m turnover/balance sheet
+    simplified_framework_art16: false # Art. 16 does not cover ManCos / AIFMs
+    sub_threshold_aifm_exclusion: false
+    tlpt_designated: false            # not identified by the CSSF for TLPT (Art. 26)
+  key_figures:
+    assets_under_management_eur_bn: 14.8
+    umbrella_funds: 4
+    sub_funds: 38
+    fund_types: ["UCITS SICAV", "Part II UCI", "RAIF", "SCSp (AIF)"]
+    staff_fte: 165
+    investors_registered: 48200       # incl. retail investors via distributors
+    annual_revenue_eur_m: 96
+  conducting_officers:
+    - {role: "CEO / Conducting Officer", name: "J. Reuter (fictional)"}
+    - {role: "Conducting Officer — Risk (CRO)", name: "M. Kieffer (fictional)"}
+    - {role: "Conducting Officer — Operations & IT (COO)", name: "A. Weber (fictional)"}
+  key_function_holders:
+    - {role: "CISO", reports_to: "CRO"}
+    - {role: "Head of IT", reports_to: "COO"}
+    - {role: "Data Protection Officer", reports_to: "CEO (functional), Board (direct access)"}
+    - {role: "Head of Compliance (incl. AML/CFT)", reports_to: "CEO"}
+    - {role: "Head of Internal Audit", reports_to: "Audit Committee"}
+    - {role: "Vendor & Outsourcing Manager", reports_to: "COO"}
+    - {role: "Head of Data & AI", reports_to: "COO"}
+    - {role: "BCM Manager", reports_to: "CRO"}
+
+  critical_or_important_functions:   # DORA Art. 3(22) — entity's own assessment
+    - {id: "CIF-01", name: "Portfolio management & order management", rto_hours: 4,  rpo_hours: 0.25}
+    - {id: "CIF-02", name: "Risk management (market, liquidity, counterparty)", rto_hours: 8, rpo_hours: 4}
+    - {id: "CIF-03", name: "NAV calculation oversight & valuation", rto_hours: 8, rpo_hours: 4}
+    - {id: "CIF-04", name: "Investor onboarding, AML/KYC & register oversight", rto_hours: 24, rpo_hours: 4}
+    - {id: "CIF-05", name: "Regulatory reporting (UCITS / AIFMD Annex IV)", rto_hours: 48, rpo_hours: 24}
+    - {id: "CIF-06", name: "Treasury & payments", rto_hours: 8, rpo_hours: 1}
+
+  digital_transformation_programme:
+    name: "ACFM Digital 2027 (fictional)"
+    initiatives:
+      - "Migration of remaining on-premises workloads to EU cloud regions (landing zone)"
+      - "AI-assisted KYC document processing in investor onboarding"
+      - "Zero-trust access with Microsoft Entra ID conditional access"
+      - "Automated DORA register of information and control evidence collection (this RegTech tool)"

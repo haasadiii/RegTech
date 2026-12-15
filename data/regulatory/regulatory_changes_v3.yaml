@@ -1,0 +1,64 @@
+# Regulatory change register (V3). Only changes READ on the official source are listed;
+# each row cites the verification record that holds the quote / page title.
+# status: enacted (in force) | applies_future (enacted, later application date)
+changes:
+  - id: CHG-01
+    framework: AI_ACT
+    instrument: "Regulation (EU) 2026/1744 (Digital Omnibus on AI), OJ L 24.7.2026, in force 27.7.2026"
+    provision: "Art. 4 AI literacy (replaced)"
+    before: "Providers and deployers shall take measures to ensure, to their best extent, a sufficient level of AI literacy of their staff (base text)"
+    after: "Providers and deployers shall take measures to support the development of AI literacy of their staff"
+    status: enacted
+    effective: "2026-07-27"
+    impact_on_acfm: "AIA-04 control objective unchanged; evidence is training-support measures, not a guaranteed literacy level."
+    verification_ref: AIA-04
+  - id: CHG-02
+    framework: AI_ACT
+    instrument: "Regulation (EU) 2026/1744, Art. 1(40) amending Art. 113"
+    provision: "Application of Chapter III Sections 1-3 (high-risk obligations)"
+    before: "2 August 2026 (Annex III); 2 August 2027 (Annex I)"
+    after: "2 December 2027 (Art. 6(2)/Annex III); 2 August 2028 (Art. 6(1)/Annex I)"
+    status: applies_future
+    effective: "2027-12-02"
+    impact_on_acfm: "AI-05 (CV screening, Annex III 4(a)) deployer duties under Art. 26 apply from 2 Dec 2027."
+    verification_ref: AIA-26
+  - id: CHG-03
+    framework: AI_ACT
+    instrument: "Regulation (EU) 2026/1744, Art. 1(39)(b) adding Art. 111(4)"
+    provision: "Art. 50(2) marking of synthetic content — transitional period"
+    before: "Art. 50 applies from 2 August 2026"
+    after: "Systems placed on the market before 2 August 2026 must comply with Art. 50(2) by 2 December 2026"
+    status: enacted
+    effective: "2026-12-02"
+    impact_on_acfm: "AI-03 chatbot (ACFM is provider, launched 20 Aug 2026 — after 2 Aug 2026, so no transitional relief)."
+    verification_ref: SUPP-AIA-111-4
+  - id: CHG-04
+    framework: AI_ACT
+    instrument: "Regulation (EU) 2026/1744, amending Art. 113(a)"
+    provision: "New prohibitions Art. 5(1)(ba) and (bb)"
+    before: "—"
+    after: "Apply from 2 December 2026"
+    status: enacted
+    effective: "2026-12-02"
+    impact_on_acfm: "Not relevant to ACFM's use cases (see AIA-05 note)."
+    verification_ref: AIA-05
+  - id: CHG-05
+    framework: CSSF
+    instrument: "Circular CSSF 26/915 (27 Aug 2026)"
+    provision: "Amends Circulars CSSF 25/882, 25/892, 25/893, 22/806 and 20/750 (page titles on cssf.lu)"
+    before: "Circular titles without the 26/915 amendment"
+    after: "'as amended by Circular CSSF 26/915' — subject: applicability of DORA to third-country branches in Luxembourg"
+    status: enacted
+    effective: "2026-08-27"
+    impact_on_acfm: "Not material for a Luxembourg-incorporated ManCo/AIFM; references relabelled. Circular PDFs not re-read (limitation)."
+    verification_ref: CSSF-26-915
+  - id: CHG-06
+    framework: DORA
+    instrument: "Commission Delegated Regulation (EU) 2025/301 (OJ 20.2.2025)"
+    provision: "Art. 5 time limits for major incident reports"
+    before: "DORA Art. 19(4) empowers RTS on time limits"
+    after: "Initial ≤4h from classification and ≤24h from awareness; intermediate ≤72h after initial; final ≤1 month after latest intermediate"
+    status: enacted
+    effective: "2025-01-17"
+    impact_on_acfm: "Implemented in the DORA incident workflow deadline calendar (illustrative, no submission)."
+    verification_ref: LEVEL2-301-05

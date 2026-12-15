@@ -1,0 +1,26 @@
+# =============================================================================
+# Internal policies of the FICTIONAL entity (stricter than regulation)
+# =============================================================================
+framework: INTERNAL
+default_source_url: "internal://acfm-policy-library"
+requirements:
+  - id: INT-ISS-07
+    ref: "Information Security Standard IS-07 §3 (synthetic)"
+    title: "Critical internet-facing vulnerabilities fixed within 14 days"
+    summary: "Internal standard: critical vulnerabilities on internet-facing systems are remediated within 14 calendar days, with at least 95% SLA compliance; exceptions need CISO risk acceptance."
+    applicability: {status: Applicable, condition: "All internet-facing systems."}
+    themes: [VULN]
+    objective: "Patch SLA met for >= 95% of critical findings."
+    controls: [CTL-SEC-03]
+    risks: [R-19]
+    evidence: "Vulnerability SLA dashboard; risk acceptances."
+  - id: INT-AI-01
+    ref: "AI Policy AIP-01 §4 (synthetic)"
+    title: "No production AI use without inventory, DPIA and vendor due diligence"
+    summary: "Internal policy: an AI system may enter production only after registration in the AI inventory with an AI Act classification, a DPIA screening, and completed vendor due diligence."
+    applicability: {status: Applicable, condition: "All AI systems (built or bought)."}
+    themes: [AI-GOV, DPIA, TPRM]
+    objective: "AI go-live gate is enforced."
+    controls: [CTL-AI-01, CTL-PRV-02, CTL-TPR-02]
+    risks: [R-09, R-10, R-11]
+    evidence: "Go-live approvals for AI systems."

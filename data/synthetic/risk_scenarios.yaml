@@ -1,0 +1,359 @@
+# SYNTHETIC DATA — FICTIONAL ENTITY (see company_profile.yaml)
+# ICT risk scenarios (DORA Art. 8(2)-(3); NIST ID.RA-05).
+# impact keys: fin = financial, ops = operational, reg = regulatory,
+#              dp = data_protection, rep = reputational  (1-5, see methodology)
+# controls: relevance = primary | supporting. The control TYPE (preventive,
+# detective, ...) comes from controls.yaml and decides whether the control
+# reduces likelihood or impact.
+synthetic: true
+risks:
+  - id: R-01
+    title: "Ransomware encrypts corporate endpoints and on-premises / cloud file shares"
+    category: "Cybersecurity"
+    cause: "Phishing or exposed remote service gives an attacker an initial foothold"
+    event: "Ransomware deployed with data exfiltration (double extortion)"
+    consequence: "CIFs unavailable, NAV oversight and dealing delayed, investor data leaked"
+    assets: [AST-06, AST-14, AST-15, AST-08]
+    third_parties: []
+    owner: "CISO"
+    likelihood: 3
+    likelihood_rationale: "Sector targeted by ransomware groups; two blocked intrusion attempts in 2026 (synthetic)."
+    impact: {fin: 4, ops: 5, reg: 4, dp: 4, rep: 4}
+    controls:
+      - {id: CTL-SEC-07, relevance: primary}
+      - {id: CTL-SEC-03, relevance: primary}
+      - {id: CTL-IAM-02, relevance: supporting}
+      - {id: CTL-AWR-01, relevance: supporting}
+      - {id: CTL-DET-01, relevance: primary}
+      - {id: CTL-BCM-03, relevance: primary}
+      - {id: CTL-BCM-02, relevance: supporting}
+      - {id: CTL-INC-01, relevance: supporting}
+  - id: R-02
+    title: "Business email compromise leading to fraudulent payment instruction"
+    category: "Cybersecurity"
+    cause: "Credential phishing or look-alike domain impersonating a counterparty"
+    event: "Fraudulent change of payment details accepted by treasury"
+    consequence: "Direct financial loss and reputational damage"
+    assets: [AST-06, AST-10]
+    third_parties: [TP-01, TP-07]
+    owner: "COO (Conducting Officer — Operations & IT)"
+    likelihood: 3
+    likelihood_rationale: "BEC attempts observed quarterly; payment call-back procedure exists outside ICT scope."
+    impact: {fin: 4, ops: 2, reg: 3, dp: 3, rep: 3}
+    controls:
+      - {id: CTL-SEC-06, relevance: primary}
+      - {id: CTL-IAM-02, relevance: primary}
+      - {id: CTL-AWR-01, relevance: primary}
+      - {id: CTL-DET-01, relevance: supporting}
+      - {id: CTL-INC-01, relevance: supporting}
+  - id: R-03
+    title: "Faulty vendor release of the PMS causes order or position errors"
+    category: "Operational"
+    cause: "Insufficient regression testing of a SaaS release affecting order routing"
+    event: "Orders generated with wrong quantities; positions misstated"
+    consequence: "Trading errors requiring compensation; breach of investment limits"
+    assets: [AST-01]
+    third_parties: [TP-03]
+    owner: "Head of Portfolio Management"
+    likelihood: 3
+    likelihood_rationale: "Monthly SaaS releases; one minor release defect in 2026."
+    impact: {fin: 3, ops: 3, reg: 3, dp: 1, rep: 3}
+    controls:
+      - {id: CTL-SEC-05, relevance: primary}
+      - {id: CTL-TPR-04, relevance: supporting}
+      - {id: CTL-INC-01, relevance: supporting}
+      - {id: CTL-BCM-02, relevance: supporting}
+  - id: R-04
+    title: "Key-person dependency in the cloud platform team"
+    category: "Operational"
+    cause: "Two engineers hold most knowledge of the Azure landing zone"
+    event: "Unplanned departure or absence during an incident"
+    consequence: "Slower recovery and delayed transformation programme"
+    assets: [AST-08, AST-09]
+    third_parties: []
+    owner: "Head of IT"
+    likelihood: 3
+    likelihood_rationale: "Tight labour market for cloud engineers in Luxembourg."
+    impact: {fin: 2, ops: 3, reg: 2, dp: 1, rep: 2}
+    controls:
+      - {id: CTL-BCM-01, relevance: primary}
+      - {id: CTL-AST-01, relevance: supporting}
+      - {id: CTL-GOV-03, relevance: supporting}
+  - id: R-05
+    title: "Cloud misconfiguration exposes investor data to the internet"
+    category: "Cloud security"
+    cause: "Storage or database created outside guardrails with public network access"
+    event: "Investor or KYC data accessible without authentication"
+    consequence: "Personal-data breach, CNPD notification, supervisory scrutiny"
+    assets: [AST-04, AST-08, AST-09]
+    third_parties: [TP-01]
+    owner: "Cloud Platform Lead"
+    likelihood: 3
+    likelihood_rationale: "CSPM found 3 publicly reachable storage accounts in 2026 (non-production)."
+    impact: {fin: 3, ops: 2, reg: 4, dp: 4, rep: 4}
+    controls:
+      - {id: CTL-CLD-01, relevance: primary}
+      - {id: CTL-SEC-04, relevance: primary}
+      - {id: CTL-SEC-02, relevance: supporting}
+      - {id: CTL-AST-01, relevance: supporting}
+      - {id: CTL-DET-01, relevance: supporting}
+  - id: R-06
+    title: "Regional outage of the public cloud hosting in-house critical workloads"
+    category: "Cloud security"
+    cause: "Provider regional failure (power, network or control-plane fault)"
+    event: "Onboarding platform and reporting engine unavailable > 24h"
+    consequence: "Investor onboarding halted; regulatory reporting deadlines at risk"
+    assets: [AST-04, AST-09, AST-17]
+    third_parties: [TP-01]
+    owner: "Cloud Platform Lead"
+    likelihood: 2
+    likelihood_rationale: "Regional outages are infrequent but observed industry-wide."
+    impact: {fin: 2, ops: 4, reg: 3, dp: 1, rep: 3}
+    controls:
+      - {id: CTL-CLD-02, relevance: primary}
+      - {id: CTL-BCM-02, relevance: primary}
+      - {id: CTL-BCM-01, relevance: supporting}
+      - {id: CTL-TPR-04, relevance: supporting}
+  - id: R-07
+    title: "Unauthorised disclosure of investor KYC documents"
+    category: "Data privacy"
+    cause: "Misdirected email, oversharing in SharePoint/Teams or insider exfiltration"
+    event: "Identity documents of investors disclosed to unauthorised parties"
+    consequence: "Art. 33/34 GDPR notifications, complaints, CNPD investigation"
+    assets: [AST-04, AST-06, AST-03]
+    third_parties: [TP-01, TP-02]
+    owner: "Data Protection Officer"
+    likelihood: 3
+    likelihood_rationale: "One notified breach in 2026; high volume of document exchange with distributors."
+    impact: {fin: 3, ops: 1, reg: 4, dp: 5, rep: 4}
+    controls:
+      - {id: CTL-SEC-06, relevance: primary}
+      - {id: CTL-AST-02, relevance: primary}
+      - {id: CTL-SEC-02, relevance: supporting}
+      - {id: CTL-IAM-04, relevance: supporting}
+      - {id: CTL-DET-01, relevance: supporting}
+      - {id: CTL-PRV-05, relevance: primary}
+  - id: R-08
+    title: "Unlawful international transfer through an AI vendor sub-processor"
+    category: "Data privacy"
+    cause: "Fail-over inference in a US sub-processor without a transfer impact assessment"
+    event: "KYC personal data processed outside the EEA without documented safeguards"
+    consequence: "Breach of GDPR Chapter V; order to suspend processing"
+    assets: [AST-05]
+    third_parties: [TP-05]
+    owner: "Data Protection Officer"
+    likelihood: 3
+    likelihood_rationale: "Fail-over routing is enabled by default in the vendor service (synthetic)."
+    impact: {fin: 3, ops: 1, reg: 4, dp: 4, rep: 3}
+    controls:
+      - {id: CTL-PRV-03, relevance: primary}
+      - {id: CTL-TPR-02, relevance: supporting}
+      - {id: CTL-PRV-01, relevance: supporting}
+      - {id: CTL-PRV-02, relevance: supporting}
+  - id: R-09
+    title: "Inaccurate AI extraction leads to wrong KYC / PEP outcome at onboarding"
+    category: "AI governance"
+    cause: "Model error on low-quality scans or non-Latin scripts; automation bias of reviewers"
+    event: "Investor onboarded with incorrect identity data or missed PEP flag"
+    consequence: "AML/CFT breach, CSSF finding, investor detriment"
+    assets: [AST-05, AST-04]
+    third_parties: [TP-05]
+    owner: "Head of Investor Services"
+    likelihood: 3
+    likelihood_rationale: "QA error rate 2.4% in Oct 2026 above 2% threshold."
+    impact: {fin: 3, ops: 2, reg: 4, dp: 2, rep: 4}
+    controls:
+      - {id: CTL-AI-03, relevance: primary}
+      - {id: CTL-AI-02, relevance: supporting}
+      - {id: CTL-TPR-02, relevance: supporting}
+      - {id: CTL-PRV-02, relevance: supporting}
+  - id: R-10
+    title: "Confidential or personal data leaks through generative AI tools"
+    category: "AI governance"
+    cause: "Staff paste investor or portfolio data into unsanctioned AI tools; vendor reuses data"
+    event: "Confidential data processed by third parties without contract or legal basis"
+    consequence: "Personal-data breach, loss of confidential information, regulatory exposure"
+    assets: [AST-06, AST-14, AST-05]
+    third_parties: [TP-05]
+    owner: "Head of Data & AI"
+    likelihood: 4
+    likelihood_rationale: "Proxy logs show daily traffic to unsanctioned AI services (synthetic)."
+    impact: {fin: 2, ops: 1, reg: 3, dp: 4, rep: 3}
+    controls:
+      - {id: CTL-AI-05, relevance: primary}
+      - {id: CTL-AI-04, relevance: primary}
+      - {id: CTL-SEC-06, relevance: supporting}
+      - {id: CTL-AWR-01, relevance: supporting}
+      - {id: CTL-AI-02, relevance: supporting}
+      - {id: CTL-DET-01, relevance: supporting}
+  - id: R-11
+    title: "AI Act non-compliance from unidentified or misclassified AI use cases"
+    category: "AI governance"
+    cause: "AI features embedded in SaaS tools adopted without inventory or classification"
+    event: "A use case falling under Art. 5 or Annex III goes unnoticed; literacy measures incomplete"
+    consequence: "Breach of AI Act obligations; supervisory action; forced withdrawal of tool"
+    assets: [AST-05, AST-16, AST-06]
+    third_parties: [TP-05, TP-11]
+    owner: "Head of Data & AI"
+    likelihood: 2
+    likelihood_rationale: "Current use cases are not high-risk, but HR SaaS vendor is rolling out AI CV screening (synthetic)."
+    impact: {fin: 2, ops: 1, reg: 3, dp: 2, rep: 3}
+    controls:
+      - {id: CTL-AI-01, relevance: primary}
+      - {id: CTL-AI-02, relevance: primary}
+      - {id: CTL-GOV-05, relevance: supporting}
+  - id: R-12
+    title: "ICT failure at the fund administrator delays NAV or blocks the register"
+    category: "Third-party ICT"
+    cause: "Outage or cyber incident at the delegate's platform"
+    event: "NAV not produced or dealing suspended for one or more sub-funds"
+    consequence: "Investor detriment, compensation, CSSF notification"
+    assets: [AST-03]
+    third_parties: [TP-02]
+    owner: "Vendor & Outsourcing Manager"
+    likelihood: 2
+    likelihood_rationale: "Mature provider; one 6h delay in 2025 (synthetic)."
+    impact: {fin: 3, ops: 4, reg: 4, dp: 2, rep: 4}
+    controls:
+      - {id: CTL-TPR-04, relevance: primary}
+      - {id: CTL-TPR-03, relevance: primary}
+      - {id: CTL-TPR-02, relevance: supporting}
+      - {id: CTL-BCM-02, relevance: supporting}
+      - {id: CTL-BCM-01, relevance: supporting}
+  - id: R-13
+    title: "Concentration on one cloud provider for productivity, identity and infrastructure"
+    category: "Third-party ICT"
+    cause: "Microsoft 365, Entra ID and Azure all supplied by one provider group"
+    event: "Prolonged provider-wide disruption or contractual dispute"
+    consequence: "Most CIFs degraded simultaneously; exit not achievable in the short term"
+    assets: [AST-06, AST-07, AST-08]
+    third_parties: [TP-01]
+    owner: "CRO (Conducting Officer — Risk)"
+    likelihood: 2
+    likelihood_rationale: "Low probability, high impact; provider is a designated CTPP under ESA oversight."
+    impact: {fin: 3, ops: 5, reg: 3, dp: 2, rep: 3}
+    controls:
+      - {id: CTL-TPR-05, relevance: primary}
+      - {id: CTL-CLD-02, relevance: supporting}
+      - {id: CTL-BCM-01, relevance: supporting}
+      - {id: CTL-TPR-04, relevance: supporting}
+  - id: R-14
+    title: "Incomplete register of information and DORA contract gaps"
+    category: "Third-party ICT"
+    cause: "Legacy contracts and undocumented subcontracting chains"
+    event: "Register submitted with gaps; contracts lack audit, exit or termination rights"
+    consequence: "Supervisory findings; inability to exit or audit a provider"
+    assets: [AST-03, AST-05, AST-15]
+    third_parties: [TP-02, TP-05, TP-10]
+    owner: "Vendor & Outsourcing Manager"
+    likelihood: 3
+    likelihood_rationale: "3 CIF contracts under renegotiation; 2 subcontracting chains incomplete."
+    impact: {fin: 2, ops: 2, reg: 4, dp: 1, rep: 2}
+    controls:
+      - {id: CTL-TPR-01, relevance: primary}
+      - {id: CTL-TPR-03, relevance: primary}
+      - {id: CTL-TPR-02, relevance: supporting}
+      - {id: CTL-GOV-04, relevance: supporting}
+  - id: R-15
+    title: "Misuse of standing privileged access in cloud and identity platforms"
+    category: "Access management"
+    cause: "Permanent Global Administrator / Owner assignments; compromised admin session"
+    event: "Attacker or insider disables security controls or exfiltrates data"
+    consequence: "Tenant-wide compromise affecting all CIFs"
+    assets: [AST-07, AST-08, AST-06]
+    third_parties: [TP-01]
+    owner: "CISO"
+    likelihood: 3
+    likelihood_rationale: "Identity is the main attack path against cloud tenants; 7 standing privileged assignments found."
+    impact: {fin: 3, ops: 4, reg: 4, dp: 4, rep: 4}
+    controls:
+      - {id: CTL-IAM-03, relevance: primary}
+      - {id: CTL-IAM-02, relevance: primary}
+      - {id: CTL-DET-01, relevance: supporting}
+      - {id: CTL-IAM-04, relevance: supporting}
+  - id: R-16
+    title: "Orphaned or excessive user access to critical applications"
+    category: "Access management"
+    cause: "Late de-provisioning of leavers; role changes without access removal"
+    event: "Former or transferred staff retain access to PMS or investor data"
+    consequence: "Unauthorised trades or data access; audit findings"
+    assets: [AST-01, AST-04, AST-09]
+    third_parties: []
+    owner: "Head of IT"
+    likelihood: 3
+    likelihood_rationale: "3 of 25 leavers disabled late in 2026 sample."
+    impact: {fin: 2, ops: 2, reg: 3, dp: 3, rep: 2}
+    controls:
+      - {id: CTL-IAM-01, relevance: primary}
+      - {id: CTL-IAM-04, relevance: primary}
+  - id: R-17
+    title: "Critical systems cannot be recovered within RTO / RPO after a destructive event"
+    category: "Business continuity"
+    cause: "Untested recovery paths, single-region deployments, vendor not in DR scope"
+    event: "Recovery of onboarding platform or PMS exceeds RTO"
+    consequence: "Extended CIF outage; NAV or dealing suspension"
+    assets: [AST-01, AST-04, AST-09, AST-12]
+    third_parties: [TP-01, TP-03, TP-08]
+    owner: "BCM Manager"
+    likelihood: 2
+    likelihood_rationale: "2026 DR test exceeded RTO for the onboarding platform."
+    impact: {fin: 4, ops: 5, reg: 4, dp: 2, rep: 4}
+    controls:
+      - {id: CTL-BCM-03, relevance: primary}
+      - {id: CTL-BCM-02, relevance: primary}
+      - {id: CTL-BCM-01, relevance: primary}
+      - {id: CTL-CLD-02, relevance: supporting}
+      - {id: CTL-BCM-04, relevance: supporting}
+  - id: R-18
+    title: "Late or inaccurate reporting of a major ICT incident or personal-data breach"
+    category: "Business continuity"
+    cause: "Unclear classification thresholds, weekend events, untested submission process"
+    event: "Initial notification to the CSSF or CNPD misses the regulatory time limit"
+    consequence: "Supervisory sanction and loss of supervisory trust"
+    assets: []
+    third_parties: [TP-09]
+    owner: "CRO (Conducting Officer — Risk)"
+    likelihood: 2
+    likelihood_rationale: "Procedure exists; submission never exercised end-to-end."
+    impact: {fin: 2, ops: 1, reg: 5, dp: 2, rep: 3}
+    controls:
+      - {id: CTL-INC-01, relevance: primary}
+      - {id: CTL-INC-02, relevance: primary}
+      - {id: CTL-PRV-05, relevance: supporting}
+      - {id: CTL-GOV-02, relevance: supporting}
+  - id: R-19
+    title: "Exploitation of an unpatched internet-facing vulnerability"
+    category: "Information security"
+    cause: "Critical vulnerability in a web or remote-access component not patched within SLA"
+    event: "Remote code execution on an internet-facing system"
+    consequence: "Foothold for data theft or ransomware"
+    assets: [AST-17, AST-04, AST-08]
+    third_parties: [TP-01]
+    owner: "Head of IT"
+    likelihood: 3
+    likelihood_rationale: "Mass exploitation of edge devices is frequent; 8% of criticals missed SLA."
+    impact: {fin: 3, ops: 4, reg: 4, dp: 4, rep: 3}
+    controls:
+      - {id: CTL-SEC-03, relevance: primary}
+      - {id: CTL-TST-01, relevance: primary}
+      - {id: CTL-CLD-01, relevance: supporting}
+      - {id: CTL-SEC-05, relevance: supporting}
+      - {id: CTL-DET-01, relevance: supporting}
+  - id: R-20
+    title: "Compromise of the legacy unsupported file server"
+    category: "Information security"
+    cause: "End-of-support operating system without security updates; logs not monitored"
+    event: "Attacker uses the server as a pivot or exfiltrates historic valuation and investor files"
+    consequence: "Personal-data breach; lateral movement into corporate network"
+    assets: [AST-15]
+    third_parties: [TP-10]
+    owner: "Head of IT"
+    likelihood: 4
+    likelihood_rationale: "Unpatchable OS; legacy risk assessment overdue."
+    impact: {fin: 2, ops: 3, reg: 3, dp: 4, rep: 3}
+    controls:
+      - {id: CTL-SEC-07, relevance: primary}
+      - {id: CTL-DET-02, relevance: primary}
+      - {id: CTL-RSK-01, relevance: supporting}
+      - {id: CTL-SEC-03, relevance: supporting, score_override: 0.0, context_note: "OS is out of vendor support: no security patches exist, so patch management gives no protection for this asset."}
+      - {id: CTL-BCM-03, relevance: supporting}

@@ -1,0 +1,252 @@
+# =============================================================================
+# RegTech — Digital Risk & Compliance Intelligence
+# ICT risk & compliance assessment methodology (configurable)
+# Author: Hamid Asadi
+#
+# Every number used by the engines lives here, so the methodology can be
+# re-calibrated without touching code. Changing this file changes the results;
+# the run manifest records a SHA-256 of this file for reproducibility.
+# =============================================================================
+
+methodology_version: "2.0.0"
+assessment_as_of: "2026-12-14"        # fixed reference date -> reproducible results
+assessment_period: "FY2026 annual ICT risk & compliance assessment"
+
+# -----------------------------------------------------------------------------
+# 1. LIKELIHOOD SCALE (1-5)
+# -----------------------------------------------------------------------------
+likelihood_scale:
+  1: {label: "Rare",           guidance: "Not expected within 5 years; no internal or peer-group history."}
+  2: {label: "Unlikely",       guidance: "Could occur once in 3-5 years; isolated peer-group events."}
+  3: {label: "Possible",       guidance: "Could occur once in 1-3 years; known threat activity against the sector."}
+  4: {label: "Likely",         guidance: "Expected at least once a year; internal near-misses recorded."}
+  5: {label: "Almost certain", guidance: "Expected several times a year; already occurring."}
+
+# -----------------------------------------------------------------------------
+# 2. IMPACT SCALE (1-5) — five dimensions, calibrated to a mid-sized
+#    Luxembourg UCITS ManCo / AIFM (synthetic calibration).
+# -----------------------------------------------------------------------------
+impact_dimensions:
+  financial:
+    weight: 0.20
+    levels:
+      1: "< EUR 50k direct loss or cost"
+      2: "EUR 50k - 250k"
+      3: "EUR 250k - 1m"
+      4: "EUR 1m - 5m"
+      5: "> EUR 5m, or investor compensation across several sub-funds"
+  operational:
+    weight: 0.25
+    levels:
+      1: "No effect on critical or important functions (CIFs)"
+      2: "CIF degraded < 2h, within RTO, no client effect"
+      3: "CIF unavailable 2-8h, NAV or dealing delayed but within cut-off"
+      4: "CIF unavailable beyond RTO (up to 24h); NAV or dealing missed for 1 day"
+      5: "> 24h outage of a CIF; NAV suspension or dealing suspension"
+  regulatory:
+    weight: 0.25
+    levels:
+      1: "No regulatory relevance"
+      2: "Internal breach of policy; no notification"
+      3: "Supervisory finding likely; remediation letter"
+      4: "Reportable major ICT incident / personal-data breach; formal CSSF or CNPD follow-up"
+      5: "Administrative sanction, injunction or restriction of activities likely"
+  data_protection:
+    weight: 0.15
+    levels:
+      1: "No personal or confidential data affected"
+      2: "Limited internal data; no investor data"
+      3: "Confidential business data or < 100 investor records"
+      4: "100 - 10,000 investor records or KYC documents; Art. 33 GDPR notification"
+      5: "> 10,000 investor records or special-category data; Art. 34 communication to data subjects"
+  reputational:
+    weight: 0.15
+    levels:
+      1: "No external visibility"
+      2: "Isolated client complaint"
+      3: "Several clients / distributors aware; local press"
+      4: "National press; loss of a distribution partner or institutional mandate"
+      5: "International press; material outflows across funds"
+
+# "max"            -> impact = worst dimension (conservative; default, common in
+#                     supervisory practice because one severe dimension is enough)
+# "weighted_mean"  -> impact = round(sum(weight * level)) (ties to half-up)
+impact_aggregation: "max"
+
+# -----------------------------------------------------------------------------
+# 3. RISK RATING BANDS on score = likelihood x impact (1-25).
+#    Residual scores are continuous; a score belongs to the first band whose
+#    upper bound it does not exceed.
+# -----------------------------------------------------------------------------
+rating_bands:
+  - {rating: "Low",      max_score: 4}
+  - {rating: "Moderate", max_score: 9}
+  - {rating: "High",     max_score: 14}
+  - {rating: "Critical", max_score: 25}
+
+# -----------------------------------------------------------------------------
+# 4. CONTROL EFFECTIVENESS
+#    control score (0-1) = implementation x design x operating
+# -----------------------------------------------------------------------------
+control_effectiveness:
+  implementation_factor:
+    "Implemented": 1.0
+    "Partially implemented": 0.5
+    "Planned": 0.0
+    "Not implemented": 0.0
+  design_factor:
+    "Effective": 1.0
+    "Partially effective": 0.6
+    "Ineffective": 0.0
+  operating_factor:
+    "Effective": 1.0
+    "Effective with exceptions": 0.75
+    "Ineffective": 0.0
+    # V1 legacy value, kept for the "prudent" basis and for the V1/V2 comparison.
+    # V2 replaces it by the basis-specific credit in `untested_credit` below.
+    "Not tested": 0.5
+  # V2: credit given to an UNTESTED (or stale-tested) control's operating
+  # effectiveness under each assessment basis.
+  #   demonstrated = no credit without a current operating-effectiveness test
+  #   prudent      = V1 behaviour (half credit)
+  #   asserted     = management's assertion accepted at face value
+  untested_credit:
+    demonstrated: 0.0
+    prudent: 0.5
+    asserted: 1.0
+  # A test older than this no longer demonstrates operating effectiveness.
+  test_validity_months: 12
+  relevance_weight:
+    primary: 1.0
+    supporting: 0.5
+  # If a risk component (likelihood or impact) is mitigated ONLY by supporting
+  # controls, its effectiveness is capped by this factor: supporting controls
+  # alone cannot deliver full mitigation.
+  supporting_only_factor: 0.5
+  rating_thresholds:          # applied to the 0-1 score, highest first
+    - {rating: "Effective",           min_score: 0.75}
+    - {rating: "Partially effective", min_score: 0.45}
+    - {rating: "Weak",                min_score: 0.01}
+    - {rating: "Ineffective",         min_score: 0.0}
+  # Controls can never reduce a risk to zero. 0.8 means effective controls can
+  # remove at most 80% of the distance between the inherent level and 1.
+  max_reduction: 0.8
+
+# V2: basis used for the headline residual risk and the appetite decision.
+# "demonstrated" means residual risk only takes credit for controls whose
+# operating effectiveness has been tested within test_validity_months.
+residual_basis: "demonstrated"
+sensitivity_untested_credit_steps: [0.0, 0.25, 0.5, 0.75, 1.0]
+
+# V2: control maturity indicator (derived rubric, NOT a management
+# self-assessment). See docs/methodology.md section 2.3.
+maturity_levels:
+  0: "Non-existent"
+  1: "Initial"
+  2: "Developing"
+  3: "Defined"
+  4: "Managed"
+  5: "Optimised"
+
+# Which control types act on which risk component.
+control_type_effect:
+  preventive: likelihood
+  directive:  likelihood
+  detective:  impact
+  corrective: impact
+
+# -----------------------------------------------------------------------------
+# 5. RISK APPETITE (synthetic Board statement, approved 2026-03-18)
+#    appetite  = highest residual score accepted without additional treatment
+#    tolerance = highest residual score tolerated temporarily with an approved,
+#                time-bound treatment plan. Above tolerance -> escalate to Board.
+# -----------------------------------------------------------------------------
+risk_appetite:
+  statement: >
+    The Board has a LOW appetite for ICT and security risk affecting critical or
+    important functions, a MINIMAL appetite for regulatory non-compliance and
+    personal-data breaches, and a MODERATE appetite for operational and
+    innovation risk where it supports approved digital-transformation goals,
+    including the controlled use of AI. (Synthetic statement.)
+  categories:
+    "Cybersecurity":            {appetite: 6, tolerance: 9,  level: "Low"}
+    "Operational":              {appetite: 8, tolerance: 12, level: "Moderate"}
+    "Cloud security":           {appetite: 6, tolerance: 9,  level: "Low"}
+    "Data privacy":             {appetite: 4, tolerance: 8,  level: "Minimal"}
+    "AI governance":            {appetite: 6, tolerance: 10, level: "Moderate"}
+    "Third-party ICT":          {appetite: 6, tolerance: 9,  level: "Low"}
+    "Access management":        {appetite: 4, tolerance: 8,  level: "Minimal"}
+    "Business continuity":      {appetite: 6, tolerance: 9,  level: "Low"}
+    "Information security":     {appetite: 6, tolerance: 9,  level: "Low"}
+
+treatment_policy:
+  "Critical": {decision: "Mitigate - immediate", max_days_to_plan: 30,  escalation: "Board / Risk Committee"}
+  "High":     {decision: "Mitigate",             max_days_to_plan: 90,  escalation: "Executive Committee"}
+  "Moderate": {decision: "Mitigate or accept",   max_days_to_plan: 180, escalation: "Risk owner + CRO"}
+  "Low":      {decision: "Accept and monitor",   max_days_to_plan: 365, escalation: "Risk owner"}
+
+# -----------------------------------------------------------------------------
+# 6. COMPLIANCE STATUS DERIVATION (requirement level)
+#    requirement score = mean(control score of mapped controls) x evidence factor
+# -----------------------------------------------------------------------------
+compliance:
+  evidence_factor:
+    all_available: 1.0
+    some_outdated_or_missing: 0.85
+    all_missing: 0.6
+  thresholds:
+    fully_met: 0.75
+    partially_met: 0.40
+  # Default evidence validity when the control frequency gives no better guide.
+  default_evidence_validity_months: 12
+  frequency_validity_months:
+    "Continuous": 3
+    "Monthly": 2
+    "Quarterly": 4
+    "Semi-annual": 7
+    "Annual": 13
+    "Event-driven": 13
+    "Per audit plan": 36
+  status_labels:
+    legal:     {met: "Compliant", partial: "Partially compliant", not_met: "Non-compliant", unable: "Unable to conclude"}
+    voluntary: {met: "Aligned",   partial: "Partially aligned",   not_met: "Not aligned",   unable: "Unable to conclude"}
+  # V2 conclusion gates (applied in this order; see docs/methodology.md s.3)
+  gates:
+    design_gap: true                 # applicable requirement without mapped control -> not met
+    critical_control: true           # failed KEY control -> not met, whatever the average
+    no_assurance: true               # nothing demonstrated and no deficiency -> unable to conclude
+    evidence_cap: true               # any required evidence outdated/missing -> at most partial
+    testing_cap: true                # any mapped control not demonstrated -> at most partial
+    deficiency_cap: true             # any mapped control below Effective -> at most partial
+  # V2 score basis for the numeric baseline (before gates)
+  score_basis: "demonstrated"
+
+# -----------------------------------------------------------------------------
+# 7. REMEDIATION (V2)
+# -----------------------------------------------------------------------------
+remediation:
+  due_days: {P1: 60, P2: 120, P3: 180}
+  retest_lag_days: 30                # retest planned this many days after due date
+  approver:
+    P1: "CRO (Conducting Officer — Risk); Audit Committee informed"
+    P2: "CRO (Conducting Officer — Risk)"
+    P3: "Head of the owning function"
+  retester:
+    P1: "Internal Audit"
+    P2: "ICT Risk Manager (2nd line)"
+    P3: "ICT Risk Manager (2nd line)"
+
+# -----------------------------------------------------------------------------
+# 8. THIRD-PARTY ICT RISK TIERING (V2)
+# -----------------------------------------------------------------------------
+tprm:
+  inherent_weights: {criticality: 0.30, data_sensitivity: 0.20, substitutability: 0.20, concentration: 0.15, data_location: 0.15}
+  tier_thresholds: {tier1: 3.5, tier2: 2.5}       # inherent score (1-5)
+  assurance_factors:
+    contract: {"Compliant": 1.0, "Remediation in progress": 0.5, "default": 0.0}
+    exit_plan: {"Documented and tested": 1.0, "Documented, not tested": 0.6, "default": 0.0}
+    due_diligence_age_months: {current: 12, aging: 24}
+  review_frequency:
+    "Tier 1": "Quarterly service review; annual risk reassessment; audit/inspection rights exercised per plan"
+    "Tier 2": "Semi-annual service review; annual risk reassessment"
+    "Tier 3": "Annual service review; reassessment every two years"

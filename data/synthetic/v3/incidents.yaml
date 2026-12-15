@@ -1,0 +1,100 @@
+# SYNTHETIC ICT INCIDENT REGISTER - FICTIONAL ENTITY (ACFM). Not real events.
+# Classification inputs are evaluated by regtech.v3.dora against Commission
+# Delegated Regulation (EU) 2024/1772 Arts 6, 8 and 9 (verified on the OJ text).
+# Times are local Luxembourg time, ISO 8601.
+synthetic: true
+incidents:
+  - id: INC-2026-011
+    title: "Fund administrator platform outage delays NAV publication (TP-02)"
+    category: "Third-party ICT failure"
+    aware_at: "2026-10-06T07:40"
+    classified_at: "2026-10-06T10:15"
+    cif: ["CIF-03"]
+    assets: ["AST-03"]
+    third_parties: ["TP-02"]
+    inputs:
+      critical_services_affected: true          # RTS Art. 6(a): ICT services supporting a CIF
+      authorised_services_affected: true        # RTS Art. 6(b)
+      malicious_unauthorised_access: false      # RTS Art. 6(c) / Art. 9(5)(b)
+      clients_affected_pct: 14.0                # % of clients using the affected service
+      clients_affected_count: 6750
+      counterparts_affected_pct: 0
+      transactions_affected_pct: 0
+      relevant_clients_affected: false
+      reputational_impact: true                 # media/complaints (RTS Art. 2(a)-(d))
+      duration_hours: 9.5
+      cif_service_downtime_hours: 5.0
+      member_states_affected: 1
+      data_loss_adverse_impact: false
+      economic_impact_eur: 42000
+    status: "Under investigation"
+    root_cause: "To be confirmed with the delegate (preliminary: failed database patch at TP-02)"
+    personal_data_breach: false
+    events:
+      - {status: "Detected",            at: "2026-10-06T07:40", by: "Fund Operations", note: "NAV file not received at cut-off"}
+      - {status: "Classified",          at: "2026-10-06T10:15", by: "ICT Risk Manager", note: "Classification run in the tool"}
+      - {status: "Escalated",           at: "2026-10-06T10:30", by: "CRO (Conducting Officer — Risk)", note: "Crisis cell convened"}
+      - {status: "Under investigation", at: "2026-10-06T16:00", by: "Vendor & Outsourcing Manager", note: "Awaiting delegate RCA"}
+  - id: INC-2026-014
+    title: "Phishing led to one mailbox compromise; MFA fatigue prompt accepted"
+    category: "Cyber attack"
+    aware_at: "2026-11-03T14:05"
+    classified_at: "2026-11-03T15:00"
+    cif: []
+    assets: ["AST-06", "AST-07"]
+    third_parties: ["TP-01", "TP-09"]
+    inputs:
+      critical_services_affected: false         # no CIF affected; Art. 6(c) applies via malicious access
+      authorised_services_affected: false
+      malicious_unauthorised_access: true
+      clients_affected_pct: 0
+      clients_affected_count: 0
+      counterparts_affected_pct: 0
+      transactions_affected_pct: 0
+      relevant_clients_affected: false
+      reputational_impact: false
+      duration_hours: 3.0
+      cif_service_downtime_hours: 0
+      member_states_affected: 1
+      data_loss_adverse_impact: false
+      economic_impact_eur: 8000
+    status: "Closed"
+    root_cause: "User approved a repeated MFA push; number matching not enforced for one legacy policy"
+    post_incident_review: "PIR-2026-04 completed 2026-11-20; number matching enforced tenant-wide"
+    personal_data_breach: false
+    events:
+      - {status: "Detected",            at: "2026-11-03T14:05", by: "MDR provider (TP-09)", note: "Impossible-travel alert"}
+      - {status: "Classified",          at: "2026-11-03T15:00", by: "CISO", note: "Malicious unauthorised access to network and information systems"}
+      - {status: "Escalated",           at: "2026-11-03T15:10", by: "CISO", note: "CRO informed"}
+      - {status: "Under investigation", at: "2026-11-03T15:30", by: "CISO", note: "Session revoked, mailbox rules reviewed"}
+      - {status: "Remediation",         at: "2026-11-05T09:00", by: "Head of IT", note: "Number matching enforced"}
+      - {status: "Closed",              at: "2026-11-21T12:00", by: "CRO (Conducting Officer — Risk)", note: "PIR approved"}
+  - id: INC-2026-016
+    title: "AI extraction service returned another investor's document page"
+    category: "Data confidentiality / AI"
+    aware_at: "2026-12-02T11:20"
+    classified_at: "2026-12-02T13:00"
+    cif: ["CIF-04"]
+    assets: ["AST-05"]
+    third_parties: ["TP-05"]
+    inputs:
+      critical_services_affected: true
+      authorised_services_affected: true
+      malicious_unauthorised_access: false
+      clients_affected_pct: 0.1
+      clients_affected_count: 2
+      counterparts_affected_pct: 0
+      transactions_affected_pct: 0
+      relevant_clients_affected: false
+      reputational_impact: false
+      duration_hours: 30
+      cif_service_downtime_hours: 0
+      member_states_affected: 1
+      data_loss_adverse_impact: true
+      economic_impact_eur: 15000
+    status: "Classified"
+    root_cause: "Not yet known (vendor caching defect suspected)"
+    personal_data_breach: true
+    events:
+      - {status: "Detected",   at: "2026-12-02T11:20", by: "KYC Analyst", note: "Analyst spotted foreign ID page in extraction output"}
+      - {status: "Classified", at: "2026-12-02T13:00", by: "DPO", note: "Personal-data breach assessment opened (GDPR Art. 33 clock running)"}

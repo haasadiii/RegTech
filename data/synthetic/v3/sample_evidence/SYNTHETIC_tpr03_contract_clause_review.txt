@@ -1,0 +1,6 @@
+SYNTHETIC SAMPLE EVIDENCE - fictional contract review (no real contract)
+Provider: TP-05 DocuSense AI B.V. (FICTIONAL)
+Reviewer: Legal (synthetic) - Date: 2026-12-05
+DORA Art. 30(2) clauses: service description present; data locations present; incident assistance PRESENT; termination rights PRESENT.
+DORA Art. 30(3) clauses (CIF): exit strategy and transition period MISSING; participation in TLPT MISSING.
+Conclusion: contract not yet compliant; amendment requested.

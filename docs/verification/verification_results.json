@@ -1,0 +1,881 @@
+{
+  "environment": {
+    "date_utc": "2026-12-15T10:54:47+00:00",
+    "os": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "logical_cpus": 4,
+    "memory": "15.7 GiB",
+    "libreoffice": "LibreOffice 24.2.7.2 420(Build:2)",
+    "node": "v22.23.5",
+    "packages": {
+      "streamlit": "1.68.0",
+      "fastapi": "0.168.1",
+      "pydantic": "2.14.4",
+      "pandas": "3.1.2",
+      "plotly": "7.2.0",
+      "openpyxl": "3.1.5",
+      "reportlab": "5.1.3",
+      "pytest": "9.2.0"
+    },
+    "context": "Ephemeral Linux cloud container used for development (not a production host)"
+  },
+  "v2_baseline": {
+    "validate": {
+      "cmd": "python -m regtech validate",
+      "rc": 0,
+      "seconds": 0.48,
+      "tail": [
+        "113 requirements, 47 controls, 58 evidence items, 20 risks checked: 0 errors, 0 warnings."
+      ]
+    },
+    "run": {
+      "cmd": "python -m regtech run --out /tmp/tmp7aeb08va",
+      "rc": 0,
+      "seconds": 4.27,
+      "tail": [
+        "R-12  Third-party ICT           8     5.3     4.7  Within appetite",
+        "R-18  Business continuity      10     5.2     3.1  Within appetite",
+        "R-11  AI governance             6     4.8     4.5  Within appetite",
+        "R-02  Cybersecurity            12     4.7     4.7  Within appetite",
+        "R-07  Data privacy             15     4.4     4.0  Above appetite (within tolerance)",
+        "R-04  Operational               9     4.1     3.7  Within appetite",
+        "R-01  Cybersecurity            15     3.8     3.8  Within appetite",
+        "R-03  Operational               9     3.7     3.5  Within appetite",
+        "R-16  Access management         9     3.2     3.2  Within appetite",
+        "R-19  Information security     12     3.1     3.1  Within appetite",
+        "----------------------------------------------------------------------------------------------------",
+        "SQL reconciliation: 9/9 PASS",
+        "Excel working papers: pass (ALL CHECKS PASS, formula errors: 0)",
+        "",
+        "Wrote 45 files + run_manifest.json to /tmp/tmp7aeb08va"
+      ]
+    },
+    "manifest_kpis": {
+      "requirements_total": 113,
+      "requirements_applicable": 111,
+      "requirements_met": 44,
+      "requirements_partial": 36,
+      "requirements_not_met": 23,
+      "requirements_unable": 8,
+      "requirements_gate_limited": 26,
+      "legal_met_pct": 38.2,
+      "dora_met_pct": 40.0,
+      "controls_total": 47,
+      "controls_key": 15,
+      "controls_key_failed": 3,
+      "controls_effective": 27,
+      "controls_not_demonstrated": 12,
+      "controls_untested": 12,
+      "controls_evidence_insufficient": 14,
+      "controls_mean_maturity": 3.13,
+      "risks_total": 20,
+      "residual_basis": "demonstrated",
+      "risks_inherent_by_rating": {
+        "Critical": 4,
+        "High": 10,
+        "Moderate": 6
+      },
+      "risks_residual_by_rating": {
+        "Moderate": 16,
+        "Low": 4
+      },
+      "risks_within_appetite": 10,
+      "risks_outside_tolerance": 0,
+      "risks_above_appetite": 10,
+      "risks_above_appetite_if_asserted": 7,
+      "risks_breach_due_to_untested": 3,
+      "avg_inherent": 11.25,
+      "avg_residual": 5.62,
+      "avg_residual_asserted": 5.2,
+      "remediation_actions": 34,
+      "remediation_p1": 13,
+      "remediation_open": 34,
+      "gaps_without_action": 0,
+      "third_parties_tier1": 4,
+      "third_parties_high_concern": 2,
+      "references_verified_official": 93,
+      "references_pending": 0,
+      "interpretations_unresolved": 6,
+      "gaps_total": 118,
+      "gaps_high": 32,
+      "overlap_pairs": 223,
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    "workbook_sheets": 29,
+    "sql_files": 11,
+    "excel": {
+      "status": "pass",
+      "overall": "ALL CHECKS PASS",
+      "errors": [],
+      "error_count": 0,
+      "checks": [
+        {
+          "check": "Requirements in working paper",
+          "workbook": 113,
+          "engine": 113,
+          "pass": true
+        },
+        {
+          "check": "Met (Compliant/Aligned)",
+          "workbook": 44,
+          "engine": 44,
+          "pass": true
+        },
+        {
+          "check": "Partially met",
+          "workbook": 36,
+          "engine": 36,
+          "pass": true
+        },
+        {
+          "check": "Not met",
+          "workbook": 23,
+          "engine": 23,
+          "pass": true
+        },
+        {
+          "check": "Unable to conclude",
+          "workbook": 8,
+          "engine": 8,
+          "pass": true
+        },
+        {
+          "check": "Requirement rows matching engine",
+          "workbook": 113,
+          "engine": 113,
+          "pass": true
+        },
+        {
+          "check": "Control rows matching engine",
+          "workbook": 47,
+          "engine": 47,
+          "pass": true
+        },
+        {
+          "check": "Evidence rows matching engine",
+          "workbook": 58,
+          "engine": 58,
+          "pass": true
+        },
+        {
+          "check": "Risk rows matching engine",
+          "workbook": 20,
+          "engine": 20,
+          "pass": true
+        },
+        {
+          "check": "Key controls failed",
+          "workbook": 3,
+          "engine": 3,
+          "pass": true
+        },
+        {
+          "check": "Risks above appetite",
+          "workbook": 10,
+          "engine": 10,
+          "pass": true
+        },
+        {
+          "check": "Met conclusions with insufficient evidence (must be 0)",
+          "workbook": 0,
+          "engine": 0,
+          "pass": true
+        },
+        {
+          "check": "Met conclusions with a failed key control (must be 0)",
+          "workbook": 0,
+          "engine": 0,
+          "pass": true
+        },
+        {
+          "check": "Gaps not covered by a remediation action (must be 0)",
+          "workbook": 0,
+          "engine": 0,
+          "pass": true
+        },
+        {
+          "check": "RFP weights total",
+          "workbook": 1,
+          "engine": 1,
+          "pass": true
+        }
+      ],
+      "unevaluated_formulas": 0
+    }
+  },
+  "pytest": {
+    "cmd": "python -m pytest -q --junitxml=/tmp/tmpcflcthx1/junit.xml",
+    "rc": 0,
+    "seconds": 44.56,
+    "tail": [
+      "........................................................................ [ 29%]",
+      "........................................................................ [ 59%]",
+      "........................................................................ [ 88%]",
+      "...........................                                              [100%]",
+      "243 passed in 43.79s"
+    ],
+    "totals": {
+      "tests": 243,
+      "passed": 243,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "files": {
+      "tests/test_controls_and_mapping.py": {
+        "tests": 14,
+        "passed": 14,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.62
+      },
+      "tests/test_data_integrity.py": {
+        "tests": 11,
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.01
+      },
+      "tests/test_reproducibility.py": {
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.64
+      },
+      "tests/test_risk_engine.py": {
+        "tests": 19,
+        "passed": 19,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.36
+      },
+      "tests/test_v2_gates.py": {
+        "tests": 23,
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 1.38
+      },
+      "tests/test_v2_modules.py": {
+        "tests": 19,
+        "passed": 19,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.88
+      },
+      "tests/test_v2_risk_sensitivity.py": {
+        "tests": 7,
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.12
+      },
+      "tests/v3/test_v3_app.py": {
+        "tests": 18,
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 9.95
+      },
+      "tests/v3/test_v3_baseline_and_service.py": {
+        "tests": 17,
+        "passed": 17,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 5.39
+      },
+      "tests/v3/test_v3_evidence_and_audit.py": {
+        "tests": 33,
+        "passed": 33,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 1.68
+      },
+      "tests/v3/test_v3_reports_api.py": {
+        "tests": 20,
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 9.06
+      },
+      "tests/v3/test_v3_workflows.py": {
+        "tests": 60,
+        "passed": 60,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 6.4
+      }
+    }
+  },
+  "v3_build": {
+    "cmd": "python -m regtech.v3 build --out /tmp/tmp6dj9briw",
+    "rc": 0,
+    "seconds": 7.69,
+    "tail": [
+      "  \"sql_reconciliation_pass\": true,",
+      "  \"timings_ms\": {",
+      "    \"workbook\": 2152,",
+      "    \"excel_recalc\": 3134,",
+      "    \"database\": 222,",
+      "    \"sql\": 193,",
+      "    \"html\": 240,",
+      "    \"v2_html\": 5,",
+      "    \"report_pack\": 260,",
+      "    \"exec_pdf\": 247,",
+      "    \"csv\": 13",
+      "  }",
+      "}",
+      "84 files written to /tmp/tmp6dj9briw",
+      "{\"ts\": \"2026-12-15T10:55:37.580+00:00\", \"level\": \"INFO\", \"logger\": \"regtech.service\", \"msg\": \"recalculated\", \"event\": \"recalc\", \"duration_ms\": 463.2, \"outcome\": \"rev=0\"}"
+    ],
+    "files": 84,
+    "timings_ms": {
+      "workbook": 2152,
+      "excel_recalc": 3134,
+      "database": 222,
+      "sql": 193,
+      "html": 240,
+      "v2_html": 5,
+      "report_pack": 260,
+      "exec_pdf": 247,
+      "csv": 13
+    },
+    "excel": {
+      "status": "pass",
+      "sheets": 52,
+      "error_count": 0,
+      "engine": "LibreOffice Calc (headless) \u2014 not Microsoft Excel",
+      "reason": null
+    },
+    "excel_reconciliation": {
+      "Reconciliation": "ALL CHECKS PASS",
+      "V3 Reconciliation": "ALL CHECKS PASS"
+    },
+    "excel_checks": {
+      "Reconciliation": [
+        {
+          "check": "Requirements in working paper",
+          "workbook": 113,
+          "engine": 113,
+          "pass": true
+        },
+        {
+          "check": "Met (Compliant/Aligned)",
+          "workbook": 44,
+          "engine": 44,
+          "pass": true
+        },
+        {
+          "check": "Partially met",
+          "workbook": 36,
+          "engine": 36,
+          "pass": true
+        },
+        {
+          "check": "Not met",
+          "workbook": 23,
+          "engine": 23,
+          "pass": true
+        },
+        {
+          "check": "Unable to conclude",
+          "workbook": 8,
+          "engine": 8,
+          "pass": true
+        },
+        {
+          "check": "Requirement rows matching engine",
+          "workbook": 113,
+          "engine": 113,
+          "pass": true
+        },
+        {
+          "check": "Control rows matching engine",
+          "workbook": 47,
+          "engine": 47,
+          "pass": true
+        },
+        {
+          "check": "Evidence rows matching engine",
+          "workbook": 58,
+          "engine": 58,
+          "pass": true
+        },
+        {
+          "check": "Risk rows matching engine",
+          "workbook": 20,
+          "engine": 20,
+          "pass": true
+        },
+        {
+          "check": "Key controls failed",
+          "workbook": 3,
+          "engine": 3,
+          "pass": true
+        },
+        {
+          "check": "Risks above appetite",
+          "workbook": 10,
+          "engine": 10,
+          "pass": true
+        },
+        {
+          "check": "Met conclusions with insufficient evidence (must be 0)",
+          "workbook": 0,
+          "engine": 0,
+          "pass": true
+        },
+        {
+          "check": "Met conclusions with a failed key control (must be 0)",
+          "workbook": 0,
+          "engine": 0,
+          "pass": true
+        },
+        {
+          "check": "Gaps not covered by a remediation action (must be 0)",
+          "workbook": 0,
+          "engine": 0,
+          "pass": true
+        },
+        {
+          "check": "RFP weights total",
+          "workbook": 1,
+          "engine": 1,
+          "pass": true
+        }
+      ],
+      "V3 Reconciliation": [
+        {
+          "check": "Controls in V3 state 'Effective'",
+          "workbook": 23,
+          "engine": 23,
+          "pass": true
+        },
+        {
+          "check": "Key controls failed",
+          "workbook": 3,
+          "engine": 3,
+          "pass": true
+        },
+        {
+          "check": "Controls not tested",
+          "workbook": 12,
+          "engine": 12,
+          "pass": true
+        },
+        {
+          "check": "Major incidents (RTS 2024/1772 rule re-applied in-sheet)",
+          "workbook": 3,
+          "engine": 3,
+          "pass": true
+        },
+        {
+          "check": "AI systems classified high-risk",
+          "workbook": 1,
+          "engine": 1,
+          "pass": true
+        },
+        {
+          "check": "CIFs whose last exercise breached RTO or RPO",
+          "workbook": 2,
+          "engine": 2,
+          "pass": true
+        },
+        {
+          "check": "Largest CIF share of one provider (%)",
+          "workbook": 100,
+          "engine": 100,
+          "pass": true
+        },
+        {
+          "check": "Weighted score B1 (0-5)",
+          "workbook": 3.6,
+          "engine": 3.6,
+          "pass": true
+        },
+        {
+          "check": "Weighted score B2 (0-5)",
+          "workbook": 3.7,
+          "engine": 3.7,
+          "pass": true
+        },
+        {
+          "check": "Weighted score B3 (0-5)",
+          "workbook": 3.5,
+          "engine": 3.5,
+          "pass": true
+        },
+        {
+          "check": "Qualified bidders",
+          "workbook": 2,
+          "engine": 2,
+          "pass": true
+        }
+      ]
+    },
+    "sql_checks": [
+      {
+        "Check": "V2 reconciliation query (10_reconciliation_checks): all rows pass",
+        "SQL": true,
+        "Python": true,
+        "Pass": true
+      },
+      {
+        "Check": "Key controls failed",
+        "SQL": 3,
+        "Python": 3,
+        "Pass": true
+      },
+      {
+        "Check": "Controls in V3 state 'Effective'",
+        "SQL": 23,
+        "Python": 23,
+        "Pass": true
+      },
+      {
+        "Check": "Major incidents",
+        "SQL": 3,
+        "Python": 3,
+        "Pass": true
+      },
+      {
+        "Check": "AI systems high-risk",
+        "SQL": 1,
+        "Python": 1,
+        "Pass": true
+      },
+      {
+        "Check": "Qualified bidders",
+        "SQL": 2,
+        "Python": 2,
+        "Pass": true
+      },
+      {
+        "Check": "Evidence used and expired at assessment date",
+        "SQL": 13,
+        "Python": 13,
+        "Pass": true
+      },
+      {
+        "Check": "Requirements met (V2 table)",
+        "SQL": 44,
+        "Python": 44,
+        "Pass": true
+      },
+      {
+        "Check": "Risks above appetite (V2 table)",
+        "SQL": 10,
+        "Python": 10,
+        "Pass": true
+      },
+      {
+        "Check": "SQL files executed: V2 11 + V3 4",
+        "SQL": 15,
+        "Python": 15,
+        "Pass": true
+      }
+    ],
+    "audit_chain": {
+      "ok": true,
+      "events": 0,
+      "first_broken_seq": null,
+      "reason": "",
+      "head": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "security": {
+    "bandit": {
+      "rc": 0,
+      "issues": 0,
+      "loc": 9180,
+      "nosec_reviewed": 11,
+      "results": []
+    },
+    "pip_audit": {
+      "rc": 0,
+      "packages_scanned": 45,
+      "vulnerable_packages": 0,
+      "vulns": []
+    },
+    "secret_scan": {
+      "rc": 0,
+      "summary": "secret scan: 169 files scanned, 0 finding(s)"
+    }
+  },
+  "performance": {
+    "platform_cold_start_s": 0.48,
+    "engine_full_recalculation_s_median": 0.111,
+    "kpis_s": 0.053,
+    "api_in_process_latency": {
+      "GET /health": {
+        "median_ms": 7.0,
+        "p95_ms": 9.2,
+        "n": 20
+      },
+      "GET /api/v1/kpis": {
+        "median_ms": 64.4,
+        "p95_ms": 71.0,
+        "n": 20
+      },
+      "GET /api/v1/requirements?limit=50": {
+        "median_ms": 5.5,
+        "p95_ms": 6.8,
+        "n": 20
+      },
+      "POST /api/v1/scenarios/simulate": {
+        "median_ms": 5.8,
+        "p95_ms": 6.6,
+        "n": 20
+      },
+      "POST /api/v1/dora/incidents/classify": {
+        "median_ms": 4.9,
+        "p95_ms": 6.8,
+        "n": 20
+      }
+    },
+    "note": "Single run on the development container; in-process TestClient (no network). Indicative only."
+  },
+  "e2e": {
+    "cmd": "bash tests/e2e/run_e2e.sh /home/user/regtech-v3/docs/screenshots",
+    "rc": 0,
+    "seconds": 67.84,
+    "tail": [
+      "PASS  W5 audit chain still intact after the workflow",
+      "PASS  W5 remediation tracker shows exactly one closed action (RA-008)  \u2014 1 of 40 actions",
+      "PASS  W5 what-if view is labelled hypothetical",
+      "PASS  W6 control workspace offers the five explicit V3 states  \u2014 Select all, Effective, Partially effective, Ineffective, Not tested, Insufficient evidence",
+      "PASS  W6 state filter narrows the control list  \u2014 11 of 47 controls",
+      "PASS  W7 dora renders with its key disclosure",
+      "PASS  W7 third_parties renders with its key disclosure",
+      "PASS  W7 ai renders with its key disclosure",
+      "PASS  W7 regulatory renders with its key disclosure",
+      "PASS  W7 reports renders with its key disclosure",
+      "PASS  W8 dark theme applies  \u2014 rgb(17, 20, 24)",
+      "PASS  W8 narrow viewport renders",
+      "PASS  No uncaught browser errors",
+      "",
+      "27/27 checks passed"
+    ],
+    "passed": 27,
+    "failed": 0,
+    "results": [
+      {
+        "name": "W1 overview renders without exceptions",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W1 overview states synthetic data and independence",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W1 overview shows the guided demo",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W1 architecture diagram renders",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W2 dashboard renders without exceptions",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W2 every KPI tile offers a drill-down",
+        "ok": true,
+        "detail": "18 drill-down buttons"
+      },
+      {
+        "name": "W2 drill-down navigates to the underlying records",
+        "ok": true,
+        "detail": "/regulatory"
+      },
+      {
+        "name": "W3 simulator labels results HYPOTHETICAL",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W3 simulator compares inherent / demonstrated / prudent / asserted",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W3 simulator disclaims calibrated probabilities",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W4 mismatched file content is rejected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W4 synthetic sample registers as Pending review",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W5 audit chain verifies before demo",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W5 demo workflow loads through the service rules",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W5 audit chain still intact after the workflow",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W5 remediation tracker shows exactly one closed action (RA-008)",
+        "ok": true,
+        "detail": "1 of 40 actions"
+      },
+      {
+        "name": "W5 what-if view is labelled hypothetical",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W6 control workspace offers the five explicit V3 states",
+        "ok": true,
+        "detail": "Select all, Effective, Partially effective, Ineffective, Not tested, Insufficient evidence"
+      },
+      {
+        "name": "W6 state filter narrows the control list",
+        "ok": true,
+        "detail": "11 of 47 controls"
+      },
+      {
+        "name": "W7 dora renders with its key disclosure",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W7 third_parties renders with its key disclosure",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W7 ai renders with its key disclosure",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W7 regulatory renders with its key disclosure",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W7 reports renders with its key disclosure",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "W8 dark theme applies",
+        "ok": true,
+        "detail": "rgb(17, 20, 24)"
+      },
+      {
+        "name": "W8 narrow viewport renders",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "No uncaught browser errors",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "page_load_ms": {
+      "overview": 2205,
+      "dashboard": 2760,
+      "risk": 2315,
+      "evidence": 2172,
+      "audit": 2307,
+      "remediation": 2402,
+      "controls": 2015,
+      "dora": 2825,
+      "third_parties": 2584,
+      "ai": 2110,
+      "regulatory": 2069,
+      "reports": 2771
+    },
+    "environment": {
+      "node": "v22.23.5",
+      "platform": "linux",
+      "browser": "Chromium 158.0.8127.88 (Playwright, headless)",
+      "viewport": "1440x1000 @2x; 390x844 @2x"
+    },
+    "screenshots": [
+      "00_architecture.png",
+      "01_overview.png",
+      "02_dashboard.png",
+      "03_drilldown_regulatory.png",
+      "04_scenario_simulator.png",
+      "05_evidence_rejection.png",
+      "06_audit_trail.png",
+      "07_remediation.png",
+      "08_whatif.png",
+      "09_controls.png",
+      "10_dora.png",
+      "11_third_parties.png",
+      "12_ai_governance.png",
+      "13_regulatory.png",
+      "14_reports.png",
+      "15_dashboard_dark.png",
+      "16_overview_mobile.png"
+    ]
+  },
+  "docker": {
+    "base_image": "public.ecr.aws/docker/library/python:3.13-slim",
+    "status": "PASS",
+    "build_seconds": 1.85,
+    "health": {
+      "app": "ok",
+      "app_ok": true,
+      "api": "{\"status\":\"ok\",\"version\":\"3.0.0\",\"assessment_date\":\"2026-12-14\",\"workspace_revision\":0,\"audit_chain_ok\":true}",
+      "api_ok": true
+    },
+    "docker_healthcheck": "healthy",
+    "in_container_build": "{\"ts\": \"2026-12-15T10:58:33.371+00:00\", \"level\": \"INFO\", \"logger\": \"regtech.service\", \"msg\": \"recalculated\", \"event\": \"recalc\", \"duration_ms\": 552.8, \"outcome\": \"rev=0\"}",
+    "container_uid": "10001",
+    "image_mb": 932
+  },
+  "reruns": [
+    {
+      "step": "docker",
+      "date_utc": "2026-12-15T10:57:37+00:00",
+      "reason": "the first attempt in the full run failed before building: Docker Hub answered HTTP 429 Too Many Requests for the python:3.13-slim manifest",
+      "outcome": "FAIL (Docker Hub HTTP 429 again)"
+    },
+    {
+      "step": "docker",
+      "date_utc": "2026-12-15T10:58:02+00:00",
+      "reason": "both Docker Hub attempts failed before building (HTTP 429 Too Many Requests for python:3.13-slim); this run uses the same official image from the AWS ECR Public mirror"
+    }
+  ]
+}

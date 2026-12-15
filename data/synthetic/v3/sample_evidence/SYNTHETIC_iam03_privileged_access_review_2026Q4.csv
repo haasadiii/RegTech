@@ -1,0 +1,7 @@
+# SYNTHETIC SAMPLE EVIDENCE - fictional entity ACFM - not real data
+account_id,platform,owner,role,justification_on_file,reviewed_by,review_date,outcome
+PA-001,Cloud tenant,ops.admin1,Global administrator,Yes,CISO,2026-12-10,Retained (JIT eligible)
+PA-002,Cloud tenant,ops.admin2,Global administrator,Yes,CISO,2026-12-10,Converted to just-in-time
+PA-003,Identity provider,sec.eng1,Privileged role administrator,Yes,CISO,2026-12-10,Retained (JIT eligible)
+PA-004,PMS (TP-03),pms.super1,Application super-user,No,CISO,2026-12-10,Removed
+PA-005,File server (AST-12),legacy.admin,Local administrator,Yes,CISO,2026-12-10,Retained pending decommission

@@ -1,0 +1,122 @@
+# =============================================================================
+# NIST Cybersecurity Framework 2.0 (CSWP 29, 26 Feb 2024)  (PHASE 1: full)
+# VOLUNTARY framework adopted internally by the fictional entity. Subcategory
+# IDs are NIST's; outcome descriptions are paraphrased by the author.
+# =============================================================================
+framework: NIST_CSF
+default_source_url: "https://www.nist.gov/cyberframework"
+requirements:
+  # ------------------------------------------------------------------ GOVERN
+  - {id: "GV.OC-03", ref: "GV.OC-03", title: "Legal and regulatory requirements managed", themes: [GOV], controls: [CTL-GOV-05], risks: [R-11, R-14],
+     summary: "Legal, regulatory and contractual cybersecurity requirements, including privacy obligations, are understood and managed.",
+     objective: "Regulatory obligations are tracked and translated into controls.", evidence: "Regulatory change log; obligations register (this tool)."}
+  - {id: "GV.RM-01", ref: "GV.RM-01", title: "Risk management objectives agreed", themes: [RMF], controls: [CTL-GOV-01, CTL-GOV-03], risks: [R-13],
+     summary: "Risk management objectives are established and agreed to by organisational stakeholders.",
+     objective: "Cyber risk objectives are approved by the Board.", evidence: "Approved RMF and strategy."}
+  - {id: "GV.RM-02", ref: "GV.RM-02", title: "Risk appetite and tolerance statements", themes: [RMF, GOV], controls: [CTL-GOV-03, CTL-GOV-01], risks: [R-13, R-04],
+     summary: "Risk appetite and risk tolerance statements are established, communicated and maintained.",
+     objective: "Appetite and tolerance are defined per ICT risk category.", evidence: "Risk appetite statement; KRI thresholds."}
+  - {id: "GV.RR-01", ref: "GV.RR-01", title: "Leadership accountability for cyber risk", themes: [GOV], controls: [CTL-GOV-01, CTL-GOV-02], risks: [R-18],
+     summary: "Organisational leadership is responsible and accountable for cybersecurity risk and fosters a risk-aware, ethical and continually improving culture.",
+     objective: "Board accountability is documented and exercised.", evidence: "Board minutes; training records."}
+  - {id: "GV.PO-01", ref: "GV.PO-01", title: "Cybersecurity policy established and enforced", themes: [GOV, PROTECT], controls: [CTL-SEC-01, CTL-GOV-01], risks: [R-07],
+     summary: "A policy for managing cybersecurity risks is established based on organisational context, strategy and priorities, and is communicated and enforced.",
+     objective: "Current, approved security policy communicated to staff.", evidence: "Policy; approval; attestation records."}
+  - {id: "GV.OV-01", ref: "GV.OV-01", title: "Strategy outcomes reviewed", themes: [AUDIT, GOV], controls: [CTL-GOV-04, CTL-GOV-03], risks: [R-14],
+     summary: "Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction.",
+     objective: "Independent review results feed strategy updates.", evidence: "Audit reports; strategy review minutes."}
+  - {id: "GV.SC-04", ref: "GV.SC-04", title: "Suppliers known and prioritised by criticality", themes: [TPRM], controls: [CTL-TPR-01], risks: [R-14, R-13],
+     summary: "Suppliers are known and prioritised by criticality.",
+     objective: "Supplier inventory with criticality tiers exists.", evidence: "Register of information with CIF flags."}
+  - {id: "GV.SC-05", ref: "GV.SC-05", title: "Cyber requirements in supplier contracts", themes: [TPRM, CONTRACT], controls: [CTL-TPR-03], risks: [R-14, R-12],
+     summary: "Requirements to address cybersecurity risks in supply chains are established, prioritised and integrated into contracts and other agreements with suppliers.",
+     objective: "Contracts contain security and resilience clauses.", evidence: "Contract clause review."}
+  - {id: "GV.SC-06", ref: "GV.SC-06", title: "Supplier due diligence before engagement", themes: [TPRM], controls: [CTL-TPR-02], risks: [R-08, R-09],
+     summary: "Planning and due diligence are performed to reduce risks before entering into formal supplier or third-party relationships.",
+     objective: "Due diligence precedes contracting.", evidence: "Due diligence files."}
+  - {id: "GV.SC-07", ref: "GV.SC-07", title: "Supplier risks monitored over the relationship", themes: [TPRM, CONCENTRATION], controls: [CTL-TPR-04, CTL-TPR-05], risks: [R-12, R-13],
+     summary: "Risks posed by a supplier, its products and services and other third parties are understood, recorded, prioritised, assessed, responded to and monitored over the course of the relationship.",
+     objective: "Ongoing supplier risk monitoring incl. concentration.", evidence: "Service reviews; concentration assessment."}
+  # ---------------------------------------------------------------- IDENTIFY
+  - {id: "ID.AM-02", ref: "ID.AM-02", title: "Inventory of software, services and systems", themes: [ASSET], controls: [CTL-AST-01], risks: [R-05, R-04],
+     summary: "Inventories of software, services and systems managed by the organisation are maintained.",
+     objective: "Complete, reconciled CMDB.", evidence: "CMDB reconciliation."}
+  - {id: "ID.AM-07", ref: "ID.AM-07", title: "Inventory of data and metadata", themes: [ASSET, PRIVACY-GOV], controls: [CTL-AST-02, CTL-PRV-01], risks: [R-07],
+     summary: "Inventories of data and corresponding metadata for designated data types are maintained.",
+     objective: "Data inventory with classification and owners.", evidence: "Data inventory; ROPA."}
+  - {id: "ID.RA-01", ref: "ID.RA-01", title: "Vulnerabilities identified and recorded", themes: [VULN], controls: [CTL-SEC-03, CTL-TST-01], risks: [R-19, R-20],
+     summary: "Vulnerabilities in assets are identified, validated and recorded.",
+     objective: "Continuous vulnerability identification across assets.", evidence: "Scan reports; vulnerability register."}
+  - {id: "ID.RA-05", ref: "ID.RA-05", title: "Inherent risk understood and prioritised", themes: [RISK-ASSESS], controls: [CTL-RSK-01], risks: [R-20],
+     summary: "Threats, vulnerabilities, likelihoods and impacts are used to understand inherent risk and inform risk response prioritisation.",
+     objective: "Risk register with inherent and residual ratings.", evidence: "ICT risk assessment (this tool)."}
+  - {id: "ID.IM-02", ref: "ID.IM-02", title: "Improvements from tests and exercises", themes: [TESTING, LEARN], controls: [CTL-TST-01, CTL-BCM-02], risks: [R-17],
+     summary: "Improvements are identified from security tests and exercises, including those done with suppliers and relevant third parties.",
+     objective: "Test findings drive tracked improvements.", evidence: "Test reports; improvement log."}
+  # ----------------------------------------------------------------- PROTECT
+  - {id: "PR.AA-01", ref: "PR.AA-01", title: "Identities and credentials managed", themes: [IAM], controls: [CTL-IAM-01], risks: [R-16],
+     summary: "Identities and credentials for authorised users, services and hardware are managed by the organisation.",
+     objective: "Lifecycle management of identities.", evidence: "JML records."}
+  - {id: "PR.AA-03", ref: "PR.AA-03", title: "Authentication of users, services and hardware", themes: [IAM], controls: [CTL-IAM-02], risks: [R-02, R-15],
+     summary: "Users, services and hardware are authenticated.",
+     objective: "Strong authentication everywhere.", evidence: "Conditional-access export."}
+  - {id: "PR.AA-05", ref: "PR.AA-05", title: "Least privilege and separation of duties", themes: [IAM], controls: [CTL-IAM-03, CTL-IAM-04], risks: [R-15, R-16],
+     summary: "Access permissions, entitlements and authorisations are defined in a policy, managed, enforced and reviewed, and incorporate least privilege and separation of duties.",
+     objective: "Privileged and business access minimised and reviewed.", evidence: "PIM report; access reviews."}
+  - {id: "PR.AT-01", ref: "PR.AT-01", title: "Security awareness and training", themes: [AWARENESS], controls: [CTL-AWR-01], risks: [R-01, R-02, R-10],
+     summary: "Personnel are provided with awareness and training so they have the knowledge and skills to perform general tasks with cybersecurity risks in mind.",
+     objective: "All staff trained; phishing resilience measured.", evidence: "Training and phishing metrics."}
+  - {id: "PR.DS-01", ref: "PR.DS-01", title: "Data-at-rest protected", themes: [PROTECT], controls: [CTL-SEC-02, CTL-CLD-01], risks: [R-05, R-07],
+     summary: "The confidentiality, integrity and availability of data-at-rest are protected.",
+     objective: "Encryption and access restrictions on stored data.", evidence: "Encryption compliance; CSPM results."}
+  - {id: "PR.DS-02", ref: "PR.DS-02", title: "Data-in-transit protected", themes: [PROTECT], controls: [CTL-SEC-02, CTL-SEC-06], risks: [R-07],
+     summary: "The confidentiality, integrity and availability of data-in-transit are protected.",
+     objective: "Encrypted transfer and DLP on outbound channels.", evidence: "TLS configuration; DLP policies."}
+  - {id: "PR.DS-11", ref: "PR.DS-11", title: "Backups created, protected and tested", themes: [BACKUP], controls: [CTL-BCM-03], risks: [R-01, R-17],
+     summary: "Backups of data are created, protected, maintained and tested.",
+     objective: "Immutable backups with successful restore tests.", evidence: "Backup config; restore tests."}
+  - {id: "PR.PS-01", ref: "PR.PS-01", title: "Configuration management", themes: [VULN, PROTECT], controls: [CTL-SEC-04, CTL-CLD-01], risks: [R-05],
+     summary: "Configuration management practices are established and applied.",
+     objective: "Hardened baselines enforced as code.", evidence: "Baselines; compliance reports."}
+  - {id: "PR.PS-02", ref: "PR.PS-02", title: "Software maintained or retired according to risk", themes: [VULN], controls: [CTL-SEC-03, CTL-RSK-01], risks: [R-19, R-20],
+     summary: "Software is maintained, replaced and removed commensurate with risk.",
+     objective: "Unsupported software is replaced or isolated.", evidence: "Lifecycle register; patch reports."}
+  - {id: "PR.PS-04", ref: "PR.PS-04", title: "Log records generated for monitoring", themes: [DETECT], controls: [CTL-DET-02], risks: [R-20, R-15],
+     summary: "Log records are generated and made available for continuous monitoring.",
+     objective: "All in-scope systems forward logs to the SIEM.", evidence: "Log-source coverage."}
+  - {id: "PR.IR-03", ref: "PR.IR-03", title: "Resilience mechanisms", themes: [BCM], controls: [CTL-CLD-02, CTL-BCM-01], risks: [R-06, R-17],
+     summary: "Mechanisms are implemented to achieve resilience requirements in normal and adverse situations.",
+     objective: "Architecture meets RTO/RPO for CIFs.", evidence: "DR architecture; failover tests."}
+  # ------------------------------------------------------------------ DETECT
+  - {id: "DE.CM-01", ref: "DE.CM-01", title: "Networks monitored", themes: [DETECT], controls: [CTL-DET-01], risks: [R-01, R-19],
+     summary: "Networks and network services are monitored to find potentially adverse events.",
+     objective: "24x7 network and cloud monitoring.", evidence: "SIEM coverage; MSSP reports."}
+  - {id: "DE.CM-03", ref: "DE.CM-03", title: "Personnel activity and technology usage monitored", themes: [DETECT], controls: [CTL-DET-01, CTL-SEC-06], risks: [R-07, R-10, R-15],
+     summary: "Personnel activity and technology usage are monitored to find potentially adverse events.",
+     objective: "User-behaviour and DLP monitoring in place.", evidence: "UEBA / DLP alerts."}
+  - {id: "DE.CM-06", ref: "DE.CM-06", title: "External service provider activity monitored", themes: [DETECT, TPRM], controls: [CTL-TPR-04, CTL-DET-01], risks: [R-12],
+     summary: "External service provider activities and services are monitored to find potentially adverse events.",
+     objective: "Provider performance and security events monitored.", evidence: "Service reviews; provider alerts."}
+  - {id: "DE.AE-08", ref: "DE.AE-08", title: "Incidents declared against criteria", themes: [INCIDENT], controls: [CTL-INC-01], risks: [R-18],
+     summary: "Incidents are declared when adverse events meet the defined incident criteria.",
+     objective: "Consistent incident declaration and classification.", evidence: "Classification matrix; incident log."}
+  # ----------------------------------------------------------------- RESPOND
+  - {id: "RS.MA-01", ref: "RS.MA-01", title: "Incident response plan executed with third parties", themes: [INCIDENT], controls: [CTL-INC-01], risks: [R-01],
+     summary: "The incident response plan is executed in coordination with relevant third parties once an incident is declared.",
+     objective: "Response playbooks include MSSP and key providers.", evidence: "Playbooks; tabletop report."}
+  - {id: "RS.CO-02", ref: "RS.CO-02", title: "Stakeholders notified of incidents", themes: [REPORTING, COMMS], controls: [CTL-INC-02, CTL-BCM-04], risks: [R-18],
+     summary: "Internal and external stakeholders are notified of incidents.",
+     objective: "Timely notification to regulators, clients and partners.", evidence: "Notification records; templates."}
+  - {id: "RS.AN-03", ref: "RS.AN-03", title: "Incident analysis and root cause", themes: [LEARN, INCIDENT], controls: [CTL-INC-03], risks: [R-01],
+     summary: "Analysis is performed to establish what has taken place during an incident and the root cause of the incident.",
+     objective: "Root cause established for significant incidents.", evidence: "PIR reports."}
+  # ----------------------------------------------------------------- RECOVER
+  - {id: "RC.RP-03", ref: "RC.RP-03", title: "Backup integrity verified before restore", themes: [BACKUP], controls: [CTL-BCM-03], risks: [R-01, R-17],
+     summary: "The integrity of backups and other restoration assets is verified before using them for restoration.",
+     objective: "Restores use verified clean backups.", evidence: "Restore checklist; malware scan of backups."}
+  - {id: "RC.RP-05", ref: "RC.RP-05", title: "Restored systems verified and normal operations confirmed", themes: [BCM, BACKUP], controls: [CTL-BCM-02, CTL-BCM-03], risks: [R-17],
+     summary: "The integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed.",
+     objective: "Recovery proven against RTO/RPO.", evidence: "DR test report."}
+  - {id: "RC.CO-03", ref: "RC.CO-03", title: "Recovery progress communicated", themes: [COMMS], controls: [CTL-BCM-04], risks: [R-17],
+     summary: "Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders.",
+     objective: "Structured recovery communication.", evidence: "Crisis comms plan; exercise logs."}

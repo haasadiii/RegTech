@@ -1,0 +1,380 @@
+# =============================================================================
+# DORA — Regulation (EU) 2022/2554  (PHASE 1: full implementation)
+# Summaries are the author's paraphrases of the cited provisions, not the
+# legal text. Requirement -> control links are ILLUSTRATIVE mappings to the
+# fictional entity's control library; the law does not prescribe these controls.
+# Owner and frequency default to the first mapped control unless overridden.
+# =============================================================================
+framework: DORA
+default_source_url: "https://eur-lex.europa.eu/eli/reg/2022/2554/oj"
+requirements:
+  - id: DORA-05-2
+    ref: "Art. 5(2)"
+    title: "Management body accountability for ICT risk"
+    summary: "The management body defines, approves, oversees and is accountable for the ICT risk management framework, including policies, roles, the resilience strategy, the ICT business continuity policy, ICT audit plans, budget and the policy on ICT third-party arrangements."
+    applicability: {status: Applicable, condition: "All in-scope financial entities (Art. 2(1))."}
+    themes: [GOV, RMF]
+    objective: "The Board holds documented, ultimate accountability for ICT risk and approves the key ICT risk documents."
+    controls: [CTL-GOV-01, CTL-GOV-03, CTL-GOV-04]
+    risks: [R-13, R-04]
+    evidence: "Board-approved ICT RMF, resilience strategy, BC policy, ICT audit plan; Board minutes."
+    owner: "Board of Directors"
+  - id: DORA-05-4
+    ref: "Art. 5(4)"
+    title: "Management body ICT knowledge and training"
+    summary: "Members of the management body keep their knowledge and skills on ICT risk up to date, including through specific training followed regularly and proportionate to the ICT risks managed."
+    applicability: {status: Applicable, condition: "All in-scope financial entities."}
+    themes: [GOV, AWARENESS]
+    objective: "Directors have current knowledge to challenge ICT risk decisions."
+    controls: [CTL-GOV-02]
+    risks: [R-18]
+    evidence: "Training material and attendance records for each director."
+  - id: DORA-06-1
+    ref: "Art. 6(1), 6(5)"
+    title: "Documented ICT risk management framework, reviewed annually"
+    summary: "Entities keep a sound, comprehensive and well-documented ICT risk management framework within their overall risk management system, and review it at least once a year, after major ICT-related incidents and after supervisory or audit findings."
+    applicability: {status: Applicable, condition: "Entities not under the simplified framework of Art. 16 (ManCos/AIFMs are not covered by Art. 16)."}
+    themes: [RMF]
+    objective: "A complete, current ICT RMF exists and its review is evidenced."
+    controls: [CTL-GOV-01, CTL-SEC-01]
+    risks: [R-13]
+    evidence: "ICT RMF document, review log, approval records; RTS (EU) 2024/1774 policy set."
+    level2: ["Commission Delegated Regulation (EU) 2024/1774"]
+  - id: DORA-06-4
+    ref: "Art. 6(4)"
+    title: "Independent ICT risk control function and three lines of defence"
+    summary: "Responsibility for managing and overseeing ICT risk is assigned to a control function with sufficient independence, and ICT risk management, control and internal audit functions are segregated in line with the three-lines-of-defence model or an internal risk management and control model."
+    applicability: {status: Applicable, condition: "All non-microenterprise in-scope entities."}
+    themes: [GOV, RMF]
+    objective: "Second-line ICT risk oversight is independent of ICT operations."
+    controls: [CTL-GOV-01]
+    risks: [R-13]
+    evidence: "Organisation chart, CISO / ICT Risk Manager mandate, reporting lines."
+  - id: DORA-06-6
+    ref: "Art. 6(6), 6(7)"
+    title: "Internal audit of the ICT risk management framework and follow-up"
+    summary: "The ICT risk management framework is audited regularly by internal auditors with sufficient ICT knowledge, following the audit plan, and critical audit findings are followed up formally with verification and remediation."
+    applicability: {status: Applicable, condition: "All non-microenterprise in-scope entities."}
+    themes: [AUDIT]
+    objective: "Independent assurance over the ICT RMF with tracked remediation."
+    controls: [CTL-GOV-04]
+    risks: [R-14]
+    evidence: "Audit plan, ICT audit reports, finding follow-up log."
+  - id: DORA-06-8
+    ref: "Art. 6(8)"
+    title: "Digital operational resilience strategy"
+    summary: "The framework includes a digital operational resilience strategy setting out how it is implemented, including ICT risk tolerance aligned with risk appetite, information-security objectives with KPIs and metrics, the ICT reference architecture, and how ICT incidents are detected, prevented and their impact limited."
+    applicability: {status: Applicable, condition: "All in-scope entities with a full ICT RMF."}
+    themes: [GOV, RMF]
+    objective: "Resilience objectives, tolerance and KRIs are defined and monitored."
+    controls: [CTL-GOV-03, CTL-GOV-01]
+    risks: [R-04, R-13]
+    evidence: "Approved strategy; KRI definitions and Board KRI reports."
+  - id: DORA-07
+    ref: "Art. 7"
+    title: "Appropriate, reliable and resilient ICT systems"
+    summary: "Entities use and maintain ICT systems, protocols and tools that are appropriate to their operations, reliable, have sufficient capacity, and are technologically resilient enough to deal with additional processing needs under stressed conditions."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [BCM, VULN]
+    objective: "Systems supporting CIFs are supported, patched and resilient."
+    controls: [CTL-SEC-03, CTL-CLD-02, CTL-AST-01]
+    risks: [R-06, R-20]
+    evidence: "Architecture and capacity reviews; patch status; lifecycle register."
+  - id: DORA-08-1
+    ref: "Art. 8(1), 8(4), 8(6)"
+    title: "Identification and inventory of functions and ICT assets"
+    summary: "Entities identify, classify and document all ICT-supported business functions, roles, information assets and ICT assets and their dependencies, review this at least yearly, and keep the related inventories up to date."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [ASSET]
+    objective: "A complete and current inventory linking assets to critical or important functions."
+    controls: [CTL-AST-01, CTL-AST-02]
+    risks: [R-05, R-04]
+    evidence: "CMDB export, CIF mapping, reconciliation evidence."
+  - id: DORA-08-2
+    ref: "Art. 8(2), 8(3)"
+    title: "Identification of ICT risk sources and risk assessment on major change"
+    summary: "Entities identify all sources of ICT risk, assess cyber threats and ICT vulnerabilities relevant to their functions and assets, review risk scenarios regularly, and perform a risk assessment upon each major change in network or information system infrastructure."
+    applicability: {status: Applicable, condition: "Non-microenterprise in-scope entities (Art. 8(3))."}
+    themes: [RISK-ASSESS]
+    objective: "ICT risk scenarios are assessed annually and before major changes."
+    controls: [CTL-RSK-01, CTL-TST-01]
+    risks: [R-19, R-03]
+    evidence: "ICT risk assessment, scenario register, pre-change risk assessments."
+  - id: DORA-08-5
+    ref: "Art. 8(5)"
+    title: "Mapping of processes dependent on ICT third-party providers"
+    summary: "Entities identify and document all processes that depend on ICT third-party service providers and the interconnections with those providers that support critical or important functions."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [ASSET, TPRM]
+    objective: "Dependencies on ICT providers are known for every CIF."
+    controls: [CTL-TPR-01, CTL-AST-01]
+    risks: [R-13, R-14]
+    evidence: "Register of information; CIF dependency maps."
+  - id: DORA-08-7
+    ref: "Art. 8(7)"
+    title: "Annual risk assessment of legacy ICT systems"
+    summary: "Entities other than microenterprises perform, at least yearly, a specific ICT risk assessment on all legacy ICT systems, in particular before and after connecting technologies, applications or systems."
+    applicability: {status: Applicable, condition: "Non-microenterprise entities with legacy ICT systems (AST-15)."}
+    themes: [RISK-ASSESS]
+    objective: "Every legacy system has a current, specific risk assessment."
+    controls: [CTL-RSK-01]
+    risks: [R-20]
+    evidence: "Legacy systems risk assessment dated within 12 months."
+  - id: DORA-09-2
+    ref: "Art. 9(2), 9(3)"
+    title: "Security of data at rest, in use and in transit"
+    summary: "Entities design, procure and implement ICT security policies, procedures, protocols and tools that ensure the resilience, continuity and availability of ICT systems and maintain the availability, authenticity, integrity and confidentiality of data, whether at rest, in use or in transit."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [PROTECT]
+    objective: "Data is protected throughout its lifecycle by policy and technical controls."
+    controls: [CTL-SEC-01, CTL-SEC-02, CTL-SEC-06, CTL-CLD-01]
+    risks: [R-05, R-07]
+    evidence: "Security policy set; encryption and DLP configuration; CSPM results."
+    level2: ["Commission Delegated Regulation (EU) 2024/1774"]
+  - id: DORA-09-4C
+    ref: "Art. 9(4)(c)"
+    title: "Least-privilege access management"
+    summary: "Entities implement policies that limit physical or logical access to information and ICT assets to what is required for legitimate and approved functions and activities, and establish policies, procedures and controls addressing access rights."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [IAM]
+    objective: "Access is granted, reviewed and revoked on a least-privilege basis."
+    controls: [CTL-IAM-01, CTL-IAM-03, CTL-IAM-04]
+    risks: [R-15, R-16]
+    evidence: "Access policy, JML evidence, PIM configuration, access review sign-offs."
+  - id: DORA-09-4D
+    ref: "Art. 9(4)(d)"
+    title: "Strong authentication and protection of cryptographic keys"
+    summary: "Entities implement policies and protocols for strong authentication mechanisms based on relevant standards and dedicated control systems, and protection measures for cryptographic keys whereby data is encrypted based on approved data classification and ICT risk assessment results."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [IAM, PROTECT]
+    objective: "MFA protects all access; keys are managed securely."
+    controls: [CTL-IAM-02, CTL-SEC-02]
+    risks: [R-02, R-15]
+    evidence: "Conditional-access export; key-management records."
+  - id: DORA-09-4E
+    ref: "Art. 9(4)(e)"
+    title: "ICT change management"
+    summary: "Entities implement documented policies, procedures and controls for ICT change management, including changes to software, hardware, firmware components, systems or security parameters, based on a risk-assessment approach."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [CHANGE]
+    objective: "All production changes are risk-assessed, approved, tested and recorded."
+    controls: [CTL-SEC-05]
+    risks: [R-03]
+    evidence: "Change policy; change tickets; CAB minutes."
+  - id: DORA-09-4F
+    ref: "Art. 9(4)(f)"
+    title: "Patch and update management"
+    summary: "Entities have appropriate and comprehensive documented policies for patches and updates."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [VULN]
+    objective: "Patches are deployed within defined, risk-based timelines."
+    controls: [CTL-SEC-03]
+    risks: [R-19, R-20]
+    evidence: "Patch policy; patch SLA reports."
+  - id: DORA-10
+    ref: "Art. 10(1), 10(3)"
+    title: "Detection of anomalous activities"
+    summary: "Entities have mechanisms to promptly detect anomalous activities, including ICT network performance issues and ICT-related incidents, and to identify potential material single points of failure; they devote sufficient resources to monitoring user activity, ICT anomalies and cyber-attacks."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [DETECT]
+    objective: "Security-relevant events are detected and triaged promptly, 24x7."
+    controls: [CTL-DET-01, CTL-DET-02]
+    risks: [R-01, R-15, R-20]
+    evidence: "SIEM use-case catalogue; MSSP reports; log-source coverage."
+  - id: DORA-11-1
+    ref: "Art. 11(1), 11(2), 11(5)"
+    title: "ICT business continuity policy and business impact analysis"
+    summary: "Entities put in place a comprehensive ICT business continuity policy implemented through dedicated arrangements, plans and procedures that ensure continuity of critical or important functions, and conduct a business impact analysis of their exposure to severe business disruptions."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [BCM]
+    objective: "Continuity of CIFs is planned against a current BIA."
+    controls: [CTL-BCM-01]
+    risks: [R-17, R-06]
+    evidence: "ICT BC policy; BIA; response and recovery plans."
+  - id: DORA-11-6
+    ref: "Art. 11(4), 11(6)"
+    title: "Testing of ICT business continuity and response & recovery plans"
+    summary: "Entities maintain and periodically test their ICT business continuity plans, notably for CIFs that are outsourced or contracted, and test them and the ICT response and recovery plans at least yearly, after substantive changes, and including crisis communication."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [BCM, TESTING]
+    objective: "Plans are proven to meet RTO/RPO, including with key providers."
+    controls: [CTL-BCM-02]
+    risks: [R-17, R-06, R-12]
+    evidence: "Test plans, test reports, RTO/RPO achievement, remediation actions."
+  - id: DORA-11-7
+    ref: "Art. 11(7)"
+    title: "Crisis management function"
+    summary: "Entities other than microenterprises have a crisis management function that, when ICT business continuity plans or response and recovery plans are activated, sets clear procedures for internal and external crisis communications."
+    applicability: {status: Applicable, condition: "Non-microenterprise entities."}
+    themes: [BCM, COMMS]
+    objective: "A crisis team can be convened and communicate in a controlled way."
+    controls: [CTL-BCM-04]
+    risks: [R-17]
+    evidence: "Crisis management charter; contact lists; exercise reports."
+  - id: DORA-12
+    ref: "Art. 12(1)-(3), 12(6)"
+    title: "Backup, restoration and recovery"
+    summary: "Entities define backup policies specifying the scope and minimum frequency of backups, set restoration and recovery procedures, restore from systems physically and logically segregated from the source, and determine recovery time and recovery point objectives for each function."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [BACKUP, BCM]
+    objective: "Critical data can be restored from protected backups within RTO/RPO."
+    controls: [CTL-BCM-03, CTL-BCM-01]
+    risks: [R-01, R-17]
+    evidence: "Backup policy; immutability settings; restore test records; RTO/RPO table."
+  - id: DORA-13-2
+    ref: "Art. 13(2), 13(3)"
+    title: "Post-incident reviews and lessons learned"
+    summary: "After a major ICT-related incident that disrupts core activities, entities perform post-incident reviews to establish the cause and the improvements needed, and feed the lessons learned into the ICT risk assessment."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [LEARN, INCIDENT]
+    objective: "Root causes are identified and improvements tracked to closure."
+    controls: [CTL-INC-03]
+    risks: [R-01]
+    evidence: "Post-incident review reports; action tracker."
+  - id: DORA-13-6
+    ref: "Art. 13(6)"
+    title: "Mandatory ICT security awareness and resilience training"
+    summary: "Entities develop ICT security awareness programmes and digital operational resilience training as compulsory modules for all employees and senior management, with complexity matched to their functions."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [AWARENESS]
+    objective: "All staff and senior managers complete role-appropriate training."
+    controls: [CTL-AWR-01, CTL-GOV-02]
+    risks: [R-01, R-02, R-10]
+    evidence: "Training completion reports; phishing simulation results."
+  - id: DORA-14
+    ref: "Art. 14"
+    title: "Crisis communication plans"
+    summary: "As part of the ICT risk management framework, entities have crisis communication plans enabling responsible disclosure of at least major ICT-related incidents or vulnerabilities to clients, counterparts and the public, as appropriate."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [COMMS]
+    objective: "Stakeholder communication during incidents is pre-planned and approved."
+    controls: [CTL-BCM-04]
+    risks: [R-17]
+    evidence: "Communication plan; templates; designated spokespersons."
+  - id: DORA-17
+    ref: "Art. 17(1)-(3)"
+    title: "ICT-related incident management process"
+    summary: "Entities define, establish and implement an ICT-related incident management process to detect, manage and notify incidents, record all incidents and significant cyber threats, and set early-warning indicators, roles and escalation."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [INCIDENT]
+    objective: "Every ICT incident is logged, handled and escalated consistently."
+    controls: [CTL-INC-01, CTL-DET-01]
+    risks: [R-01, R-18]
+    evidence: "Incident procedure; incident log; escalation records."
+  - id: DORA-18
+    ref: "Art. 18(1)"
+    title: "Classification of ICT-related incidents"
+    summary: "Entities classify ICT-related incidents and determine their impact using the criteria set by the regulation and specified in the classification RTS (clients and transactions affected, reputational impact, duration, geographical spread, data losses, criticality of services, economic impact)."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [INCIDENT]
+    objective: "Major incidents are identified consistently against the RTS thresholds."
+    controls: [CTL-INC-01]
+    risks: [R-18]
+    evidence: "Classification matrix aligned to RTS (EU) 2024/1772; classified incident sample."
+    level2: ["Commission Delegated Regulation (EU) 2024/1772"]
+  - id: DORA-19
+    ref: "Art. 19(1), 19(4); RTS (EU) 2025/301 Art. 5"
+    title: "Reporting of major ICT-related incidents to the CSSF"
+    summary: "Entities report major ICT-related incidents to the competent authority through an initial notification, an intermediate report and a final report. Under the RTS, the initial notification is due within 4 hours of classification as major and no later than 24 hours after awareness; the intermediate report within 72 hours of the initial notification; the final report within one month of the latest intermediate report."
+    applicability: {status: Applicable, condition: "All in-scope entities; CSSF modalities in Circular CSSF 25/893."}
+    themes: [REPORTING, INCIDENT]
+    objective: "Major incidents are reported completely and on time."
+    controls: [CTL-INC-02]
+    risks: [R-18]
+    evidence: "Reporting playbook; submission records or simulation evidence."
+    level2: ["Commission Delegated Regulation (EU) 2025/301", "Commission Implementing Regulation (EU) 2025/302"]
+  - id: DORA-24
+    ref: "Art. 24(1), 24(6)"
+    title: "Digital operational resilience testing programme"
+    summary: "Entities other than microenterprises establish, maintain and review a risk-based digital operational resilience testing programme as an integral part of the ICT risk management framework, and test all ICT systems and applications supporting critical or important functions at least yearly."
+    applicability: {status: Applicable, condition: "Non-microenterprise in-scope entities."}
+    themes: [TESTING]
+    objective: "A documented annual testing programme covers all CIF systems."
+    controls: [CTL-TST-01, CTL-BCM-02]
+    risks: [R-19]
+    evidence: "Testing programme; annual test coverage vs CIF systems."
+  - id: DORA-25
+    ref: "Art. 25(1)"
+    title: "Testing of ICT tools and systems"
+    summary: "The testing programme provides for an appropriate range of tests, such as vulnerability assessments and scans, network security assessments, gap analyses, scenario-based tests, performance and end-to-end testing, and penetration testing."
+    applicability: {status: Applicable, condition: "Non-microenterprise in-scope entities."}
+    themes: [TESTING, VULN]
+    objective: "Test types match the risk profile of each CIF system."
+    controls: [CTL-TST-01]
+    risks: [R-19]
+    evidence: "Scan reports; penetration test reports; remediation tracking."
+  - id: DORA-26
+    ref: "Art. 26(1), 26(8)"
+    title: "Threat-led penetration testing (TLPT)"
+    summary: "Entities identified by the competent authority based on the criteria in Art. 26(8) and the TLPT RTS carry out advanced testing by means of TLPT at least every three years."
+    applicability: {status: "Not applicable", condition: "Only entities identified by the CSSF for TLPT.", rationale: "ACFM has not been identified by the CSSF for TLPT (synthetic assumption). Monitor for designation."}
+    themes: [TESTING]
+    objective: "n/a — monitor for CSSF identification."
+    controls: []
+    risks: []
+    evidence: "CSSF correspondence confirming no TLPT designation."
+    owner: "CISO"
+    frequency: Annual
+    level2: ["Commission Delegated Regulation (EU) 2025/1190"]
+  - id: DORA-28-1
+    ref: "Art. 28(1), 28(2)"
+    title: "ICT third-party risk management and strategy"
+    summary: "Entities manage ICT third-party risk as an integral part of ICT risk and remain fully responsible for compliance when using ICT services; entities with a full framework adopt and regularly review a strategy on ICT third-party risk, including a policy on ICT services supporting critical or important functions."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [TPRM]
+    objective: "Third-party ICT risk is governed by an approved strategy and policy."
+    controls: [CTL-TPR-02, CTL-TPR-04]
+    risks: [R-12, R-13]
+    evidence: "ICT third-party strategy and policy (RTS (EU) 2024/1773); Board approval."
+    level2: ["Commission Delegated Regulation (EU) 2024/1773"]
+  - id: DORA-28-3
+    ref: "Art. 28(3); ITS (EU) 2024/2956"
+    title: "Register of information on ICT contractual arrangements"
+    summary: "Entities maintain and update, at entity level, a register of information on all contractual arrangements for ICT services, distinguishing those supporting critical or important functions; they report information to the competent authority at least yearly and on request, and inform it in good time of planned contracts for CIFs."
+    applicability: {status: Applicable, condition: "All in-scope entities; templates set by ITS (EU) 2024/2956; CSSF submission per Circular CSSF 25/882."}
+    themes: [TPRM]
+    objective: "A complete and accurate register is maintained and submitted."
+    controls: [CTL-TPR-01]
+    risks: [R-14]
+    evidence: "Register of information; submission acknowledgement; reconciliation to AP vendor list."
+    level2: ["Commission Implementing Regulation (EU) 2024/2956"]
+  - id: DORA-28-4
+    ref: "Art. 28(4), 28(5)"
+    title: "Pre-contractual assessment and due diligence"
+    summary: "Before entering a contract, entities assess whether it covers a critical or important function, whether supervisory conditions are met, identify and assess relevant risks including concentration risk, perform due diligence on the provider, and identify conflicts of interest; they contract only with providers meeting appropriate information-security standards."
+    applicability: {status: Applicable, condition: "All in-scope entities."}
+    themes: [TPRM]
+    objective: "No ICT contract is signed without a completed risk assessment and due diligence."
+    controls: [CTL-TPR-02]
+    risks: [R-08, R-09, R-12]
+    evidence: "Due diligence files dated before contract signature."
+  - id: DORA-28-8
+    ref: "Art. 28(8)"
+    title: "Exit strategies for ICT services supporting CIFs"
+    summary: "For ICT services supporting critical or important functions, entities put in place exit strategies covering provider failure, deterioration of service, inappropriate service and material risk, and keep comprehensive, documented and sufficiently tested exit plans that are reviewed periodically."
+    applicability: {status: Applicable, condition: "Contracts supporting CIFs (9 providers in the register)."}
+    themes: [TPRM, BCM]
+    objective: "Every CIF provider has a documented and tested exit plan."
+    controls: [CTL-TPR-04]
+    risks: [R-12, R-13]
+    evidence: "Exit plans; exit-plan test records."
+  - id: DORA-29
+    ref: "Art. 29(1)"
+    title: "Preliminary assessment of ICT concentration risk"
+    summary: "When identifying and assessing ICT risk before contracting for services supporting critical or important functions, entities consider whether the contract would lead to contracting a provider that is not easily substitutable, or to multiple contracts with the same or closely connected providers."
+    applicability: {status: Applicable, condition: "Contracts supporting CIFs."}
+    themes: [TPRM, CONCENTRATION]
+    objective: "Concentration and substitutability are assessed and accepted at the right level."
+    controls: [CTL-TPR-05]
+    risks: [R-13]
+    evidence: "Concentration risk assessment; Board / ExCo decision."
+  - id: DORA-30
+    ref: "Art. 30(2), 30(3)"
+    title: "Key contractual provisions"
+    summary: "ICT contracts include minimum provisions such as service descriptions, data locations, data protection, access and recovery of data, service levels, assistance in incidents, cooperation with authorities and termination rights; contracts supporting CIFs additionally include full service-level descriptions, notice and reporting duties, BCP testing, participation in TLPT, unrestricted access, inspection and audit rights, and exit strategies."
+    applicability: {status: Applicable, condition: "All ICT contracts; Art. 30(3) for CIF-supporting contracts."}
+    themes: [TPRM, CONTRACT]
+    objective: "All ICT contracts contain the DORA minimum clauses."
+    controls: [CTL-TPR-03]
+    risks: [R-14, R-12]
+    evidence: "Contract clause checklist; renegotiation tracker."

@@ -1,0 +1,21 @@
+# V3 manual verification records for sources that are not Official Journal texts.
+# Checked 2026-12-14 by the author (AI-assisted) on the official publisher sites.
+verified_on: "2026-12-14"
+nist:
+  source_url: "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
+  document: "NIST Cybersecurity Framework (CSF) 2.0, NIST CSWP 29, 26 Feb 2024"
+  sha256: "3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c"
+  method: "PDF downloaded and converted with pdftotext; all 36 subcategory identifiers used in nist_csf.yaml located in the text by script."
+  result: "36/36 identifiers found"
+cssf:
+  # Page titles as shown on cssf.lu on 2026-12-14 (HTTP 200 for each).
+  CSSF-25-882: {url: "https://www.cssf.lu/en/Document/circular-cssf-25-882/", page_title: "Circular CSSF 25/882 (as amended by Circular CSSF 26/915)", issued: "2025-04-09", updated: "2026-08-27"}
+  CSSF-25-893: {url: "https://www.cssf.lu/en/Document/circular-cssf-25-893/", page_title: "Circular CSSF 25/893 (as amended by Circular CSSF 26/915)", issued: "2025-05-28", updated: "2026-08-27", correction: "V2 label omitted the 26/915 amendment"}
+  CSSF-25-892: {url: "https://www.cssf.lu/en/Document/circular-cssf-25-892/", page_title: "Circular CSSF 25/892 (as amended by Circular CSSF 26/915)", issued: "2025-05-28", updated: "2026-08-27", correction: "V2 label omitted the 26/915 amendment"}
+  CSSF-22-806: {url: "https://www.cssf.lu/en/Document/circular-cssf-22-806/", page_title: "Circular CSSF 22/806 (as amended by Circulars CSSF 25/883 and CSSF 26/915)", issued: "2022-04-22", updated: "2026-08-27"}
+  CSSF-20-750: {url: "https://www.cssf.lu/en/Document/circular-cssf-20-750/", page_title: "Circular CSSF 20/750 (as amended by Circulars CSSF 22/828, 25/881 and 26/915)", issued: "2020-08-25", updated: "2026-08-27", correction: "V2 label omitted 22/828 and 26/915"}
+  CSSF-26-915: {url: "https://www.cssf.lu/en/Document/circular-cssf-26-915/", page_title: "Circular CSSF 26/915", issued: "2026-08-27", subject: "Applicability of DORA to third-country branches in Luxembourg", relevance: "Not material for ACFM (Luxembourg-incorporated ManCo/AIFM); recorded as regulatory change only."}
+  method: "Circular landing page fetched from cssf.lu; title, issue and update dates read. Circular PDFs were not re-read paragraph by paragraph; summaries remain author paraphrases."
+iso:
+  status: "licensed_text"
+  note: "ISO/IEC 27001:2022 + Amd 1:2024 text is copyrighted and was not accessed. Only clause/control numbers are used; no verification is claimed."

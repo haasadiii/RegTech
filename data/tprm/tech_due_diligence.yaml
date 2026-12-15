@@ -1,0 +1,16 @@
+# Technology due-diligence checklist for ICT providers supporting CIFs.
+# Each check is evaluated from the register of information (third_parties.yaml)
+# where data exists; otherwise the result is "Not evidenced — request via RFI",
+# so no result is invented.
+version: "2.0"
+checks:
+  - {id: TDD-01, domain: "Pre-contract", check: "Due diligence completed before contract signature / go-live", field: due_diligence_before_contract, pass_if: true, ref: "DORA Art. 28(4)", rfi: []}
+  - {id: TDD-02, domain: "Pre-contract", check: "Due diligence refreshed within the last 12 months", field: last_due_diligence, pass_if: "age<=12", ref: "DORA Art. 28(4); NIST GV.SC-07", rfi: []}
+  - {id: TDD-03, domain: "Contract", check: "DORA Art. 30 contractual provisions in place", field: art30_contract_status, pass_if: "Compliant", ref: "DORA Art. 30", rfi: [RFI-03, RFI-16, RFI-20]}
+  - {id: TDD-04, domain: "Exit", check: "Exit plan documented and tested", field: exit_plan, pass_if: "Documented and tested", ref: "DORA Art. 28(8)", rfi: [RFI-20, RFI-21]}
+  - {id: TDD-05, domain: "Subcontracting", check: "Subcontracting chain documented in the register", field: subcontractors_documented, pass_if: true, ref: "DORA Art. 28(3); ITS (EU) 2024/2956", rfi: [RFI-18]}
+  - {id: TDD-06, domain: "Data location", check: "Data processed only in the EEA, or a transfer mechanism documented", field: data_location, pass_if: "eea_only", ref: "GDPR Art. 44-46", rfi: [RFI-10, RFI-12]}
+  - {id: TDD-07, domain: "Security assurance", check: "Independent security certification or assurance report obtained", field: null, ref: "DORA Art. 28(5)", rfi: [RFI-01]}
+  - {id: TDD-08, domain: "Resilience", check: "Provider RTO/RPO compatible with the CIF's RTO/RPO, evidenced by a DR test", field: null, ref: "DORA Art. 11, 30(3)(c)", rfi: [RFI-13]}
+  - {id: TDD-09, domain: "AI-specific", check: "No training on customer data, contractually excluded", field: null, ref: "GDPR Art. 28(3); AIP-01", rfi: [RFI-24], ai_only: true}
+  - {id: TDD-10, domain: "AI-specific", check: "Model-change notification and accuracy reporting agreed", field: null, ref: "AIP-01", rfi: [RFI-25], ai_only: true}

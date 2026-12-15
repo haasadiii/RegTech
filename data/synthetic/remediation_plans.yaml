@@ -1,0 +1,198 @@
+# SYNTHETIC DATA — FICTIONAL ENTITY
+# Remediation plans for control gaps. Root causes are PRELIMINARY HYPOTHESES
+# drafted by the assessor from the (synthetic) test notes; each owner must
+# confirm them through root-cause analysis. Nothing here records work done:
+# the tracker starts every action at status "Open". Progress may only be
+# recorded through remediation_updates.yaml, which the workflow engine checks.
+#
+# root_cause_category: Governance | Process | People | Technology | Third party
+synthetic: true
+plans:
+  CTL-IAM-03:
+    root_cause_category: Technology
+    root_cause: "Privileged identity management rolled out for Entra ID roles only; Azure RBAC owner roles and break-glass accounts were never migrated, and no detective alert exists for new permanent assignments."
+    actions:
+      - "Remove the 2 standing Global Administrator and 5 permanent Azure Owner assignments; keep 2 monitored break-glass accounts"
+      - "Enforce just-in-time activation with approval for all privileged Entra ID and Azure roles"
+      - "Create a SIEM alert for any permanent privileged assignment"
+    closure_evidence: "PIM role-assignment export showing zero standing privileged assignments; SIEM alert rule and test alert"
+    retest_procedure: "Re-extract privileged assignments; trigger a test assignment and confirm the alert fires"
+  CTL-TPR-05:
+    root_cause_category: Governance
+    root_cause: "No owner or methodology was assigned for DORA Art. 29 concentration assessments when the third-party policy was approved."
+    actions:
+      - "Approve the concentration-risk methodology (substitutability, provider-group aggregation, CIF coverage)"
+      - "Perform the first assessment for the main cloud provider group (TP-01) and present it to the ExCo"
+      - "Embed the assessment in the pre-contract checklist for CIF services"
+    closure_evidence: "Approved methodology; signed concentration assessment for TP-01; updated checklist"
+    retest_procedure: "Inspect the assessment and confirm it was performed before the next CIF contract"
+  CTL-TPR-03:
+    root_cause_category: Third party
+    root_cause: "Legacy contracts (2017-2023) pre-date DORA; renegotiation depends on providers' standard addenda and was not prioritised by CIF criticality."
+    actions:
+      - "Issue DORA Art. 30 addenda to TP-02, TP-05 and TP-10 with a deadline"
+      - "Escalate non-signature to the ExCo and trigger the exit plan for TP-10"
+      - "Update the clause checklist and register of information"
+    closure_evidence: "Signed addenda or documented exit decision; updated clause review"
+    retest_procedure: "Re-perform the Art. 30 checklist on all 9 CIF-supporting contracts"
+  CTL-AST-01:
+    root_cause_category: Technology
+    root_cause: "CMDB is maintained manually; there is no automated feed from the Azure resource graph or the EDR console."
+    actions:
+      - "Build an automated CMDB sync from the Azure resource graph and the EDR console"
+      - "Reconcile and classify the 27 unrecorded Azure resources, including CIF mapping"
+    closure_evidence: "Sync job configuration and run log; reconciliation with zero unexplained differences"
+    retest_procedure: "Re-perform the CMDB-to-source reconciliation"
+  CTL-AST-02:
+    root_cause_category: Process
+    root_cause: "Data owners were not appointed for most SharePoint sites, so classification relies on voluntary labelling."
+    actions:
+      - "Appoint data owners for all SharePoint sites holding investor data"
+      - "Enable default and auto-labelling for investor data types"
+      - "Produce the sensitivity-label coverage report"
+    closure_evidence: "Data-owner register; label policy export; coverage report >= 90%"
+    retest_procedure: "Sample 25 sites for correct labels against the data inventory"
+  CTL-SEC-04:
+    root_cause_category: Process
+    root_cause: "The Microsoft 365 security baseline was left in draft when the cloud baseline project closed."
+    actions:
+      - "Approve the Microsoft 365 baseline"
+      - "Enforce it through policy-as-code and Secure Score targets"
+      - "Schedule quarterly drift reports"
+    closure_evidence: "Approved baseline; drift report with zero critical deviations"
+    retest_procedure: "Compare tenant settings to the baseline"
+  CTL-CLD-01:
+    root_cause_category: Technology
+    root_cause: "Non-production subscriptions were placed outside the management group where deny policies apply."
+    actions:
+      - "Move all subscriptions under the governed management group"
+      - "Remediate the 3 publicly reachable storage accounts"
+      - "Add a CSPM alert for public network access"
+    closure_evidence: "Policy assignment scope export; CSPM report with no public storage"
+    retest_procedure: "Query CSPM and the resource graph for public endpoints"
+  CTL-CLD-02:
+    root_cause_category: Technology
+    root_cause: "The onboarding platform was deployed single-region to meet the go-live date; the DR design was deferred."
+    actions:
+      - "Design and deploy paired-region failover for the onboarding platform"
+      - "Run and witness a failover test against the 24h RTO"
+    closure_evidence: "Updated architecture; failover test report"
+    retest_procedure: "Witness a failover test"
+  CTL-TPR-04:
+    root_cause_category: Process
+    root_cause: "Exit planning is treated as a one-off contract task, with no annual testing calendar or owner per provider."
+    actions:
+      - "Document exit plans for all 9 CIF providers, starting with TP-05"
+      - "Set an annual exit-plan test calendar (desktop test as a minimum)"
+      - "Restart quarterly service reviews and record minutes"
+    closure_evidence: "Exit plans; test records for Tier 1 providers; service-review minutes"
+    retest_procedure: "Inspect exit plans and test evidence for a sample of Tier 1 providers"
+  CTL-AI-01:
+    root_cause_category: Governance
+    root_cause: "The AI inventory was set up for in-house AI projects only; AI features embedded in SaaS products bypass procurement review."
+    actions:
+      - "Extend the inventory to embedded AI features, using SaaS discovery logs and a procurement questionnaire"
+      - "Record Art. 5 screening and Annex III classification for each entry"
+      - "Assess the HR SaaS CV-screening feature before activation"
+    closure_evidence: "Updated AI inventory with classification rationale; HR feature decision record"
+    retest_procedure: "Reconcile the inventory to SaaS discovery logs"
+  CTL-AI-04:
+    root_cause_category: Third party
+    root_cause: "The vendor's standard terms were accepted during the pilot without a legal review of model-change and data-use clauses."
+    actions:
+      - "Negotiate a model-change notification clause and confirm the no-training clause"
+      - "Obtain the vendor assurance report"
+    closure_evidence: "Signed amendment; vendor assurance report"
+    retest_procedure: "Inspect the contract and assurance report"
+  CTL-AI-05:
+    root_cause_category: Technology
+    root_cause: "Web-filter categories for generative AI were enabled in pilot mode only, pending a decision on sanctioned tools."
+    actions:
+      - "Approve the list of sanctioned AI tools"
+      - "Enforce blocking of unsanctioned generative AI services"
+      - "Monitor attempted access monthly"
+    closure_evidence: "Web-filter policy export; monthly access report"
+    retest_procedure: "Review proxy logs for successful access to unsanctioned AI services"
+  CTL-GOV-03:
+    root_cause_category: Governance
+    root_cause: "KRI design stalled because no owner was named for third-party and AI risk metrics."
+    actions:
+      - "Define KRI thresholds for third-party and AI risk"
+      - "Include all KRIs in the quarterly Board risk report"
+    closure_evidence: "Approved KRI set; Board KRI report"
+    retest_procedure: "Trace KRIs from source data to the Board pack"
+  CTL-DET-02:
+    root_cause_category: Technology
+    root_cause: "The legacy server's OS lacks a supported log agent and no forwarding alternative was designed."
+    actions:
+      - "Forward legacy server logs through a syslog collector"
+      - "Close the gap permanently by decommissioning the server (see R-20)"
+    closure_evidence: "Log-source coverage matrix showing the legacy server, or decommissioning record"
+    retest_procedure: "Check SIEM ingestion for all assets in the inventory"
+  CTL-INC-02:
+    root_cause_category: Process
+    root_cause: "No major incident occurred, and the reporting playbook was never exercised end to end, including weekend timing."
+    actions:
+      - "Run a reporting simulation covering classification, 4h initial notification and the CSSF channel (Circular CSSF 25/893)"
+      - "Refresh the playbook and on-call roster"
+    closure_evidence: "Simulation report with timings; updated playbook"
+    retest_procedure: "Re-perform the simulation timeline against RTS (EU) 2025/301 time limits"
+  CTL-BCM-02:
+    root_cause_category: Third party
+    root_cause: "The DR test scope was set by in-house teams and excluded SaaS vendors; the onboarding restore runbook was untested."
+    actions:
+      - "Include the PMS vendor and the onboarding platform in the next DR test"
+      - "Fix the restore runbook so the 24h RTO is met"
+    closure_evidence: "DR test report showing RTO achieved for all CIF systems in scope"
+    retest_procedure: "Witness the DR test and compare times to RTO"
+  CTL-BCM-04:
+    root_cause_category: Process
+    root_cause: "The crisis communication plan was not included in the 2026 exercise programme."
+    actions:
+      - "Update the crisis communication plan (last version 2024)"
+      - "Exercise it with the CSSF, client and distributor templates"
+    closure_evidence: "Updated plan; exercise report"
+    retest_procedure: "Inspect the exercise report and observations"
+  CTL-TPR-01:
+    root_cause_category: Third party
+    root_cause: "Providers were not contractually required to disclose subcontractors supporting CIFs."
+    actions:
+      - "Collect subcontracting chains for TP-02 and TP-05"
+      - "Add a reconciliation of the register to accounts payable"
+    closure_evidence: "Updated register of information; reconciliation"
+    retest_procedure: "Reconcile the register to AP and the contracts"
+  CTL-PRV-03:
+    root_cause_category: Process
+    root_cause: "Transfer impact assessments are triggered by the DPA review, which did not cover fail-over sub-processors."
+    actions:
+      - "Perform a TIA for TP-05's US sub-processor, or disable fail-over outside the EEA"
+      - "Add a fail-over and sub-processor check to the DPA review"
+    closure_evidence: "TIA or configuration evidence of EEA-only processing"
+    retest_procedure: "Inspect transfer files for all processors with non-EEA access"
+  CTL-PRV-04:
+    root_cause_category: Process
+    root_cause: "The privacy checklist exists for waterfall projects but is not built into the agile delivery workflow."
+    actions:
+      - "Embed the privacy-by-design checklist in the agile definition of done"
+      - "Sample completed epics quarterly"
+    closure_evidence: "Workflow configuration; sample results"
+    retest_procedure: "Sample 10 epics for a completed checklist"
+  # ---------------------------------------------------- test exceptions
+  CTL-IAM-01:
+    root_cause_category: Process
+    root_cause: "Leaver events entered in HR after the leaving date do not trigger same-day disabling."
+    actions: ["Add an HR-IT daily leaver reconciliation", "Disable accounts automatically at the HR end date"]
+    closure_evidence: "Reconciliation reports; sample of 25 leavers disabled within 24h"
+    retest_procedure: "Re-sample 25 leavers"
+  CTL-SEC-03:
+    root_cause_category: Technology
+    root_cause: "Patching windows for internet-facing appliances depend on vendor maintenance slots."
+    actions: ["Pre-agree emergency windows with vendors", "Track SLA weekly with risk acceptance for exceptions"]
+    closure_evidence: "SLA report >= 95% over 3 months"
+    retest_procedure: "Recompute SLA compliance"
+  CTL-RSK-01:
+    root_cause_category: Process
+    root_cause: "The legacy risk assessment is not on the annual risk calendar."
+    actions: ["Perform the legacy-system risk assessment", "Add it to the annual risk calendar"]
+    closure_evidence: "Legacy risk assessment dated within 12 months"
+    retest_procedure: "Inspect the assessment"

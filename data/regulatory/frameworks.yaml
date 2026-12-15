@@ -1,0 +1,146 @@
+# =============================================================================
+# Regulatory & framework source register
+# Verified on 2026-12-14 against official sources (see docs/regulatory_sources.md
+# for the verification log). Summaries in this project are the author's own
+# paraphrases; they are NOT the legal text. Always consult the official text.
+# =============================================================================
+
+verified_on: "2026-12-14"
+
+# Allowed domains for official source URLs (enforced by the validator).
+official_domains:
+  - eur-lex.europa.eu
+  - data.europa.eu
+  - www.nist.gov
+  - nist.gov
+  - csrc.nist.gov
+  - nvlpubs.nist.gov
+  - www.iso.org
+  - www.cssf.lu
+  - cssf.lu
+  - www.esma.europa.eu
+
+# Source categories used throughout the project
+source_categories:
+  legal_requirement:      "Binding EU law (Regulation - directly applicable in Luxembourg)"
+  level2_binding:         "Binding EU Level 2 measure (Commission Delegated / Implementing Regulation)"
+  supervisory_requirement: "National supervisory requirement or guidance (CSSF circular)"
+  voluntary_framework:    "Voluntary framework (no legal force unless adopted contractually or internally)"
+  voluntary_standard:     "Voluntary international standard (certifiable; copyrighted text)"
+  internal_policy:        "Internal policy of the (fictional) entity"
+
+frameworks:
+  DORA:
+    title: "Regulation (EU) 2022/2554 on digital operational resilience for the financial sector (DORA)"
+    category: legal_requirement
+    url: "https://eur-lex.europa.eu/eli/reg/2022/2554/oj"
+    published: "2022-12-27"
+    entry_into_force: "2023-01-16"
+    application_date: "2025-01-17"
+    status_on_verification: "Applicable since 17 January 2025; no transitional period."
+    scope_note: >
+      Art. 2(1)(k) managers of alternative investment funds and Art. 2(1)(l)
+      management companies are in scope. Sub-threshold AIFMs referred to in
+      Art. 3(2) of Directive 2011/61/EU are excluded by Art. 2(3)(a) unless they
+      opted in to the full AIFMD (ESMA Q&A 2356). The simplified framework of
+      Art. 16 is NOT available to ManCos/AIFMs; proportionality applies via Art. 4.
+    level2:
+      - {id: "RTS-RMF",  ref: "Commission Delegated Regulation (EU) 2024/1774", topic: "ICT risk management tools, methods, processes, policies and simplified framework (DORA Arts 15, 16(3))", url: "https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj"}
+      - {id: "RTS-CLASS", ref: "Commission Delegated Regulation (EU) 2024/1772", topic: "Classification of ICT-related incidents and cyber threats (DORA Art. 18(3))", url: "https://eur-lex.europa.eu/eli/reg_del/2024/1772/oj"}
+      - {id: "RTS-TPPOL", ref: "Commission Delegated Regulation (EU) 2024/1773", topic: "Policy on ICT services supporting critical or important functions (DORA Art. 28(10))", url: "https://eur-lex.europa.eu/eli/reg_del/2024/1773/oj"}
+      - {id: "ITS-ROI",  ref: "Commission Implementing Regulation (EU) 2024/2956", topic: "Standard templates for the register of information (DORA Art. 28(9))", url: "https://eur-lex.europa.eu/eli/reg_impl/2024/2956/oj"}
+      - {id: "RTS-IR",   ref: "Commission Delegated Regulation (EU) 2025/301", topic: "Content and time limits for major ICT-related incident reports (DORA Art. 20)", url: "https://eur-lex.europa.eu/eli/reg_del/2025/301/oj"}
+      - {id: "ITS-IR",   ref: "Commission Implementing Regulation (EU) 2025/302", topic: "Standard forms and templates for incident reporting (DORA Art. 20)", url: "https://eur-lex.europa.eu/eli/reg_impl/2025/302/oj"}
+
+  NIST_CSF:
+    title: "NIST Cybersecurity Framework (CSF) 2.0 — NIST CSWP 29"
+    category: voluntary_framework
+    url: "https://www.nist.gov/cyberframework"
+    document_url: "https://doi.org/10.6028/NIST.CSWP.29"
+    published: "2024-02-26"
+    status_on_verification: "Current version is CSF 2.0 (26 Feb 2024); NIST continues to add quick-start guides and informative references. Voluntary."
+    scope_note: "Adopted internally by the fictional ManCo as its cybersecurity outcome taxonomy. US Government work; subcategory IDs used, outcome text paraphrased."
+
+  GDPR:
+    title: "Regulation (EU) 2016/679 — General Data Protection Regulation"
+    category: legal_requirement
+    url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    application_date: "2018-05-25"
+    status_on_verification: >
+      Applies unchanged. The Commission's 'Digital Omnibus' proposal of 19 Nov 2025
+      (COM(2025) 837) that would amend the GDPR is NOT law: the Council adopted a
+      negotiating mandate on 21 Oct 2026 and Parliament had no position as of
+      Dec 2026. Do not plan on proposed changes (e.g. breach-notification timing).
+    scope_note: "The fictional ManCo is a controller for investor, staff and prospect data. Luxembourg supervisory authority: CNPD."
+
+  AI_ACT:
+    title: "Regulation (EU) 2024/1689 — Artificial Intelligence Act, as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI)"
+    category: legal_requirement
+    url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    amending_act_url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj"
+    entry_into_force: "2024-08-01"
+    status_on_verification: >
+      Phased application. Chapters I-II (incl. Art. 4 AI literacy and Art. 5
+      prohibitions) since 2 Feb 2025; GPAI obligations since 2 Aug 2025; Art. 50
+      transparency since 2 Aug 2026 (not postponed). Regulation (EU) 2026/1744
+      (OJ 24 Jul 2026, in force 27 Jul 2026) replaced Art. 4 (deployers must now
+      'take measures to support' AI literacy) and deferred high-risk obligations:
+      Annex III stand-alone systems to 2 Dec 2027; Annex I product-embedded
+      systems to 2 Aug 2028.
+    scope_note: >
+      The fictional ManCo is a DEPLOYER (not provider) of an AI document-processing
+      system. Its current use cases are not listed in Annex III (no credit scoring
+      of natural persons, no employment decisions), so high-risk deployer duties
+      (Art. 26) are assessed as conditional / not currently applicable.
+
+  ISO27001:
+    title: "ISO/IEC 27001:2022 Information security, cybersecurity and privacy protection — ISMS — Requirements (incl. Amd 1:2024)"
+    category: voluntary_standard
+    url: "https://www.iso.org/standard/27001"
+    published: "2022-10-25"
+    status_on_verification: "Current edition 2022 + Amd 1:2024. Transition period for 2013 certificates ended 31 Oct 2025. Voluntary, certifiable."
+    scope_note: >
+      COPYRIGHT: ISO text is not reproduced. Only clause / Annex A control
+      NUMBERS are referenced, with short topic labels written by the author.
+      Users must consult a licensed copy for requirement wording.
+
+  CSSF:
+    title: "CSSF circulars (Commission de Surveillance du Secteur Financier, Luxembourg)"
+    category: supervisory_requirement
+    url: "https://www.cssf.lu/en/"
+    status_on_verification: >
+      For DORA entities: Circular CSSF 25/882 (use of ICT third-party services),
+      Circular CSSF 25/893 (major ICT-incident reporting modalities), Circular
+      CSSF 25/892 (aggregated costs/losses of major incidents), and Circular
+      CSSF 22/806 as amended by 25/883 (non-ICT outsourcing only). Circular
+      CSSF 20/750 as amended by 25/881 now applies only to non-DORA entities.
+      Several circulars were further amended by Circular CSSF 26/915 (Aug 2026,
+      third-country branches).
+    circulars:
+      - {id: "CSSF 25/882", url: "https://www.cssf.lu/en/Document/circular-cssf-25-882/", topic: "Use of ICT third-party services by DORA entities (incl. register of information submission)"}
+      - {id: "CSSF 25/893", url: "https://www.cssf.lu/wp-content/uploads/cssf25_893.pdf", topic: "Reporting of major ICT-related incidents and significant cyber threats under DORA"}
+      - {id: "CSSF 25/892", url: "https://www.cssf.lu/en/Document/circular-cssf-25-892/", topic: "Joint ESA Guidelines on estimation of aggregated annual costs and losses of major ICT incidents"}
+      - {id: "CSSF 22/806", url: "https://www.cssf.lu/en/Document/circular-cssf-22-806/", topic: "Outsourcing arrangements (as amended by 25/883: Part I non-ICT outsourcing for DORA entities)"}
+      - {id: "CSSF 20/750", url: "https://www.cssf.lu/wp-content/uploads/cssf20_750eng.pdf", topic: "ICT and security risk management (as amended by 25/881: non-DORA entities only)"}
+
+  INTERNAL:
+    title: "Internal policies of Ardenne Crest Fund Management S.A. (FICTIONAL)"
+    category: internal_policy
+    url: "internal://acfm-policy-library"
+    status_on_verification: "Synthetic internal policy set."
+    scope_note: "Internal requirements that go beyond regulation (e.g. stricter patch SLAs)."
+
+# Real-world context (supplementary; facts only, no claims about any
+# organisation's security posture).
+real_world_context:
+  - fact: >
+      On 18 Nov 2025 the ESAs published the first list of 19 designated critical
+      ICT third-party service providers (CTPPs) under DORA Art. 31(9); it includes
+      Microsoft Ireland Operations Limited, Amazon Web Services EMEA Sarl and
+      Google Cloud EMEA Limited. CTPP designation does not reduce the financial
+      entity's own responsibility under DORA Art. 28(1).
+    source: "https://www.esma.europa.eu/sites/default/files/2025-11/List_of_designated_CTPPs.pdf"
+  - fact: >
+      In April 2025 the CSSF updated Circulars 20/750 and 22/806 and published
+      Circulars 25/880-25/883 to remove overlaps with DORA.
+    source: "https://www.cssf.lu/en/2025/04/updates-of-several-cssf-circulars-related-to-ict-risk-management-and-use-of-ict-third-parties-ict-outsourcing/"

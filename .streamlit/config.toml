@@ -1,0 +1,36 @@
+# RegTech DRCI V3 — Streamlit configuration (secure, offline defaults)
+[server]
+headless = true
+maxUploadSize = 25            # hard ceiling (MB); the app enforces REGTECH_MAX_UPLOAD_MB (default 5) itself
+enableXsrfProtection = true
+enableCORS = true
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"     # never show stack traces to users
+
+[runner]
+magicEnabled = false
+
+[theme]
+font = "sans-serif"
+baseRadius = "small"
+
+# Restrained financial-services identity. Users switch theme via the app menu (Settings -> Theme).
+[theme.light]
+base = "light"
+primaryColor = "#0b4f8a"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f2f5f8"
+textColor = "#191919"
+
+[theme.dark]
+base = "dark"
+primaryColor = "#5aa7ef"
+backgroundColor = "#111418"
+secondaryBackgroundColor = "#1b2128"
+textColor = "#efefef"

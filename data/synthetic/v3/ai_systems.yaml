@@ -1,0 +1,162 @@
+# SYNTHETIC AI SYSTEM INVENTORY - FICTIONAL ENTITY (ACFM). Use cases are invented.
+# Classification is NOT stored here: regtech.v3.ai_governance derives it from the
+# answers below and records the reasoning. Answers are the entity's (synthetic)
+# own description of each system, which legal review must confirm.
+synthetic: true
+systems:
+  - id: AI-01
+    name: "KYC document extraction"
+    purpose: "Extract fields from identity documents and proof-of-address during investor onboarding; analysts review every field."
+    business_owner: "Head of Investor Services"
+    provider: "TP-05 DocuSense AI B.V. (FICTIONAL)"
+    role: deployer
+    assets: [AST-05]
+    third_parties: [TP-05]
+    data_classification: "Confidential — personal data (identity documents)"
+    personal_data: true
+    dpia_reference: "DPIA-2025-03 (synthetic)"
+    human_oversight: "Four-eyes review of every extracted field; QA sample 5% weekly; 2.4% QA error rate (synthetic)"
+    limitations: "Lower accuracy on non-Latin scripts and low-resolution scans; no liveness detection"
+    linked_risks: [R-08, R-09]
+    linked_controls: [CTL-AI-01, CTL-AI-03, CTL-AI-04]
+    answers:
+      prohibited_practice: none
+      annex_iii_area: none
+      annex_i_safety_component: false
+      profiling_of_natural_persons: false
+      art6_3_condition: null
+      interacts_with_natural_persons: false
+      generates_synthetic_content: false
+      emotion_or_biometric_categorisation: false
+      deep_fake_or_public_interest_text: false
+      solely_automated_decision_with_legal_effect: false
+    changes:
+      - {date: "2025-04-01", change: "Go-live in onboarding (synthetic)"}
+      - {date: "2026-06-15", change: "Vendor model version 3.1; accuracy re-baselined"}
+    unresolved_interpretations: [INT-01, INT-05]
+  - id: AI-02
+    name: "Internal generative AI copilot"
+    purpose: "Drafting and summarising internal documents for staff (no investor-facing output)."
+    business_owner: "COO (Conducting Officer — Operations & IT)"
+    provider: "Enterprise LLM assistant licensed via TP-01 tenant (synthetic description)"
+    role: deployer
+    assets: [AST-06]
+    third_parties: [TP-01]
+    data_classification: "Internal and Confidential (sensitivity labels enforced)"
+    personal_data: true
+    dpia_reference: "DPIA-2026-02 (synthetic)"
+    human_oversight: "Users remain responsible for outputs; acceptable-use policy; DLP on prompts"
+    limitations: "Hallucination; may surface over-permissioned documents"
+    linked_risks: [R-10, R-11]
+    linked_controls: [CTL-AI-02, CTL-AI-05, CTL-AST-02]
+    answers:
+      prohibited_practice: none
+      annex_iii_area: none
+      annex_i_safety_component: false
+      profiling_of_natural_persons: false
+      art6_3_condition: null
+      interacts_with_natural_persons: true
+      generates_synthetic_content: true
+      emotion_or_biometric_categorisation: false
+      deep_fake_or_public_interest_text: false
+      solely_automated_decision_with_legal_effect: false
+    changes:
+      - {date: "2026-02-01", change: "Pilot to 40 staff (synthetic)"}
+      - {date: "2026-09-01", change: "Rolled out firm-wide after DLP tuning"}
+    unresolved_interpretations: []
+  - id: AI-03
+    name: "Investor onboarding support chatbot"
+    purpose: "Answers investors' procedural questions on the portal (documents required, status); no advice, no decisions."
+    business_owner: "Head of Investor Services"
+    provider: "Built in-house on a third-party model API (ACFM puts it into service under its own name)"
+    role: provider
+    assets: [AST-17]
+    third_parties: [TP-01]
+    data_classification: "Internal; limited personal data (application status)"
+    personal_data: true
+    dpia_reference: "DPIA screening 2026-07 (synthetic): no full DPIA required"
+    human_oversight: "Escalation to a human agent; conversation logs sampled monthly"
+    limitations: "Answers only from approved FAQ corpus; may misread multilingual queries"
+    linked_risks: [R-11]
+    linked_controls: [CTL-AI-01, CTL-AI-02]
+    answers:
+      prohibited_practice: none
+      annex_iii_area: none
+      annex_i_safety_component: false
+      profiling_of_natural_persons: false
+      art6_3_condition: null
+      interacts_with_natural_persons: true
+      generates_synthetic_content: true
+      emotion_or_biometric_categorisation: false
+      deep_fake_or_public_interest_text: false
+      solely_automated_decision_with_legal_effect: false
+    changes:
+      - {date: "2026-08-20", change: "Launched on investor portal with 'You are chatting with an AI assistant' banner (synthetic)"}
+    unresolved_interpretations: []
+  - id: AI-04
+    name: "Compliance alert triage assistant"
+    purpose: "Ranks AML transaction-monitoring alerts for analyst review; analysts take every decision."
+    business_owner: "Head of Compliance (incl. AML/CFT)"
+    provider: "Fictional RegTech vendor (pilot, no contract yet)"
+    role: deployer
+    assets: []
+    third_parties: []
+    data_classification: "Confidential — personal data (transactions)"
+    personal_data: true
+    dpia_reference: "Pending"
+    human_oversight: "Analyst decides on every alert; ranking only changes queue order"
+    limitations: "Pilot; no validation of ranking quality yet"
+    linked_risks: [R-11]
+    linked_controls: [CTL-AI-01]
+    answers:
+      prohibited_practice: none
+      annex_iii_area: none
+      annex_i_safety_component: false
+      profiling_of_natural_persons: true
+      art6_3_condition: null
+      interacts_with_natural_persons: false
+      generates_synthetic_content: false
+      emotion_or_biometric_categorisation: false
+      deep_fake_or_public_interest_text: false
+      solely_automated_decision_with_legal_effect: false
+    changes:
+      - {date: "2026-11-15", change: "Pilot approved by Compliance (synthetic)"}
+    unresolved_interpretations: ["INT-11 (V3): whether AML alert ranking falls outside Annex III (not credit scoring, not law enforcement by an authority)"]
+  - id: AI-05
+    name: "CV screening module in the HR system"
+    purpose: "Filters and ranks job applications for analyst roles before HR review."
+    business_owner: "Head of HR"
+    provider: "TP-11 HR SaaS vendor module (FICTIONAL)"
+    role: deployer
+    assets: [AST-16]
+    third_parties: [TP-11]
+    data_classification: "Confidential — candidate personal data"
+    personal_data: true
+    dpia_reference: "Not performed"
+    human_oversight: "HR reviews shortlisted candidates only (rejected CVs not reviewed)"
+    limitations: "Vendor has not shared bias-testing results"
+    linked_risks: [R-11]
+    linked_controls: [CTL-AI-01, CTL-PRV-02]
+    answers:
+      prohibited_practice: none
+      annex_iii_area: "4(a)"
+      annex_i_safety_component: false
+      profiling_of_natural_persons: true
+      art6_3_condition: null
+      interacts_with_natural_persons: false
+      generates_synthetic_content: false
+      emotion_or_biometric_categorisation: false
+      deep_fake_or_public_interest_text: false
+      solely_automated_decision_with_legal_effect: true
+    changes:
+      - {date: "2026-10-01", change: "Module switched on by HR without AI inventory registration (identified by this assessment)"}
+    unresolved_interpretations: []
+literacy:
+  # AI literacy measures (Art. 4 as replaced by Reg. (EU) 2026/1744): measures to SUPPORT literacy.
+  - {group: "Board and conducting officers", headcount: 10, completed: 8, last_session: "2026-06-12"}
+  - {group: "Staff using the internal copilot", headcount: 165, completed: 131, last_session: "2026-09-30"}
+  - {group: "KYC analysts (AI-01 reviewers)", headcount: 14, completed: 14, last_session: "2026-05-20"}
+  - {group: "HR team (AI-05 users)", headcount: 6, completed: 0, last_session: null}
+ai_incidents:
+  - {id: AI-INC-01, system: AI-01, date: "2026-12-02", summary: "Wrong investor page returned (see ICT incident INC-2026-016)", status: "Open"}
+  - {id: AI-INC-02, system: AI-02, date: "2026-07-14", summary: "Copilot summary surfaced an over-shared HR folder; permissions corrected", status: "Closed"}

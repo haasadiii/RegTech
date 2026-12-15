@@ -1,0 +1,119 @@
+# =============================================================================
+# GDPR — Regulation (EU) 2016/679  (PHASE 2: scoped to ICT-security-relevant
+# provisions for the fictional ManCo). Paraphrased summaries; illustrative
+# control mappings. The pending 'Digital Omnibus' GDPR amendments are NOT
+# reflected because they are not law (status checked 2026-12-14).
+# =============================================================================
+framework: GDPR
+default_source_url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+requirements:
+  - id: GDPR-05
+    ref: "Art. 5(1)(f), 5(2)"
+    title: "Integrity, confidentiality and accountability"
+    summary: "Personal data is processed with appropriate security, including protection against unauthorised or unlawful processing and accidental loss, destruction or damage, and the controller is able to demonstrate compliance with the processing principles."
+    applicability: {status: Applicable, condition: "Controller of investor, prospect and staff data."}
+    themes: [PROTECT, PRIVACY-GOV]
+    objective: "Security of personal data is designed in and demonstrable."
+    controls: [CTL-SEC-02, CTL-SEC-06, CTL-AST-02]
+    risks: [R-07, R-05]
+    evidence: "Security measures inventory; DLP and encryption evidence."
+  - id: GDPR-24
+    ref: "Art. 24(1), 24(2)"
+    title: "Controller responsibility and data protection policies"
+    summary: "The controller implements appropriate technical and organisational measures, reviewed and updated where necessary, to ensure and demonstrate processing complies with the GDPR, including data protection policies where proportionate."
+    applicability: {status: Applicable, condition: "Controller."}
+    themes: [PRIVACY-GOV, GOV]
+    objective: "Privacy governance is documented and maintained."
+    controls: [CTL-PRV-01, CTL-SEC-01]
+    risks: [R-07]
+    evidence: "Data protection policy; ROPA; review records."
+  - id: GDPR-25
+    ref: "Art. 25(1), 25(2)"
+    title: "Data protection by design and by default"
+    summary: "The controller builds data protection principles into the means of processing at design time and ensures that, by default, only personal data necessary for each purpose is processed."
+    applicability: {status: Applicable, condition: "Controller; new systems and changes (e.g. AI-assisted onboarding)."}
+    themes: [PRIVACY-GOV, CHANGE]
+    objective: "Privacy requirements are embedded in project and change gates."
+    controls: [CTL-PRV-04]
+    risks: [R-08, R-10]
+    evidence: "Completed privacy-by-design checklists for projects."
+  - id: GDPR-28
+    ref: "Art. 28(1)-(4)"
+    title: "Use of processors"
+    summary: "Controllers only use processors that provide sufficient guarantees of appropriate measures, under a binding contract containing the mandatory terms; processors engage sub-processors only with authorisation and flow down the same obligations."
+    applicability: {status: Applicable, condition: "Processors: fund administrator (TP-02), AI vendor (TP-05), cloud (TP-01), HR SaaS (TP-11), backup (TP-08), MSSP (TP-09)."}
+    themes: [TPRM, PRIVACY-GOV, CONTRACT]
+    objective: "Every processor is under a compliant DPA with sub-processor control."
+    controls: [CTL-PRV-03, CTL-TPR-02]
+    risks: [R-08, R-10]
+    evidence: "DPAs; sub-processor lists and approvals."
+  - id: GDPR-30
+    ref: "Art. 30(1), 30(5)"
+    title: "Records of processing activities"
+    summary: "The controller maintains a record of processing activities. The exemption for organisations under 250 employees does not apply where processing is not occasional or includes risky or special-category processing."
+    applicability: {status: Applicable, condition: "165 FTE, but processing of investor data is regular, so the Art. 30(5) exemption does not apply."}
+    themes: [PRIVACY-GOV, ASSET]
+    objective: "Complete and current ROPA."
+    controls: [CTL-PRV-01]
+    risks: [R-08]
+    evidence: "ROPA with review dates."
+  - id: GDPR-32
+    ref: "Art. 32(1), 32(2)"
+    title: "Security of processing"
+    summary: "Controller and processor implement security measures appropriate to the risk, including as appropriate encryption, ongoing confidentiality, integrity, availability and resilience, the ability to restore availability in a timely manner, and regular testing of the effectiveness of the measures."
+    applicability: {status: Applicable, condition: "Controller."}
+    themes: [PROTECT, BACKUP, TESTING]
+    objective: "Risk-based security measures, restorability and testing for personal-data systems."
+    controls: [CTL-SEC-02, CTL-IAM-02, CTL-BCM-03, CTL-TST-01]
+    risks: [R-07, R-05, R-15]
+    evidence: "Encryption, MFA, restore-test and penetration-test evidence."
+  - id: GDPR-33
+    ref: "Art. 33(1), 33(5)"
+    title: "Notification of personal-data breaches to the CNPD"
+    summary: "The controller notifies the supervisory authority of a personal-data breach without undue delay and, where feasible, within 72 hours of becoming aware, unless the breach is unlikely to result in a risk to individuals; all breaches are documented."
+    applicability: {status: Applicable, condition: "Controller; Luxembourg lead authority CNPD."}
+    themes: [REPORTING, INCIDENT]
+    objective: "Breaches are assessed and notified within 72 hours where required."
+    controls: [CTL-PRV-05, CTL-INC-01]
+    risks: [R-07, R-18]
+    evidence: "Breach register; notification records with timestamps."
+  - id: GDPR-34
+    ref: "Art. 34(1)"
+    title: "Communication of high-risk breaches to data subjects"
+    summary: "Where a personal-data breach is likely to result in a high risk to individuals, the controller communicates it to the data subjects without undue delay."
+    applicability: {status: Applicable, condition: "Controller."}
+    themes: [REPORTING, COMMS]
+    objective: "Affected investors are informed promptly and clearly."
+    controls: [CTL-PRV-05, CTL-BCM-04]
+    risks: [R-07]
+    evidence: "Communication templates; breach decision records."
+  - id: GDPR-35
+    ref: "Art. 35(1), 35(7)"
+    title: "Data protection impact assessment"
+    summary: "Where processing, in particular using new technologies, is likely to result in a high risk, the controller carries out a DPIA before processing, describing the processing, its necessity and proportionality, the risks and the mitigating measures."
+    applicability: {status: Applicable, condition: "Triggered for AI-assisted KYC extraction (new technology, identity documents)."}
+    themes: [DPIA, AI-GOV]
+    objective: "DPIAs are completed before high-risk processing starts."
+    controls: [CTL-PRV-02]
+    risks: [R-09, R-08]
+    evidence: "DPIA for AI KYC extraction; DPIA screening log."
+  - id: GDPR-44
+    ref: "Art. 44, 46(1)"
+    title: "Transfers of personal data to third countries"
+    summary: "Personal data is transferred outside the EEA only in compliance with Chapter V, for instance on the basis of appropriate safeguards such as standard contractual clauses, with enforceable rights and effective remedies for data subjects."
+    applicability: {status: Applicable, condition: "AI vendor TP-05 uses a US sub-processor for fail-over inference."}
+    themes: [TRANSFER, TPRM]
+    objective: "Every non-EEA transfer has a documented lawful mechanism and TIA."
+    controls: [CTL-PRV-03]
+    risks: [R-08]
+    evidence: "SCCs; transfer impact assessments."
+  - id: GDPR-22
+    ref: "Art. 22(1)"
+    title: "Automated individual decision-making"
+    summary: "Individuals have the right not to be subject to a decision based solely on automated processing that produces legal or similarly significant effects, subject to listed exceptions and safeguards."
+    applicability: {status: Conditional, condition: "Only if onboarding decisions become solely automated.", rationale: "Analysts review every AI-extracted field before an onboarding decision; the human-review control keeps the process outside Art. 22."}
+    themes: [AI-GOV, PRIVACY-GOV]
+    objective: "Meaningful human involvement in onboarding decisions."
+    controls: [CTL-AI-03]
+    risks: [R-09]
+    evidence: "Workflow design; reviewer sign-off logs."

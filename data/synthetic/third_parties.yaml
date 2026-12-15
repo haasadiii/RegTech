@@ -1,0 +1,186 @@
+# SYNTHETIC DATA — FICTIONAL ENTITY (see company_profile.yaml)
+# Simplified extract of the DORA register of information (Art. 28(3); ITS
+# (EU) 2024/2956 templates). Only TP-01 names a real company; its CTPP status
+# is a public fact (ESAs list of 18 Nov 2025). Contract and assessment data
+# for TP-01 are INVENTED for the fictional entity and say nothing about the
+# real provider's contracts or performance.
+synthetic: true
+third_parties:
+  - id: "TP-01"
+    subcontractors_documented: true
+    due_diligence_before_contract: true
+    name: "Microsoft Ireland Operations Limited"
+    real_entity: true
+    services: ["Microsoft 365", "Microsoft Entra ID", "Microsoft Azure IaaS/PaaS"]
+    ict_service_type: "Cloud computing services"
+    supports_cif: true
+    cif: ["CIF-01", "CIF-02", "CIF-03", "CIF-04", "CIF-05", "CIF-06"]
+    designated_ctpp: true
+    ctpp_source: "https://www.esma.europa.eu/sites/default/files/2025-11/List_of_designated_CTPPs.pdf"
+    data_location: "EU (EU Data Boundary configured — synthetic assertion)"
+    substitutability: "Highly complex"
+    art30_contract_status: "Compliant"          # synthetic assessment
+    exit_plan: "Documented, not tested"
+    last_due_diligence: "2026-02-10"
+    annual_spend_eur_k: 610
+  - id: "TP-02"
+    subcontractors_documented: false
+    due_diligence_before_contract: true
+    name: "Alzette Fund Services S.A. (FICTIONAL)"
+    real_entity: false
+    services: ["Central administration (NAV calculation)", "Registrar & transfer agency"]
+    ict_service_type: "ICT services embedded in delegated fund administration"
+    supports_cif: true
+    cif: ["CIF-03", "CIF-04"]
+    designated_ctpp: false
+    data_location: "Luxembourg"
+    substitutability: "Complex"
+    art30_contract_status: "Remediation in progress"
+    exit_plan: "Documented, not tested"
+    last_due_diligence: "2025-06-30"
+    annual_spend_eur_k: 2350
+    note: "Delegation of central administration is non-ICT outsourcing (CSSF 22/806 Part I); the ICT services it embeds fall under DORA."
+  - id: "TP-03"
+    subcontractors_documented: true
+    due_diligence_before_contract: true
+    name: "Meridian PMS Ltd (FICTIONAL)"
+    real_entity: false
+    services: ["Portfolio & order management SaaS"]
+    ict_service_type: "Software as a service"
+    supports_cif: true
+    cif: ["CIF-01"]
+    designated_ctpp: false
+    data_location: "EU (Ireland, Netherlands)"
+    substitutability: "Complex"
+    art30_contract_status: "Compliant"
+    exit_plan: "Documented and tested (2026-05)"
+    last_due_diligence: "2026-04-15"
+    annual_spend_eur_k: 780
+  - id: "TP-04"
+    subcontractors_documented: true
+    due_diligence_before_contract: true
+    name: "Quantis Risk Analytics GmbH (FICTIONAL)"
+    real_entity: false
+    services: ["Risk analytics SaaS"]
+    ict_service_type: "Software as a service"
+    supports_cif: true
+    cif: ["CIF-02"]
+    designated_ctpp: false
+    data_location: "Germany"
+    substitutability: "Medium"
+    art30_contract_status: "Compliant"
+    exit_plan: "Documented and tested (2025-11)"
+    last_due_diligence: "2026-01-20"
+    annual_spend_eur_k: 240
+  - id: "TP-05"
+    subcontractors_documented: false
+    due_diligence_before_contract: false
+    name: "DocuSense AI B.V. (FICTIONAL)"
+    real_entity: false
+    services: ["AI document extraction API (KYC documents)"]
+    ict_service_type: "AI-as-a-service"
+    supports_cif: true
+    cif: ["CIF-04"]
+    designated_ctpp: false
+    data_location: "EU primary; US sub-processor for model inference (fail-over)"
+    substitutability: "Medium"
+    art30_contract_status: "Remediation in progress"
+    exit_plan: "Not documented"
+    last_due_diligence: "2026-07-02"     # performed after pilot go-live (2026-05)
+    annual_spend_eur_k: 95
+  - id: "TP-06"
+    subcontractors_documented: true
+    due_diligence_before_contract: true
+    name: "Northline Market Data Ltd (FICTIONAL)"
+    real_entity: false
+    services: ["Market data terminals and feeds"]
+    ict_service_type: "Data services"
+    supports_cif: true
+    cif: ["CIF-01", "CIF-02", "CIF-03"]
+    designated_ctpp: false
+    data_location: "EU / UK"
+    substitutability: "Medium"
+    art30_contract_status: "Compliant"
+    exit_plan: "Documented, not tested"
+    last_due_diligence: "2025-12-05"
+    annual_spend_eur_k: 410
+  - id: "TP-07"
+    subcontractors_documented: true
+    due_diligence_before_contract: true
+    name: "Banque du Plateau S.A. (FICTIONAL) — depositary bank"
+    real_entity: false
+    services: ["E-banking portal", "Host-to-host payment connectivity"]
+    ict_service_type: "ICT services provided by a regulated financial entity"
+    supports_cif: true
+    cif: ["CIF-06"]
+    designated_ctpp: false
+    data_location: "Luxembourg"
+    substitutability: "Complex"
+    art30_contract_status: "Compliant"
+    exit_plan: "Not required (regulated entity) — documented rationale"
+    last_due_diligence: "2026-03-01"
+    annual_spend_eur_k: 60
+  - id: "TP-08"
+    subcontractors_documented: true
+    due_diligence_before_contract: true
+    name: "VaultLine Backup S.à r.l. (FICTIONAL)"
+    real_entity: false
+    services: ["Immutable cloud backup"]
+    ict_service_type: "Data storage / backup"
+    supports_cif: true
+    cif: ["CIF-04", "CIF-05"]
+    designated_ctpp: false
+    data_location: "EU (Luxembourg, Germany)"
+    substitutability: "Medium"
+    art30_contract_status: "Compliant"
+    exit_plan: "Documented, not tested"
+    last_due_diligence: "2026-02-28"
+    annual_spend_eur_k: 75
+  - id: "TP-09"
+    subcontractors_documented: true
+    due_diligence_before_contract: true
+    name: "NordWatch MDR S.A. (FICTIONAL)"
+    real_entity: false
+    services: ["SIEM hosting", "24x7 managed detection & response"]
+    ict_service_type: "Managed security services"
+    supports_cif: false
+    cif: []
+    designated_ctpp: false
+    data_location: "EU (Belgium)"
+    substitutability: "Easy"
+    art30_contract_status: "Compliant"
+    exit_plan: "Documented, not tested"
+    last_due_diligence: "2026-01-12"
+    annual_spend_eur_k: 180
+  - id: "TP-10"
+    subcontractors_documented: true
+    due_diligence_before_contract: true
+    name: "Kirchberg Colocation S.A. (FICTIONAL)"
+    real_entity: false
+    services: ["Data-centre colocation (legacy rack)"]
+    ict_service_type: "Data-centre services"
+    supports_cif: true
+    cif: ["CIF-03"]
+    designated_ctpp: false
+    data_location: "Luxembourg"
+    substitutability: "Easy"
+    art30_contract_status: "Non-compliant (legacy contract 2017)"
+    exit_plan: "Decommissioning planned Q2 2027"
+    last_due_diligence: "2023-09-14"
+    annual_spend_eur_k: 22
+  - id: "TP-11"
+    subcontractors_documented: true
+    due_diligence_before_contract: true
+    name: "PeopleCloud HR SE (FICTIONAL)"
+    real_entity: false
+    services: ["HR information system SaaS"]
+    ict_service_type: "Software as a service"
+    supports_cif: false
+    cif: []
+    designated_ctpp: false
+    data_location: "EU (France)"
+    substitutability: "Easy"
+    art30_contract_status: "Compliant"
+    exit_plan: "Documented, not tested"
+    last_due_diligence: "2025-10-03"
+    annual_spend_eur_k: 38

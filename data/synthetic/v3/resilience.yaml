@@ -1,0 +1,35 @@
+# SYNTHETIC RESILIENCE TESTING, DR AND CONTRACT REVIEW DATA - FICTIONAL ENTITY (ACFM)
+synthetic: true
+testing_register:   # DORA Art. 24-25 testing programme (synthetic results)
+  - {id: TST-01, type: "Vulnerability scan (external)", scope: [AST-17, AST-08], date: "2026-11-28", result: "Passed with findings", findings: 4, critical_findings: 0}
+  - {id: TST-02, type: "Penetration test (application)", scope: [AST-04], date: "2026-03-14", result: "Passed with findings", findings: 6, critical_findings: 1}
+  - {id: TST-03, type: "DR failover test", scope: [AST-09], date: "2026-09-21", result: "Passed", findings: 0, critical_findings: 0}
+  - {id: TST-04, type: "Backup restore test", scope: [AST-12], date: "2026-06-10", result: "Failed", findings: 2, critical_findings: 1}
+  - {id: TST-05, type: "Scenario-based test (ransomware tabletop)", scope: [AST-06, AST-07, AST-14], date: "2025-10-02", result: "Passed with findings", findings: 5, critical_findings: 0}
+  - {id: TST-06, type: "End-to-end test (NAV process with delegate)", scope: [AST-03], date: "2025-08-30", result: "Passed", findings: 1, critical_findings: 0}
+  - {id: TST-07, type: "Network security assessment", scope: [AST-15], date: "2024-11-05", result: "Passed with findings", findings: 9, critical_findings: 2}
+dr_results:         # achieved recovery vs CIF objectives (latest exercise)
+  - {cif: CIF-01, exercise: "Vendor DR test (TP-03)", date: "2026-05-18", achieved_rto_hours: 3.0, achieved_rpo_hours: 0.25}
+  - {cif: CIF-02, exercise: "Vendor DR test (TP-04)", date: "2025-11-12", achieved_rto_hours: 6.0, achieved_rpo_hours: 2.0}
+  - {cif: CIF-03, exercise: "Delegate BCP test (TP-02)", date: "2025-08-30", achieved_rto_hours: 12.0, achieved_rpo_hours: 4.0}
+  - {cif: CIF-04, exercise: "Backup restore test TST-04", date: "2026-06-10", achieved_rto_hours: 31.0, achieved_rpo_hours: 6.0}
+  - {cif: CIF-05, exercise: "DR failover test TST-03", date: "2026-09-21", achieved_rto_hours: 20.0, achieved_rpo_hours: 12.0}
+  - {cif: CIF-06, exercise: null, date: null, achieved_rto_hours: null, achieved_rpo_hours: null}
+contract_reviews:   # DORA Art. 30 clause checklist per CIF provider (synthetic legal review)
+  # 1 = present, 0 = missing, null = not reviewed
+  clauses:
+    "30(2)(a) service description & subcontracting": [TP-01, TP-02, TP-03, TP-04, TP-05, TP-06, TP-07, TP-08]
+    "30(2)(b) locations of services and data": [TP-01, TP-02, TP-03, TP-04, TP-06, TP-07, TP-08]
+    "30(2)(d) access, recovery and return of data": [TP-01, TP-03, TP-04, TP-06, TP-07, TP-08]
+    "30(2)(f) incident assistance": [TP-01, TP-03, TP-04, TP-06, TP-07, TP-08]
+    "30(2)(h) termination rights": [TP-01, TP-02, TP-03, TP-04, TP-05, TP-06, TP-07, TP-08]
+    "30(3)(a) full service levels with targets": [TP-01, TP-03, TP-04, TP-07, TP-08]
+    "30(3)(c) BCP testing by provider": [TP-01, TP-03, TP-04, TP-07]
+    "30(3)(d) TLPT participation": [TP-01, TP-03, TP-07]
+    "30(3)(e) unrestricted access, inspection and audit": [TP-01, TP-03, TP-04, TP-06, TP-07, TP-08]
+    "30(3)(f) exit strategy and transition period": [TP-01, TP-03, TP-04, TP-08]
+exit_strategies:
+  - {third_party: TP-01, alternative: "Partial: secondary IdP evaluated; no full alternative for productivity suite", transition_months: 18, last_review: "2026-02-10"}
+  - {third_party: TP-02, alternative: "Two Luxembourg fund administrators shortlisted", transition_months: 12, last_review: "2025-06-30"}
+  - {third_party: TP-03, alternative: "Alternative PMS vendor contracted for standby read-only mode", transition_months: 9, last_review: "2026-05-01"}
+  - {third_party: TP-05, alternative: "RFP-2027-01 under way (see RFP evaluation)", transition_months: 6, last_review: null}

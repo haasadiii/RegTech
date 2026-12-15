@@ -1,0 +1,737 @@
+# SYNTHETIC DATA — FICTIONAL ENTITY (see company_profile.yaml)
+# Control library with FY2026 design / operating-effectiveness results.
+# Test results are invented to illustrate the methodology.
+#
+# type:       preventive | detective | corrective | directive
+# automation: Manual | Automated | IT-dependent manual
+# frequency:  Continuous | Monthly | Quarterly | Semi-annual | Annual | Event-driven | Per audit plan
+# key_control: designated by the (fictional) entity's control framework as a key
+#              control whose failure alone defeats the related obligation (V2 gate).
+synthetic: true
+controls:
+  # ---------------------------------------------------------------- Governance
+  - id: CTL-GOV-01
+    key_control: true
+    name: "ICT risk management framework approved and reviewed by the Board"
+    description: "The ICT RMF (policy, appetite, roles, three lines) is reviewed at least annually and after major ICT incidents, then approved by the Board."
+    domain: Governance
+    type: directive
+    automation: Manual
+    frequency: Annual
+    owner: "CRO (Conducting Officer — Risk)"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-04-22"
+    test_procedure: "Inspect Board minutes and approved RMF version; check review triggers after incidents."
+    test_result_note: "RMF v3.2 approved 2026-03-18; review log complete."
+  - id: CTL-GOV-02
+    key_control: false
+    name: "Management body ICT & cyber-risk training"
+    description: "Board members and conducting officers attend annual training on ICT risk, DORA and cyber threats."
+    domain: Governance
+    type: directive
+    automation: Manual
+    frequency: Annual
+    owner: "Company Secretary"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-06-30"
+    test_procedure: "Reconcile attendance records to Board composition."
+    test_result_note: "1 of 7 directors missed the 2026 session; catch-up planned."
+  - id: CTL-GOV-03
+    key_control: false
+    name: "Digital operational resilience strategy with KRIs"
+    description: "Strategy defines resilience objectives, ICT risk tolerance and KRIs reported quarterly to the Board."
+    domain: Governance
+    type: directive
+    automation: Manual
+    frequency: Annual
+    owner: "CRO (Conducting Officer — Risk)"
+    implementation_status: Implemented
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Not tested"
+    last_test_date: null
+    test_procedure: "Inspect strategy; trace KRIs to Board reporting packs."
+    test_result_note: "KRI thresholds not yet defined for third-party and AI risks."
+  - id: CTL-GOV-04
+    key_control: false
+    name: "Independent internal audit of the ICT risk management framework"
+    description: "Internal Audit covers ICT RMF, BCP and response/recovery plans in its risk-based plan approved by the Audit Committee."
+    domain: Governance
+    type: detective
+    automation: Manual
+    frequency: "Per audit plan"
+    owner: "Head of Internal Audit"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-09-15"
+    test_procedure: "Inspect approved audit plan and 2025-2026 ICT audit reports; check follow-up of findings."
+    test_result_note: "ICT RMF audit 2025 issued; 4 of 5 findings closed."
+  - id: CTL-GOV-05
+    key_control: false
+    name: "Regulatory change monitoring (ICT, data, AI)"
+    description: "Compliance tracks EU/CSSF/CNPD changes, assesses impact and assigns actions."
+    domain: Governance
+    type: directive
+    automation: "IT-dependent manual"
+    frequency: Quarterly
+    owner: "Head of Compliance"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-10-05"
+    test_procedure: "Sample 5 regulatory changes; verify impact assessment and actions."
+    test_result_note: "AI Omnibus (2026/1744) and CSSF 26/915 assessed within 30 days."
+
+  # ------------------------------------------------- Asset & risk identification
+  - id: CTL-AST-01
+    key_control: false
+    name: "ICT and information asset inventory mapped to critical functions"
+    description: "CMDB holds all ICT assets, owners, CIF mapping and dependencies, reconciled to cloud and endpoint tooling."
+    domain: "Asset management"
+    type: preventive
+    automation: "IT-dependent manual"
+    frequency: Quarterly
+    owner: "Head of IT"
+    implementation_status: "Partially implemented"
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-08-20"
+    test_procedure: "Reconcile CMDB to Azure resource graph and EDR console."
+    test_result_note: "27 Azure resources not in CMDB; auto-sync not yet built."
+  - id: CTL-AST-02
+    key_control: false
+    name: "Data inventory and classification (incl. personal data)"
+    description: "Data sets classified (Public/Internal/Confidential/Strictly confidential) with sensitivity labels in Microsoft 365."
+    domain: "Asset management"
+    type: preventive
+    automation: "IT-dependent manual"
+    frequency: "Semi-annual"
+    owner: "CISO"
+    implementation_status: "Partially implemented"
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Not tested"
+    last_test_date: null
+    test_procedure: "Sample SharePoint sites for labels; compare to data inventory."
+    test_result_note: "Auto-labelling only in pilot."
+  - id: CTL-RSK-01
+    key_control: false
+    name: "ICT risk assessment (annual, on major change, legacy systems)"
+    description: "ICT risk scenarios assessed annually, on major change and for all legacy systems, with results in the risk register."
+    domain: "Risk management"
+    type: preventive
+    automation: Manual
+    frequency: Annual
+    owner: "ICT Risk Manager (2nd line)"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-07-10"
+    test_procedure: "Inspect register; sample 3 major changes for pre-change risk assessment."
+    test_result_note: "Legacy file server assessment overdue by 4 months."
+
+  # ------------------------------------------------- Identity & access management
+  - id: CTL-IAM-01
+    key_control: false
+    name: "Joiner-mover-leaver process"
+    description: "HR-triggered provisioning and de-provisioning; leavers disabled within 24h."
+    domain: "Identity & access"
+    type: preventive
+    automation: "IT-dependent manual"
+    frequency: Continuous
+    owner: "Head of IT"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-11-12"
+    test_procedure: "Sample 25 leavers; compare HR leave date to Entra ID disable timestamp."
+    test_result_note: "3 of 25 leavers disabled after 24h (max 4 days)."
+  - id: CTL-IAM-02
+    key_control: true
+    name: "Multi-factor authentication and conditional access"
+    description: "Phishing-resistant MFA for administrators; MFA for all users and external access via Entra ID conditional access."
+    domain: "Identity & access"
+    type: preventive
+    automation: Automated
+    frequency: Continuous
+    owner: "CISO"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-11-12"
+    test_procedure: "Inspect conditional-access policies and sign-in logs for MFA gaps."
+    test_result_note: "No legacy-auth sign-ins; 100% MFA registration."
+  - id: CTL-IAM-03
+    key_control: true
+    name: "Privileged access management (just-in-time admin)"
+    description: "Admin roles granted just-in-time via privileged identity management with approval and session logging."
+    domain: "Identity & access"
+    type: preventive
+    automation: Automated
+    frequency: Continuous
+    owner: "CISO"
+    implementation_status: "Partially implemented"
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: Ineffective
+    last_test_date: "2026-11-12"
+    test_procedure: "List permanent privileged role assignments in Entra ID and Azure."
+    test_result_note: "2 standing Global Administrator accounts and 5 permanent Azure Owner assignments found."
+  - id: CTL-IAM-04
+    key_control: false
+    name: "Quarterly user access reviews of critical applications"
+    description: "Business owners recertify access to PMS, risk platform, onboarding platform and data warehouse."
+    domain: "Identity & access"
+    type: detective
+    automation: "IT-dependent manual"
+    frequency: Quarterly
+    owner: "Application business owners"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-10-30"
+    test_procedure: "Inspect Q2 and Q3 review evidence; verify removals executed."
+    test_result_note: "Q3 review of onboarding platform completed 3 weeks late."
+
+  # ------------------------------------------------- Protection
+  - id: CTL-SEC-01
+    key_control: false
+    name: "Information security policy and standards"
+    description: "Board-approved information security policy and topic standards, reviewed annually."
+    domain: "Information security"
+    type: directive
+    automation: Manual
+    frequency: Annual
+    owner: "CISO"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-04-22"
+    test_procedure: "Inspect approval and review history."
+    test_result_note: "Policy v5.0 approved 2026-03-18."
+  - id: CTL-SEC-02
+    key_control: true
+    name: "Encryption of data at rest and in transit; key management"
+    description: "TLS 1.2+ in transit; platform encryption at rest; customer-managed keys in Key Vault for investor data stores."
+    domain: "Information security"
+    type: preventive
+    automation: Automated
+    frequency: Continuous
+    owner: "Head of IT"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-09-02"
+    test_procedure: "Inspect policy-as-code compliance and Key Vault rotation logs."
+    test_result_note: "All in-scope stores compliant; keys rotated per policy."
+  - id: CTL-SEC-03
+    key_control: true
+    name: "Vulnerability and patch management"
+    description: "Weekly authenticated scans; critical internet-facing vulnerabilities patched within 14 days (internal SLA)."
+    domain: "Information security"
+    type: preventive
+    automation: "IT-dependent manual"
+    frequency: Continuous
+    owner: "Head of IT"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-10-18"
+    test_procedure: "Recompute SLA compliance for critical findings over 6 months."
+    test_result_note: "92% within SLA (target 95%); legacy server cannot be patched (end of support)."
+  - id: CTL-SEC-04
+    key_control: false
+    name: "Secure configuration baselines (cloud and Microsoft 365)"
+    description: "CIS-aligned baselines enforced through policy-as-code and Secure Score targets."
+    domain: "Information security"
+    type: preventive
+    automation: Automated
+    frequency: Continuous
+    owner: "CISO"
+    implementation_status: "Partially implemented"
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Not tested"
+    last_test_date: null
+    test_procedure: "Compare tenant and subscription settings to baseline."
+    test_result_note: "Baseline defined for Azure only; Microsoft 365 baseline in draft."
+  - id: CTL-SEC-05
+    key_control: false
+    name: "ICT change management"
+    description: "Risk-assessed changes, segregation of duties between development and production, CAB approval for CIF systems."
+    domain: "Information security"
+    type: preventive
+    automation: "IT-dependent manual"
+    frequency: Continuous
+    owner: "Head of IT"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-09-25"
+    test_procedure: "Sample 25 production changes for approval, testing and rollback plan."
+    test_result_note: "No exceptions."
+  - id: CTL-SEC-06
+    key_control: false
+    name: "Email security, anti-phishing and data-loss prevention"
+    description: "Anti-phishing, attachment sandboxing, external-sender tagging and DLP rules for investor data."
+    domain: "Information security"
+    type: preventive
+    automation: Automated
+    frequency: Continuous
+    owner: "CISO"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-08-14"
+    test_procedure: "Review DLP incidents and policy coverage."
+    test_result_note: "DLP not yet applied to Teams chats."
+  - id: CTL-SEC-07
+    key_control: false
+    name: "Endpoint detection & response and device compliance"
+    description: "EDR on all endpoints and servers; non-compliant devices blocked by conditional access."
+    domain: "Information security"
+    type: preventive
+    automation: Automated
+    frequency: Continuous
+    owner: "Head of IT"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-08-14"
+    test_procedure: "Reconcile device inventory to EDR console."
+    test_result_note: "99.4% coverage; gaps remediated within 48h."
+  - id: CTL-CLD-01
+    key_control: false
+    name: "Cloud security posture management and landing-zone guardrails"
+    description: "Policy guardrails deny public endpoints and unencrypted storage; CSPM alerts triaged daily."
+    domain: "Cloud security"
+    type: preventive
+    automation: Automated
+    frequency: Continuous
+    owner: "Cloud Platform Lead"
+    implementation_status: "Partially implemented"
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-10-02"
+    test_procedure: "Inspect policy assignments; query CSPM for public storage and open management ports."
+    test_result_note: "3 storage accounts with public network access in a non-production subscription outside guardrail scope."
+  - id: CTL-CLD-02
+    key_control: false
+    name: "Multi-region resilience for critical cloud workloads"
+    description: "Critical in-house cloud workloads deployed with paired-region failover and tested runbooks."
+    domain: "Cloud security"
+    type: corrective
+    automation: Automated
+    frequency: Annual
+    owner: "Cloud Platform Lead"
+    implementation_status: "Partially implemented"
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Not tested"
+    last_test_date: null
+    test_procedure: "Inspect architecture; witness failover test."
+    test_result_note: "Only the data warehouse has paired-region DR; onboarding platform single-region."
+
+  # ------------------------------------------------- Detection
+  - id: CTL-DET-01
+    key_control: true
+    name: "24x7 security monitoring (SIEM + MDR)"
+    description: "Logs from identity, cloud, endpoints and M365 sent to SIEM; MSSP triages 24x7 using documented use cases."
+    domain: Detection
+    type: detective
+    automation: Automated
+    frequency: Continuous
+    owner: "CISO"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-09-30"
+    test_procedure: "Inspect use-case coverage; review MSSP SLA reports; run 3 detection tests."
+    test_result_note: "All test detections alerted within 15 minutes."
+  - id: CTL-DET-02
+    key_control: false
+    name: "Security logging, retention and integrity"
+    description: "Security logs retained 12 months (hot 90 days) with integrity protection."
+    domain: Detection
+    type: detective
+    automation: Automated
+    frequency: Continuous
+    owner: "CISO"
+    implementation_status: Implemented
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-09-30"
+    test_procedure: "Check log sources against asset inventory."
+    test_result_note: "Legacy file server logs not forwarded to SIEM."
+
+  # ------------------------------------------------- Incident management
+  - id: CTL-INC-01
+    key_control: true
+    name: "ICT incident management and classification"
+    description: "Incidents logged, triaged and classified using DORA criteria (RTS (EU) 2024/1772); major incidents escalated to conducting officers."
+    domain: "Incident management"
+    type: corrective
+    automation: "IT-dependent manual"
+    frequency: "Event-driven"
+    owner: "CISO"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-06-18"
+    test_procedure: "Sample 10 incidents for classification; tabletop exercise of a major incident."
+    test_result_note: "Classification consistent; tabletop met timings."
+  - id: CTL-INC-02
+    key_control: true
+    name: "Regulatory incident reporting (CSSF / CNPD)"
+    description: "Major ICT incidents reported to the CSSF per RTS (EU) 2025/301 time limits and Circular CSSF 25/893; personal-data breaches assessed for CNPD notification within 72h."
+    domain: "Incident management"
+    type: corrective
+    automation: Manual
+    frequency: "Event-driven"
+    owner: "CRO (Conducting Officer — Risk)"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Not tested"
+    last_test_date: null
+    test_procedure: "Re-perform for any major incident; otherwise simulate submission in a tabletop."
+    test_result_note: "No major ICT incident in period; reporting simulation not yet performed."
+  - id: CTL-INC-03
+    key_control: false
+    name: "Post-incident review and lessons learned"
+    description: "Root-cause analysis and lessons learned for major and significant incidents, tracked to closure."
+    domain: "Incident management"
+    type: corrective
+    automation: Manual
+    frequency: "Event-driven"
+    owner: "CISO"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-06-18"
+    test_procedure: "Inspect PIRs for significant incidents."
+    test_result_note: "2 PIRs completed; actions tracked."
+  - id: CTL-PRV-05
+    key_control: true
+    name: "Personal-data breach management"
+    description: "Breach register, risk assessment and decision on CNPD notification within 72 hours and data-subject communication."
+    domain: Privacy
+    type: corrective
+    automation: Manual
+    frequency: "Event-driven"
+    owner: "Data Protection Officer"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-05-27"
+    test_procedure: "Inspect breach register; check timeliness of notified breach."
+    test_result_note: "1 breach notified to CNPD 60h after awareness."
+
+  # ------------------------------------------------- Business continuity
+  - id: CTL-BCM-01
+    key_control: true
+    name: "Business impact analysis and ICT business continuity plans"
+    description: "BIA sets RTO/RPO per critical function; ICT BC policy and response & recovery plans approved."
+    domain: "Business continuity"
+    type: corrective
+    automation: Manual
+    frequency: Annual
+    owner: "BCM Manager"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-05-15"
+    test_procedure: "Inspect BIA and plan approval; check RTO/RPO alignment with architecture."
+    test_result_note: "BIA 2026 approved; RTO/RPO defined for 6 CIFs."
+  - id: CTL-BCM-02
+    key_control: false
+    name: "Annual BCP / DR testing including severe scenarios"
+    description: "Yearly tests of BC and response & recovery plans incl. cyber scenario and switchover, with third parties."
+    domain: "Business continuity"
+    type: corrective
+    automation: Manual
+    frequency: Annual
+    owner: "BCM Manager"
+    implementation_status: Implemented
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-06-05"
+    test_procedure: "Inspect test plans and reports; verify RTO achieved."
+    test_result_note: "PMS vendor not included in the 2026 DR test; onboarding platform restore took 31h vs 24h RTO."
+  - id: CTL-BCM-03
+    key_control: true
+    name: "Immutable, segregated backups with restore testing"
+    description: "Daily immutable backups logically segregated from production; quarterly restore tests."
+    domain: "Business continuity"
+    type: corrective
+    automation: Automated
+    frequency: Quarterly
+    owner: "Head of IT"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-10-08"
+    test_procedure: "Inspect backup policy; witness a restore of a CIF data set."
+    test_result_note: "Q3 restore of onboarding database exceeded RPO by 2h."
+  - id: CTL-BCM-04
+    key_control: false
+    name: "Crisis management and crisis communication plan"
+    description: "Crisis team, internal/external communication templates incl. clients, distributors and the CSSF."
+    domain: "Business continuity"
+    type: corrective
+    automation: Manual
+    frequency: Annual
+    owner: "CEO / Conducting Officer"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Not tested"
+    last_test_date: null
+    test_procedure: "Include in annual crisis exercise."
+    test_result_note: "Crisis communication not exercised in 2026."
+
+  # ------------------------------------------------- Third-party ICT risk
+  - id: CTL-TPR-01
+    key_control: true
+    name: "DORA register of information"
+    description: "Register of all ICT contractual arrangements maintained per ITS (EU) 2024/2956 and submitted to the CSSF."
+    domain: "Third-party ICT"
+    type: directive
+    automation: "IT-dependent manual"
+    frequency: Annual
+    owner: "Vendor & Outsourcing Manager"
+    implementation_status: Implemented
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-05-20"
+    test_procedure: "Reconcile register to accounts-payable vendor list and contracts."
+    test_result_note: "Subcontracting chain incomplete for TP-02 and TP-05."
+  - id: CTL-TPR-02
+    key_control: false
+    name: "Pre-contract due diligence and risk assessment of ICT providers"
+    description: "Risk assessment, security due diligence and CIF classification before contracting."
+    domain: "Third-party ICT"
+    type: preventive
+    automation: Manual
+    frequency: "Event-driven"
+    owner: "Vendor & Outsourcing Manager"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-08-01"
+    test_procedure: "Sample new contracts for completed due diligence before signature."
+    test_result_note: "AI vendor TP-05 due diligence completed after pilot go-live."
+  - id: CTL-TPR-03
+    key_control: true
+    name: "DORA Article 30 contractual provisions"
+    description: "ICT contracts contain Art. 30(2) clauses; contracts supporting CIFs also contain Art. 30(3) clauses."
+    domain: "Third-party ICT"
+    type: preventive
+    automation: Manual
+    frequency: Annual
+    owner: "Head of Legal"
+    implementation_status: "Partially implemented"
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-08-01"
+    test_procedure: "Check CIF contracts against an Art. 30 clause checklist."
+    test_result_note: "3 of 9 CIF-supporting contracts still under renegotiation (TP-02, TP-05, TP-10)."
+  - id: CTL-TPR-04
+    key_control: false
+    name: "Ongoing monitoring and exit strategies for ICT providers supporting CIFs"
+    description: "Quarterly service reviews, SLA/KPI monitoring, documented and tested exit plans."
+    domain: "Third-party ICT"
+    type: detective
+    automation: Manual
+    frequency: Quarterly
+    owner: "Vendor & Outsourcing Manager"
+    implementation_status: "Partially implemented"
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Not tested"
+    last_test_date: null
+    test_procedure: "Inspect service reviews and exit plans; check exit-plan tests."
+    test_result_note: "Exit plans tested for 2 of 9 CIF providers; none for TP-05."
+  - id: CTL-TPR-05
+    key_control: true
+    name: "ICT concentration risk assessment"
+    description: "Assessment of concentration and substitutability before contracting and annually (DORA Art. 29)."
+    domain: "Third-party ICT"
+    type: preventive
+    automation: Manual
+    frequency: Annual
+    owner: "CRO (Conducting Officer — Risk)"
+    implementation_status: Planned
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Not tested"
+    last_test_date: null
+    test_procedure: "Inspect concentration assessment for the main cloud provider."
+    test_result_note: "Methodology drafted; first assessment due Q1 2027."
+
+  # ------------------------------------------------- Testing & awareness
+  - id: CTL-TST-01
+    key_control: false
+    name: "Digital operational resilience testing programme"
+    description: "Risk-based annual programme: vulnerability assessments, network scans, penetration tests of CIF systems, scenario tests."
+    domain: "Resilience testing"
+    type: detective
+    automation: "IT-dependent manual"
+    frequency: Annual
+    owner: "CISO"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-09-10"
+    test_procedure: "Inspect programme, reports and remediation tracking."
+    test_result_note: "External penetration test 2026-06; 0 critical, 2 high findings closed."
+  - id: CTL-AWR-01
+    key_control: false
+    name: "Security awareness training and phishing simulation"
+    description: "Mandatory annual ICT security and resilience training for all staff and senior management; quarterly phishing simulations."
+    domain: "Awareness"
+    type: preventive
+    automation: "IT-dependent manual"
+    frequency: Quarterly
+    owner: "CISO"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-10-31"
+    test_procedure: "Check completion rates and simulation click rates."
+    test_result_note: "Completion 96%; Q3 click rate 6.1% (target <5%)."
+
+  # ------------------------------------------------- Privacy
+  - id: CTL-PRV-01
+    key_control: false
+    name: "Records of processing activities"
+    description: "Article 30 GDPR records maintained for all processing, reviewed semi-annually."
+    domain: Privacy
+    type: directive
+    automation: "IT-dependent manual"
+    frequency: "Semi-annual"
+    owner: "Data Protection Officer"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: Effective
+    last_test_date: "2026-07-01"
+    test_procedure: "Compare ROPA to application inventory."
+    test_result_note: "AI document processing added 2026-05."
+  - id: CTL-PRV-02
+    key_control: false
+    name: "Data protection impact assessments"
+    description: "DPIA screening for new processing; full DPIA for high-risk processing before go-live."
+    domain: Privacy
+    type: preventive
+    automation: Manual
+    frequency: "Event-driven"
+    owner: "Data Protection Officer"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-07-01"
+    test_procedure: "Sample new projects for DPIA screening and timing."
+    test_result_note: "AI KYC extraction DPIA finalised 6 weeks after pilot start."
+  - id: CTL-PRV-03
+    key_control: false
+    name: "Processor agreements and international-transfer safeguards"
+    description: "Art. 28 GDPR terms with processors; SCCs and transfer impact assessments for non-EEA transfers."
+    domain: Privacy
+    type: preventive
+    automation: Manual
+    frequency: Annual
+    owner: "Data Protection Officer"
+    implementation_status: Implemented
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-07-01"
+    test_procedure: "Inspect DPAs and SCC/TIA files for processors with non-EEA access."
+    test_result_note: "TIA missing for TP-05 US sub-processor."
+  - id: CTL-PRV-04
+    key_control: false
+    name: "Privacy by design in projects and changes"
+    description: "Privacy requirements checklist embedded in project gating and change management."
+    domain: Privacy
+    type: preventive
+    automation: Manual
+    frequency: "Event-driven"
+    owner: "Data Protection Officer"
+    implementation_status: "Partially implemented"
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Not tested"
+    last_test_date: null
+    test_procedure: "Sample projects for completed checklist."
+    test_result_note: "Checklist not yet in the agile delivery workflow."
+
+  # ------------------------------------------------- AI governance
+  - id: CTL-AI-01
+    key_control: false
+    name: "AI system inventory and AI Act risk classification"
+    description: "All AI systems inventoried with role (provider/deployer), AI Act risk class, Art. 5 screening and owner."
+    domain: "AI governance"
+    type: directive
+    automation: Manual
+    frequency: "Semi-annual"
+    owner: "Head of Data & AI"
+    implementation_status: "Partially implemented"
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Not tested"
+    last_test_date: null
+    test_procedure: "Reconcile AI inventory to SaaS discovery logs and procurement."
+    test_result_note: "Embedded AI features in SaaS tools not yet inventoried."
+  - id: CTL-AI-02
+    key_control: false
+    name: "AI literacy programme"
+    description: "Role-based AI literacy training for staff operating or relying on AI systems; Board briefing."
+    domain: "AI governance"
+    type: directive
+    automation: "IT-dependent manual"
+    frequency: Annual
+    owner: "Head of Data & AI"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-10-31"
+    test_procedure: "Check completion for target population."
+    test_result_note: "Completion 81% of target population."
+  - id: CTL-AI-03
+    key_control: true
+    name: "Human review and quality assurance of AI document extraction"
+    description: "Analysts confirm AI-extracted KYC fields; monthly QA sample with error-rate threshold of 2%."
+    domain: "AI governance"
+    type: detective
+    automation: "IT-dependent manual"
+    frequency: Monthly
+    owner: "Head of Investor Services"
+    implementation_status: Implemented
+    design_effectiveness: Effective
+    operating_effectiveness: "Effective with exceptions"
+    last_test_date: "2026-11-05"
+    test_procedure: "Re-perform QA on 60 onboarding files."
+    test_result_note: "Error rate 2.4% (threshold 2%); 1 PEP flag missed then caught by AML screening."
+  - id: CTL-AI-04
+    key_control: false
+    name: "AI vendor data-use restrictions and model governance"
+    description: "Contract bans training on ACFM data, sets EU processing and requires notice of model changes."
+    domain: "AI governance"
+    type: preventive
+    automation: Manual
+    frequency: Annual
+    owner: "Head of Data & AI"
+    implementation_status: Implemented
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Not tested"
+    last_test_date: null
+    test_procedure: "Inspect contract; obtain vendor assurance report."
+    test_result_note: "Model-change notification clause missing."
+  - id: CTL-AI-05
+    key_control: false
+    name: "Generative AI acceptable-use policy and blocking of unsanctioned AI tools"
+    description: "Policy on permitted AI tools; web filtering blocks unsanctioned generative AI services."
+    domain: "AI governance"
+    type: preventive
+    automation: Automated
+    frequency: Continuous
+    owner: "CISO"
+    implementation_status: "Partially implemented"
+    design_effectiveness: "Partially effective"
+    operating_effectiveness: "Not tested"
+    last_test_date: null
+    test_procedure: "Review proxy logs for traffic to unsanctioned AI services."
+    test_result_note: "Policy approved; technical blocking in pilot."

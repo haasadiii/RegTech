@@ -1,0 +1,47 @@
+# =============================================================================
+# ISO/IEC 27001:2022 (+ Amd 1:2024)  (PHASE 2: scoped)
+# COPYRIGHT NOTICE: No ISO text is reproduced. Only clause and Annex A control
+# NUMBERS are cited, with short topic labels and summaries written by the
+# author describing the general subject. Consult a licensed copy of the
+# standard for requirement wording.
+# VOLUNTARY standard: the fictional entity is preparing for certification.
+# =============================================================================
+framework: ISO27001
+default_source_url: "https://www.iso.org/standard/27001"
+requirements:
+  - {id: "ISO-6.1.2", ref: "Clause 6.1.2", title: "Topic: information security risk assessment process", themes: [RISK-ASSESS], controls: [CTL-RSK-01], risks: [R-20],
+     summary: "Author's summary: a defined, repeatable process for identifying, analysing and evaluating information security risks.", objective: "Documented, repeatable risk assessment method.", evidence: "Methodology (this tool's config); risk register."}
+  - {id: "ISO-6.1.3", ref: "Clause 6.1.3", title: "Topic: risk treatment and statement of applicability", themes: [RISK-ASSESS, RMF], controls: [CTL-RSK-01, CTL-GOV-01], risks: [R-13],
+     summary: "Author's summary: selecting treatment options and controls, comparing them with the Annex A reference set, and recording the result.", objective: "Treatment plans and SoA maintained.", evidence: "Treatment plans; SoA."}
+  - {id: "ISO-9.2", ref: "Clause 9.2", title: "Topic: internal audit of the ISMS", themes: [AUDIT], controls: [CTL-GOV-04], risks: [R-14],
+     summary: "Author's summary: planned internal audits of the management system at defined intervals.", objective: "ISMS audited per plan.", evidence: "Audit programme and reports."}
+  - {id: "ISO-9.3", ref: "Clause 9.3", title: "Topic: management review", themes: [GOV], controls: [CTL-GOV-01], risks: [R-13],
+     summary: "Author's summary: top management periodically reviews the management system's suitability and effectiveness.", objective: "Annual management review held.", evidence: "Management review minutes."}
+  - {id: "ISO-A.5.9", ref: "Annex A 5.9", title: "Topic: asset inventory", themes: [ASSET], controls: [CTL-AST-01], risks: [R-05],
+     summary: "Author's summary: maintaining an inventory of information and related assets with owners.", objective: "Owned, complete asset inventory.", evidence: "CMDB."}
+  - {id: "ISO-A.5.15-5.18", ref: "Annex A 5.15-5.18", title: "Topic: access control, identity and access rights", themes: [IAM], controls: [CTL-IAM-01, CTL-IAM-04], risks: [R-16],
+     summary: "Author's summary: rules for access, identity lifecycle, authentication information and provisioning/review of access rights.", objective: "Managed access lifecycle.", evidence: "Access policy; JML; reviews."}
+  - {id: "ISO-A.5.19-5.22", ref: "Annex A 5.19-5.22", title: "Topic: supplier relationship security", themes: [TPRM, CONTRACT], controls: [CTL-TPR-02, CTL-TPR-03, CTL-TPR-04], risks: [R-12, R-14],
+     summary: "Author's summary: managing security in supplier relationships, agreements, the ICT supply chain and monitoring of supplier services.", objective: "Supplier security managed across the lifecycle.", evidence: "Due diligence; contracts; service reviews."}
+  - {id: "ISO-A.5.23", ref: "Annex A 5.23", title: "Topic: security of cloud service use", themes: [TPRM, PROTECT], controls: [CTL-CLD-01, CTL-TPR-03], risks: [R-05, R-13],
+     summary: "Author's summary: processes for acquiring, using, managing and exiting cloud services securely.", objective: "Cloud use governed and secured.", evidence: "Cloud policy; CSPM; contracts."}
+  - {id: "ISO-A.5.24-5.28", ref: "Annex A 5.24-5.28", title: "Topic: information security incident management", themes: [INCIDENT, LEARN], controls: [CTL-INC-01, CTL-INC-03], risks: [R-01, R-18],
+     summary: "Author's summary: planning, assessing, responding to, learning from and collecting evidence on security incidents.", objective: "End-to-end incident management.", evidence: "Procedure; incident log; PIRs."}
+  - {id: "ISO-A.5.29-5.30", ref: "Annex A 5.29-5.30", title: "Topic: security during disruption and ICT continuity readiness", themes: [BCM], controls: [CTL-BCM-01, CTL-BCM-02], risks: [R-17],
+     summary: "Author's summary: keeping security during disruption and planning, implementing and testing ICT readiness for business continuity.", objective: "ICT continuity planned and tested.", evidence: "BCP; DR tests."}
+  - {id: "ISO-A.5.34", ref: "Annex A 5.34", title: "Topic: privacy and protection of personal data", themes: [PRIVACY-GOV, TRANSFER], controls: [CTL-PRV-01, CTL-PRV-03], risks: [R-07, R-08],
+     summary: "Author's summary: identifying and meeting requirements for privacy and protection of personal data.", objective: "Privacy obligations met.", evidence: "ROPA; DPAs; TIAs."}
+  - {id: "ISO-A.6.3", ref: "Annex A 6.3", title: "Topic: security awareness, education and training", themes: [AWARENESS], controls: [CTL-AWR-01], risks: [R-01, R-02],
+     summary: "Author's summary: personnel receive appropriate awareness, education and training.", objective: "Trained workforce.", evidence: "Training metrics."}
+  - {id: "ISO-A.8.2", ref: "Annex A 8.2", title: "Topic: privileged access", themes: [IAM], controls: [CTL-IAM-03], risks: [R-15],
+     summary: "Author's summary: restricting and managing the allocation and use of privileged access.", objective: "No standing privileged access.", evidence: "PIM report."}
+  - {id: "ISO-A.8.8", ref: "Annex A 8.8", title: "Topic: technical vulnerability management", themes: [VULN], controls: [CTL-SEC-03], risks: [R-19, R-20],
+     summary: "Author's summary: obtaining information on technical vulnerabilities, evaluating exposure and taking measures.", objective: "Vulnerabilities remediated within SLA.", evidence: "Scan and SLA reports."}
+  - {id: "ISO-A.8.13", ref: "Annex A 8.13", title: "Topic: backup", themes: [BACKUP], controls: [CTL-BCM-03], risks: [R-01, R-17],
+     summary: "Author's summary: maintaining and regularly testing backup copies of information, software and systems.", objective: "Tested backups.", evidence: "Backup policy; restore tests."}
+  - {id: "ISO-A.8.15-8.16", ref: "Annex A 8.15-8.16", title: "Topic: logging and monitoring", themes: [DETECT], controls: [CTL-DET-02, CTL-DET-01], risks: [R-20, R-15],
+     summary: "Author's summary: producing, protecting and analysing logs, and monitoring for anomalous behaviour.", objective: "Comprehensive logging and monitoring.", evidence: "Log coverage; SIEM reports."}
+  - {id: "ISO-A.8.24", ref: "Annex A 8.24", title: "Topic: cryptography", themes: [PROTECT], controls: [CTL-SEC-02], risks: [R-05, R-07],
+     summary: "Author's summary: rules for effective use of cryptography, including key management.", objective: "Approved cryptography and key management.", evidence: "Crypto standard; key rotation logs."}
+  - {id: "ISO-A.8.32", ref: "Annex A 8.32", title: "Topic: change management", themes: [CHANGE], controls: [CTL-SEC-05], risks: [R-03],
+     summary: "Author's summary: changes to information processing facilities and systems follow change-management procedures.", objective: "Controlled change.", evidence: "Change records."}
