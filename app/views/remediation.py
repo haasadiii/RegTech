@@ -203,7 +203,7 @@ with tabs[2]:
     st.error(
         "HYPOTHETICAL — shows the potential effect IF selected actions were completed and the controls tested effective with current "
         "evidence. It does not change any action status, finding or official KPI.",
-        icon="🧪",
+        icon=":material/science:",
     )
     open_actions = [a for a in res.actions if a.status not in CLOSED]
     default = [a.id for a in open_actions if a.priority == "P1"]

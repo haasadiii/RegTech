@@ -6,16 +6,22 @@ p = ui.platform()
 res = p.snapshot().result
 k = res.kpis()
 
-st.title("RegTech DRCI — Digital Risk & Compliance Intelligence")
-st.markdown(
-    "##### Evidence-gated GRC assessment for a fictional Luxembourg fund management company (DORA · GDPR · EU AI Act · CSSF · NIST CSF 2.0 · ISO/IEC 27001)"
+ui.page_header(
+    "Digital Risk & Compliance Intelligence",
+    "Evidence-gated GRC assessment for a fictional Luxembourg fund management company. Every conclusion is traced "
+    "to a requirement, a control test and the evidence behind it.",
 )
-st.warning(
-    "Independent, AI-assisted portfolio project by **Hamid Asadi** (University of Luxembourg). All organisational data, evidence, "
-    "incidents and vendors are **synthetic**. Not affiliated with any consulting firm or authority; not a certified product, "
-    "audit or legal advice.",
-    icon="ℹ️",
+st.html(
+    '<div class="tag-row">'
+    + "".join(f"<span>{t}</span>" for t in ["DORA", "GDPR", "EU AI Act", "CSSF", "NIST CSF 2.0", "ISO/IEC 27001"])
+    + "</div>"
 )
+with st.container(border=True, key="disclaimer"):
+    st.markdown(
+        "Independent, AI-assisted portfolio project by **Hamid Asadi** (University of Luxembourg). All organisational data, "
+        "evidence, incidents and vendors are **synthetic**. Not affiliated with any consulting firm or authority; not a "
+        "certified product, audit or legal advice."
+    )
 
 c1, c2 = st.columns([3, 2])
 with c1:
@@ -49,44 +55,56 @@ steps = [
         "See posture by framework, risks above appetite and drill into any indicator.",
         "Dashboard",
         {},
+        "Open the dashboard",
     ),
     (
         "2 · A control failure",
         "CTL-IAM-03 (privileged access) is a key control that failed: watch the CRITICAL_CONTROL gate override averages.",
         "Controls",
         {"control": "CTL-IAM-03"},
+        "Open CTL-IAM-03",
     ),
     (
         "3 · A risk scenario",
         "Run the ransomware template: inherent vs demonstrated / prudent / asserted vs hypothetical post-remediation.",
         "Risk",
         {"tab": "simulator", "template": "Ransomware"},
+        "Open the simulator",
     ),
     (
         "4 · Remediation with approvals",
         "Follow RA-008: closure is blocked until accepted evidence, an independent retest and an approver exist.",
         "Remediation",
         {"action": "RA-008"},
+        "Open RA-008",
     ),
     (
         "5 · Reports",
         "Download the Excel workbook, the interactive HTML report and PDF summaries generated from the same engine.",
         "Reports",
         {},
+        "Open reports",
     ),
 ]
-cols = st.columns(5)
-for i, (t, d, page, f) in enumerate(steps):
-    with cols[i]:
-        with st.container(border=True, height=230):
+with st.container(key="guide_grid"):
+    for i, (t, d, page, f, cta) in enumerate(steps):
+        with st.container(border=True, key=f"guide_{i}"):
             st.markdown(f"**{t}**")
             st.caption(d)
-            if st.button("Open", key=f"guide{i}"):
+            if st.button(cta, key=f"guide{i}", type="tertiary"):
                 ui.drill(page, f)
 
 st.subheader("Architecture")
-st.graphviz_chart("""
-digraph G { rankdir=LR; node [shape=box, style="rounded", fontname="Helvetica", fontsize=11];
+# Diagram colours follow the active light / dark theme so the chart never shows as a white box in dark mode.
+_ink, _line = ("#d9e3ed", "#6f8aa6") if ui.mode() == "dark" else ("#17212b", "#8193a6")
+_graph_style = (
+    f'bgcolor="transparent"; node [shape=box, style="rounded", color="{_line}", fontcolor="{_ink}", '
+    f'fontname="IBM Plex Sans, Helvetica, sans-serif", fontsize=11, margin="0.18,0.08"]; '
+    f'edge [color="{_line}", arrowsize=0.7];'
+)
+st.graphviz_chart(
+    """
+digraph G { rankdir=LR; GRAPH_STYLE
  data [label="YAML datasets\\n(regulatory, controls,\\nevidence, risks, TPRM,\\nV3 registers)"];
  cfg [label="config/methodology.yaml\\n(all scoring parameters)"];
  engine [label="V2 assessment engine\\n(gates, risk, remediation,\\nTPRM) — unchanged logic", style="rounded,bold"];
@@ -96,7 +114,8 @@ digraph G { rankdir=LR; node [shape=box, style="rounded", fontname="Helvetica", 
  ui [label="Streamlit UI"]; api [label="FastAPI (OpenAPI)"];
  out [label="Outputs: SQLite DB, 11 SQL,\\nExcel (recalc-checked),\\nHTML, PDF, CSV"];
  data -> svc; cfg -> engine; ws -> svc; svc -> engine; engine -> dom; svc -> dom; dom -> ui; dom -> api; engine -> out; }
-""")
+""".replace("GRAPH_STYLE", _graph_style)
+)
 
 st.subheader("Transparent limitations")
 st.markdown(

@@ -5,6 +5,7 @@ maxUploadSize = 25            # hard ceiling (MB); the app enforces REGTECH_MAX_
 enableXsrfProtection = true
 enableCORS = true
 runOnSave = false
+enableStaticServing = true      # serves app/static (self-hosted fonts only)
 
 [browser]
 gatherUsageStats = false
@@ -17,20 +18,101 @@ showErrorDetails = "none"     # never show stack traces to users
 magicEnabled = false
 
 [theme]
-font = "sans-serif"
-baseRadius = "small"
+# IBM Plex Sans is self-hosted from app/static/fonts (SIL Open Font License, see OFL.txt), so the app
+# makes no calls to external font services.
+font = "IBM Plex Sans, sans-serif"
+baseFontSize = 15
+baseRadius = "0.5rem"
+headingFontSizes = ["1.85rem", "1.3rem", "1.1rem", "1rem", "0.95rem", "0.9rem"]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+showSidebarBorder = false
 
-# Restrained financial-services identity. Users switch theme via the app menu (Settings -> Theme).
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-400-normal.woff2"
+weight = 400
+style = "normal"
+unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-ext-400-normal.woff2"
+weight = 400
+style = "normal"
+unicodeRange = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-500-normal.woff2"
+weight = 500
+style = "normal"
+unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-ext-500-normal.woff2"
+weight = 500
+style = "normal"
+unicodeRange = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-600-normal.woff2"
+weight = 600
+style = "normal"
+unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-ext-600-normal.woff2"
+weight = 600
+style = "normal"
+unicodeRange = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-700-normal.woff2"
+weight = 700
+style = "normal"
+unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-ext-700-normal.woff2"
+weight = 700
+style = "normal"
+unicodeRange = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+
+# Restrained financial-services identity: a deep navy navigation rail, white working surface,
+# muted borders. Users switch light / dark via the app menu (Settings -> Theme).
 [theme.light]
 base = "light"
-primaryColor = "#0b4f8a"
+primaryColor = "#0d4f8b"
 backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f2f5f8"
-textColor = "#191919"
+secondaryBackgroundColor = "#f1f4f7"
+textColor = "#17212b"
+borderColor = "#dbe2e9"
+dataframeHeaderBackgroundColor = "#f1f4f7"
+
+[theme.light.sidebar]
+backgroundColor = "#0f2236"
+secondaryBackgroundColor = "#1a3149"
+textColor = "#d9e3ed"
+primaryColor = "#8cc4f5"
+borderColor = "#2a4663"
 
 [theme.dark]
 base = "dark"
-primaryColor = "#5aa7ef"
-backgroundColor = "#111418"
-secondaryBackgroundColor = "#1b2128"
-textColor = "#efefef"
+primaryColor = "#6fb1ee"
+backgroundColor = "#0f1720"
+secondaryBackgroundColor = "#18232f"
+textColor = "#e4ebf2"
+borderColor = "#283646"
+dataframeHeaderBackgroundColor = "#18232f"
+
+[theme.dark.sidebar]
+backgroundColor = "#0a1119"
+secondaryBackgroundColor = "#152131"
+textColor = "#d9e3ed"
+primaryColor = "#8cc4f5"
+borderColor = "#22303f"

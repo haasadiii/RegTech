@@ -55,7 +55,7 @@ docker run --rm -p 8501:8501 regtech-drci-v3:3.0.0
 ```
 
 Then follow the **guided demo** on the Overview page:
-1. **Dashboard** → click *Records →* on any KPI.
+1. **Dashboard** → click *View records* on any KPI.
 2. **Control assessment** → filter *Ineffective* → open CTL-IAM-03's decision trace.
 3. **ICT risk & scenarios** → *Scenario simulator* → Ransomware.
 4. **Audit trail & admin** → role *Administrator* → *Load demo workflow*.

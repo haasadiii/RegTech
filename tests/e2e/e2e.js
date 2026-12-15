@@ -31,7 +31,9 @@ async function settle(pg, extra = 1200) {
 async function open(pg, slug) {
   const t0 = Date.now();
   await pg.goto(`${BASE}/${slug}`, { waitUntil: 'domcontentloaded' });
-  await pg.waitForSelector('[data-testid="stSidebar"]', { timeout: 60000 });
+  // The sidebar starts collapsed on phones, so wait for the page body (always visible) rather than the sidebar.
+  await pg.waitForSelector('[data-testid="stMainBlockContainer"]', { timeout: 60000 });
+  await pg.waitForSelector('[data-testid="stSidebar"]', { state: 'attached', timeout: 60000 });
   await settle(pg);
   timings[slug || 'overview'] = Date.now() - t0;
 }
@@ -94,10 +96,10 @@ async function shot(pg, name, fullPage = true) {
   // ---- W2: dashboard KPI drill-down
   await open(pg, 'dashboard');
   check('W2 dashboard renders without exceptions', (await exceptions(pg)) === 0);
-  const tiles = await pg.getByRole('button', { name: /Records →/ }).count();
+  const tiles = await pg.getByRole('button', { name: /View records/ }).count();
   check('W2 every KPI tile offers a drill-down', tiles >= 15, `${tiles} drill-down buttons`);
   await shot(pg, '02_dashboard.png');
-  await pg.getByRole('button', { name: /Records →/ }).first().click();
+  await pg.getByRole('button', { name: /View records/ }).first().click();
   await settle(pg);
   check('W2 drill-down navigates to the underlying records', !/\/dashboard$/.test(pg.url()), pg.url().replace(BASE, ''));
   await shot(pg, '03_drilldown_regulatory.png', false);
@@ -206,6 +208,9 @@ async function shot(pg, name, fullPage = true) {
   const pm = await mobile.newPage();
   await open(pm, '');
   check('W8 narrow viewport renders', (await exceptions(pm)) === 0);
+  check('W8 sidebar starts collapsed on a phone',
+        (await pm.locator('[data-testid="stSidebar"]').getAttribute('aria-expanded')) !== 'true' &&
+        !(await pm.locator('[data-testid="stSidebar"]').isVisible()));
   await shot(pm, '16_overview_mobile.png', false);
 
   check('No uncaught browser errors', consoleErrors.length === 0, consoleErrors.slice(0, 3).join(' | '));

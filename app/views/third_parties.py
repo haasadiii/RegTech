@@ -42,7 +42,9 @@ with tabs[0]:
     ]
     ui.table(view[cols], "tp_tiers", select=False)
     fig = go.Figure()
-    for i, c in enumerate(["High", "Medium", "Low"]):
+    # Concern is a status, so it uses the status colours (always with the text label in the legend).
+    CONCERN_COLORS = {"High": ui.STATUS["critical"], "Medium": ui.STATUS["warning"], "Low": ui.STATUS["good"]}
+    for c in ["High", "Medium", "Low"]:
         sub = tiers[tiers["Overall concern"] == c]
         fig.add_scatter(
             x=sub["Assurance score"],
@@ -51,7 +53,7 @@ with tabs[0]:
             text=sub["Third party"],
             textposition="top center",
             name=f"Concern: {c}",
-            marker=dict(size=11, color=ui.cat_colors()[i], line=dict(color="#ffffff", width=2)),
+            marker=dict(size=11, color=CONCERN_COLORS[c], line=dict(color="rgba(255,255,255,0.8)", width=1.5)),
             hovertemplate="%{text}<br>Assurance %{x} · Inherent %{y}<extra></extra>",
         )
     fig.update_layout(
