@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 from pydantic import ValidationError
 
+import records
 import ui
 from regtech.v3.schemas import ControlTestInput, ReviewDecision
 from regtech.v3.service import control_decision_trace, control_state
@@ -84,6 +85,7 @@ if sel:
     ca = res.controls[cid]
     cc = ca.control
     st.subheader(f"{cid} — {cc.name}")
+    records.summary("control", cid)
     m = st.columns(5)
     m[0].metric("V3 state", control_state(ca))
     m[1].metric("Key control", "Yes" if ca.key_control else "No")

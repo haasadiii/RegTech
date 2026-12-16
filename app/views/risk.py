@@ -3,6 +3,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from pydantic import ValidationError
 
+import records
 import ui
 from regtech.v3.scenarios import HYPOTHETICAL, TEMPLATES, TREATMENTS, ScenarioInput, heat_positions, simulate
 from regtech.v3.schemas import AppetiteOverride, ReviewDecision, RiskReassessment
@@ -64,6 +65,7 @@ with tabs[0]:
     if sel:
         ra = next(x for x in res.risks if x.risk.id == sel["Risk"])
         st.subheader(f"{ra.risk.id} — {ra.risk.title}")
+        records.summary("risk", ra.risk.id)
         st.markdown(
             f"**Cause:** {ui.esc(ra.risk.cause)}  \n**Event:** {ui.esc(ra.risk.event)}  \n**Consequence:** {ui.esc(ra.risk.consequence)}"
         )

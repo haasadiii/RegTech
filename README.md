@@ -17,7 +17,7 @@
 
 **[▶ Open the static dashboard](https://haasadiii.github.io/RegTech/)** to see the assessment of record instantly, with nothing to install.
 
-![Executive dashboard](docs/screenshots/02_dashboard.png)
+![Today: the executive brief](docs/screenshots/17_today_executive.png)
 
 ## In 90 seconds
 - **The problem.** Compliance dashboards average scores, so an expired evidence item, an untested control or a failed key control disappears into a "mostly green" number.
@@ -54,20 +54,22 @@ docker build -t regtech-drci-v3:3.0.0 .
 docker run --rm -p 8501:8501 regtech-drci-v3:3.0.0
 ```
 
-Then follow the **guided demo** on the Overview page:
-1. **Dashboard** → click *View records* on any KPI.
-2. **Control assessment** → filter *Ineffective* → open CTL-IAM-03's decision trace.
-3. **ICT risk & scenarios** → *Scenario simulator* → Ransomware.
-4. **Audit trail & admin** → role *Administrator* → *Load demo workflow*.
-5. **Remediation** → RA-008 closed through the full workflow.
+Then start on **Today**, which opens as Executive Management:
+1. **Today** → click a priority to open its record: why it fails, the evidence, the calculation and the next action.
+2. Switch *Viewing as* to **Compliance Officer** for the full work queue.
+3. **Dashboard** → click *View records* on any KPI.
+4. **Assurance → Risks & scenarios** → *Scenario simulator* → Ransomware.
+5. **Act → Audit trail** → *Settings* → role *Administrator* → *Load demo workflow*.
+6. **Act → Remediation** → RA-008 closed through the full workflow.
 
-The application includes a guided demo on its Overview page.
+The guided demo and the project background are under **More → About this project**.
 
 ## Screenshots (real captures of the running application)
 
 | | |
 |---|---|
-| ![Overview](docs/screenshots/01_overview.png) Overview & guided demo | ![Simulator](docs/screenshots/04_scenario_simulator.png) Scenario simulator (hypothetical) |
+| ![Today](docs/screenshots/17_today_executive.png) Today: executive brief with evidence chains | ![Record](docs/screenshots/18_record_panel.png) Record panel: why, evidence, calculation, next action |
+| ![Queue](docs/screenshots/19_today_compliance.png) Today: Compliance Officer work queue | ![Simulator](docs/screenshots/04_scenario_simulator.png) Scenario simulator (hypothetical) |
 | ![Controls](docs/screenshots/09_controls.png) Control workspace | ![Remediation](docs/screenshots/07_remediation.png) Remediation (RA-008 closed) |
 | ![DORA](docs/screenshots/10_dora.png) DORA resilience | ![Dark](docs/screenshots/15_dashboard_dark.png) Dark theme |
 

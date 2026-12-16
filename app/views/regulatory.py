@@ -2,6 +2,7 @@ import pandas as pd
 import streamlit as st
 import yaml
 
+import records
 import ui
 from regtech.verification import level2_register, load_verification, source_documents
 from regtech.v3.platform import SOURCE_CATEGORY
@@ -84,6 +85,7 @@ with tabs[0]:
         r = next(x for x in res.requirements if x.req.id == sel["ID"])
         v = ver_by.get(r.req.id, {})
         st.subheader(f"{r.req.id} — {r.req.ref}")
+        records.summary("requirement", r.req.id)
         st.markdown(f"**{ui.esc(r.req.title)}** · {ui.esc(r.framework_title)}")
         a, b, c3 = st.columns(3)
         a.metric("Conclusion (after gates)", r.compliance_status)

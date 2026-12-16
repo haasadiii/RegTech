@@ -6,7 +6,7 @@ import ui
 p = ui.platform()
 res = p.snapshot().result
 q = (st.session_state.get("global_search") or "").strip()
-ui.page_header("Search results", f"Query: “{q}”" if q else "Type in the sidebar search box.")
+ui.page_header("Search results", f"Query: “{q}”" if q else "Type in the search box at the top of any page.")
 if q:
     ql = q.lower()
     hits = []
