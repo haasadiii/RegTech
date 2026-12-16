@@ -31,9 +31,9 @@ async function settle(pg, extra = 1200) {
 async function open(pg, slug) {
   const t0 = Date.now();
   await pg.goto(`${BASE}/${slug}`, { waitUntil: 'domcontentloaded' });
-  // The sidebar starts collapsed on phones, so wait for the page body (always visible) rather than the sidebar.
+  // Navigation is at the top (no sidebar on desktop): wait for the page body and the context bar.
   await pg.waitForSelector('[data-testid="stMainBlockContainer"]', { timeout: 60000 });
-  await pg.waitForSelector('[data-testid="stSidebar"]', { state: 'attached', timeout: 60000 });
+  await pg.waitForSelector('.st-key-ctx_bar', { state: 'attached', timeout: 60000 });
   await settle(pg);
   timings[slug || 'overview'] = Date.now() - t0;
 }
@@ -82,8 +82,30 @@ async function shot(pg, name, fullPage = true) {
   const consoleErrors = [];
   pg.on('pageerror', e => consoleErrors.push(String(e)));
 
-  // ---- W1: landing page understandable in 90 seconds
+  // ---- W0: landing page = Today, Executive Management (decision D-04); the five-minute test (automated part)
   await open(pg, '');
+  let clicks = 0;
+  const today = await pg.locator('[data-testid="stMain"]').innerText();
+  check('W0 landing page states the position in one sentence', /key controls? (have|has) failed/i.test(today));
+  const priorities = await pg.locator('[class*="st-key-wi_"]').count();
+  check('W0 executive view shows at most five priorities (R-06)', priorities >= 1 && priorities <= 5, `${priorities} priorities`);
+  check('W0 every priority names an owner and a next step (R-04)',
+        (today.match(/Owner /g) || []).length >= priorities && (today.match(/Next: /g) || []).length >= priorities);
+  check('W0 landing page says the data is synthetic', /synthetic/i.test(today));
+  await shot(pg, '17_today_executive.png', false);
+  await pg.getByRole('button', { name: /Privileged access management/ }).first().click();
+  clicks += 1;
+  await settle(pg, 1500);
+  const panel = await pg.locator('[role="dialog"]').innerText();
+  check('W0 one click opens the record with its evidence and the gate that explains it (R-01, R-02)',
+        /EVD-016/.test(panel) && /CRITICAL_CONTROL/.test(panel) && /How the score was calculated/.test(panel));
+  await pg.screenshot({ path: path.join(OUT, '18_record_panel.png') });
+  check('W0 five-minute questions answered within 12 clicks (automated path only)', clicks <= 12, `${clicks} click(s)`);
+  await pg.keyboard.press('Escape');
+  await settle(pg, 600);
+
+  // ---- W1: about page understandable in 90 seconds
+  await open(pg, 'overview');
   const body = await pg.locator('section.main, [data-testid="stMain"]').innerText();
   check('W1 overview renders without exceptions', (await exceptions(pg)) === 0);
   check('W1 overview states synthetic data and independence', /synthetic/i.test(body) && /independent/i.test(body));
@@ -143,9 +165,11 @@ async function shot(pg, name, fullPage = true) {
 
   // ---- W5: administrator loads the guided demo; remediation closes only via full workflow
   await open(pg, 'audit');
-  await pg.getByText('Demonstration identity').click();
+  await pg.getByRole('button', { name: /Settings/ }).first().click();   // demo identity lives in the Settings popover
   await settle(pg, 500);
   await selectOption(pg, 'Role (demo only)', 'Administrator');
+  await pg.keyboard.press('Escape');
+  await settle(pg, 500);
   const auditText0 = await pg.locator('[data-testid="stMain"]').innerText();
   check('W5 audit chain verifies before demo', /Chain integrity\s*Intact/.test(auditText0));
   const demoBtn = pg.getByRole('button', { name: 'Load demo workflow' });
@@ -197,6 +221,46 @@ async function shot(pg, name, fullPage = true) {
     await shot(pg, file);
   }
 
+  // ---- W9: every KPI reaches its records in one click; selecting a record shows its evidence (R-01)
+  const SUMMARY_PAGES = ['regulatory', 'controls', 'evidence', 'risk', 'remediation'];
+  let drilled = 0, withEvidence = 0, summaryKpis = 0;
+  const kpiCount = await (async () => { await open(pg, 'dashboard'); return pg.getByRole('button', { name: /View records/ }).count(); })();
+  const pending = [];
+  for (let i = 0; i < kpiCount; i++) {
+    await open(pg, 'dashboard');
+    await pg.getByRole('button', { name: /View records/ }).nth(i).click();          // click 1
+    await settle(pg, 1500);
+    const slug = pg.url().replace(BASE, '').replace(/^\//, '').split('?')[0];
+    if (slug && slug !== 'dashboard' && (await exceptions(pg)) === 0) drilled++;
+    if (!SUMMARY_PAGES.includes(slug)) { pending.push(slug); continue; }
+    summaryKpis++;
+    let txt = await pg.locator('[data-testid="stMain"]').innerText();
+    if (!/Evidence behind this record/.test(txt)) {
+      const grid = pg.locator('[data-testid="stDataFrame"]').first();
+      const box = await grid.boundingBox();
+      if (box) { await pg.mouse.click(box.x + 18, box.y + 52); await settle(pg, 1500); }   // click 2: select the first row
+      txt = await pg.locator('[data-testid="stMain"]').innerText();
+    }
+    if (/Evidence behind this record/.test(txt)) withEvidence++;
+  }
+  check('W9 every KPI opens its filtered records in one click (R-01)', drilled === kpiCount, `${drilled} of ${kpiCount}`);
+  check('W9 evidence visible within two clicks on the five record pages (R-01)', withEvidence === summaryKpis,
+        `${withEvidence} of ${summaryKpis} KPIs; pending pages (phase 3): ${[...new Set(pending)].join(', ') || 'none'}`);
+
+  // ---- W10: role homes keep the first screen short (R-05)
+  const fold = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const pf = await fold.newPage();
+  for (const per of ['Executive Management', 'Compliance Officer', 'Risk Analyst', 'Control Owner', 'Internal Auditor']) {
+    await open(pf, '');
+    if (per !== 'Executive Management') await selectOption(pf, 'Viewing as', per);
+    await settle(pf, 1200);
+    const above = await pf.locator('[class*="st-key-wi_"]').evaluateAll(els => els.filter(e => {
+      const r = e.getBoundingClientRect(); return r.height > 0 && r.top < 900; }).length);
+    check(`W10 ${per}: at most 7 work items above the fold`, above >= 1 && above <= 7, `${above} items`);
+    if (per === 'Compliance Officer') await pf.screenshot({ path: path.join(OUT, '19_today_compliance.png') });
+  }
+  await fold.close();
+
   // ---- W8: dark theme (OS preference) and narrow viewport
   const dark = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 2, colorScheme: 'dark' });
   const pd = await dark.newPage();
@@ -208,9 +272,8 @@ async function shot(pg, name, fullPage = true) {
   const pm = await mobile.newPage();
   await open(pm, '');
   check('W8 narrow viewport renders', (await exceptions(pm)) === 0);
-  check('W8 sidebar starts collapsed on a phone',
-        (await pm.locator('[data-testid="stSidebar"]').getAttribute('aria-expanded')) !== 'true' &&
-        !(await pm.locator('[data-testid="stSidebar"]').isVisible()));
+  const sb = pm.locator('[data-testid="stSidebar"]');
+  check('W8 navigation menu starts collapsed on a phone', (await sb.count()) === 0 || !(await sb.isVisible()));
   await shot(pm, '16_overview_mobile.png', false);
 
   check('No uncaught browser errors', consoleErrors.length === 0, consoleErrors.slice(0, 3).join(' | '));

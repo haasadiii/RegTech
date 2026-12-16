@@ -17,40 +17,46 @@ st.set_page_config(
     page_title="RegTech DRCI V3 — Digital Risk & Compliance Intelligence",
     page_icon=":material/verified_user:",
     layout="wide",
-    initial_sidebar_state="auto",  # open on desktop, collapsed on phones
+    initial_sidebar_state="collapsed",  # navigation is at the top; on phones it opens from the menu
 )
 
+import records  # noqa: E402
 import ui  # noqa: E402  (after set_page_config)
 
 st.session_state.setdefault("role", "Assessor")
 st.session_state.setdefault("actor", "Demo Assessor")
 
+# Top navigation (concept B, decision D-01). "Today" is the default landing page (decision D-04).
 nav = st.navigation(
     {
-        "Start": [
-            st.Page(ui.PAGES["Overview"], title="Overview & guided demo", icon=":material/explore:", default=True),
-            st.Page(ui.PAGES["Dashboard"], title="Executive dashboard", icon=":material/monitoring:"),
+        "": [
+            st.Page(ui.PAGES["Today"], title="Today", icon=":material/today:", default=True),
+            st.Page(ui.PAGES["Dashboard"], title="Dashboard", icon=":material/monitoring:"),
         ],
-        "Assess": [
-            st.Page(ui.PAGES["Regulatory"], title="Regulatory intelligence", icon=":material/gavel:"),
-            st.Page(ui.PAGES["Controls"], title="Control assessment", icon=":material/fact_check:"),
-            st.Page(ui.PAGES["Evidence"], title="Evidence register", icon=":material/folder_open:"),
-            st.Page(ui.PAGES["Risk"], title="ICT risk & scenarios", icon=":material/crisis_alert:"),
+        "Assurance": [
+            st.Page(ui.PAGES["Regulatory"], title="Requirements", icon=":material/gavel:"),
+            st.Page(ui.PAGES["Controls"], title="Controls", icon=":material/fact_check:"),
+            st.Page(ui.PAGES["Evidence"], title="Evidence", icon=":material/folder_open:"),
+            st.Page(ui.PAGES["Risk"], title="Risks & scenarios", icon=":material/crisis_alert:"),
         ],
         "Domains": [
             st.Page(ui.PAGES["DORA"], title="DORA resilience", icon=":material/shield:"),
-            st.Page(ui.PAGES["Third parties"], title="Third-party risk", icon=":material/handshake:"),
+            st.Page(ui.PAGES["Third parties"], title="Third parties", icon=":material/handshake:"),
             st.Page(ui.PAGES["AI governance"], title="AI governance", icon=":material/smart_toy:"),
         ],
-        "Act & report": [
+        "Act": [
             st.Page(ui.PAGES["Remediation"], title="Remediation", icon=":material/build:"),
-            st.Page(ui.PAGES["Reports"], title="Reports & downloads", icon=":material/description:"),
-            st.Page(ui.PAGES["Audit trail"], title="Audit trail & admin", icon=":material/history:"),
+            st.Page(ui.PAGES["Reports"], title="Reports", icon=":material/description:"),
+            st.Page(ui.PAGES["Audit trail"], title="Audit trail", icon=":material/history:"),
+        ],
+        "More": [
+            st.Page(ui.PAGES["Overview"], title="About this project", icon=":material/info:"),
             st.Page(ui.PAGES["Search"], title="Search results", icon=":material/search:"),
         ],
     },
-    expanded=True,  # show every page; do not hide the last ones behind "View more"
+    position="top",
 )
 p = ui.platform()
-ui.sidebar(p)
+ui.chrome(p)
+records.handle_deeplink()
 nav.run()

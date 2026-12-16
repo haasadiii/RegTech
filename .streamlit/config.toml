@@ -18,101 +18,57 @@ showErrorDetails = "none"     # never show stack traces to users
 magicEnabled = false
 
 [theme]
-# IBM Plex Sans is self-hosted from app/static/fonts (SIL Open Font License, see OFL.txt), so the app
-# makes no calls to external font services.
-font = "IBM Plex Sans, sans-serif"
+# Concept B "Assurance brief" (decision D-01/D-02, docs/redesign/DECISIONS.md). Geist is self-hosted from
+# app/static/fonts (SIL Open Font License, see OFL.txt), so the app makes no calls to external font services.
+font = "Geist, sans-serif"
 baseFontSize = 15
 baseRadius = "0.5rem"
-headingFontSizes = ["1.85rem", "1.3rem", "1.1rem", "1rem", "0.95rem", "0.9rem"]
+headingFontSizes = ["1.6rem", "1.2rem", "1.05rem", "1rem", "0.95rem", "0.9rem"]
 headingFontWeights = [600, 600, 600, 600, 600, 600]
 showSidebarBorder = false
 
 [[theme.fontFaces]]
-family = "IBM Plex Sans"
-url = "app/static/fonts/ibm-plex-sans-latin-400-normal.woff2"
+family = "Geist"
+url = "app/static/fonts/geist-sans-latin-400-normal.woff2"
 weight = 400
 style = "normal"
-unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
 
 [[theme.fontFaces]]
-family = "IBM Plex Sans"
-url = "app/static/fonts/ibm-plex-sans-latin-ext-400-normal.woff2"
-weight = 400
-style = "normal"
-unicodeRange = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
-
-[[theme.fontFaces]]
-family = "IBM Plex Sans"
-url = "app/static/fonts/ibm-plex-sans-latin-500-normal.woff2"
+family = "Geist"
+url = "app/static/fonts/geist-sans-latin-500-normal.woff2"
 weight = 500
 style = "normal"
-unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
 
 [[theme.fontFaces]]
-family = "IBM Plex Sans"
-url = "app/static/fonts/ibm-plex-sans-latin-ext-500-normal.woff2"
-weight = 500
-style = "normal"
-unicodeRange = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
-
-[[theme.fontFaces]]
-family = "IBM Plex Sans"
-url = "app/static/fonts/ibm-plex-sans-latin-600-normal.woff2"
+family = "Geist"
+url = "app/static/fonts/geist-sans-latin-600-normal.woff2"
 weight = 600
 style = "normal"
-unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
 
 [[theme.fontFaces]]
-family = "IBM Plex Sans"
-url = "app/static/fonts/ibm-plex-sans-latin-ext-600-normal.woff2"
-weight = 600
-style = "normal"
-unicodeRange = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
-
-[[theme.fontFaces]]
-family = "IBM Plex Sans"
-url = "app/static/fonts/ibm-plex-sans-latin-700-normal.woff2"
+family = "Geist"
+url = "app/static/fonts/geist-sans-latin-700-normal.woff2"
 weight = 700
 style = "normal"
-unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
 
-[[theme.fontFaces]]
-family = "IBM Plex Sans"
-url = "app/static/fonts/ibm-plex-sans-latin-ext-700-normal.woff2"
-weight = 700
-style = "normal"
-unicodeRange = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
-
-# Restrained financial-services identity: a deep navy navigation rail, white working surface,
-# muted borders. Users switch light / dark via the app menu (Settings -> Theme).
+# White working surface, ink text, one Luxembourg-blue accent. Status colours are set per element and
+# always come with a status word. Users switch light / dark via the app menu (Settings -> Theme).
 [theme.light]
 base = "light"
-primaryColor = "#0d4f8b"
+primaryColor = "#0573ae"
 backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f1f4f7"
-textColor = "#17212b"
-borderColor = "#dbe2e9"
-dataframeHeaderBackgroundColor = "#f1f4f7"
-
-[theme.light.sidebar]
-backgroundColor = "#0f2236"
-secondaryBackgroundColor = "#1a3149"
-textColor = "#d9e3ed"
-primaryColor = "#8cc4f5"
-borderColor = "#2a4663"
+secondaryBackgroundColor = "#f4f6f8"
+textColor = "#1a2633"
+borderColor = "#e4e8ec"
+linkColor = "#0573ae"
+dataframeHeaderBackgroundColor = "#f4f6f8"
 
 [theme.dark]
 base = "dark"
-primaryColor = "#6fb1ee"
-backgroundColor = "#0f1720"
-secondaryBackgroundColor = "#18232f"
-textColor = "#e4ebf2"
-borderColor = "#283646"
-dataframeHeaderBackgroundColor = "#18232f"
-
-[theme.dark.sidebar]
-backgroundColor = "#0a1119"
-secondaryBackgroundColor = "#152131"
-textColor = "#d9e3ed"
-primaryColor = "#8cc4f5"
-borderColor = "#22303f"
+primaryColor = "#5db4e8"
+backgroundColor = "#0e151d"
+secondaryBackgroundColor = "#17212c"
+textColor = "#e3eaf1"
+borderColor = "#253241"
+linkColor = "#5db4e8"
+dataframeHeaderBackgroundColor = "#17212c"

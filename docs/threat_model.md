@@ -28,7 +28,7 @@ Exports ──(TB3: files opened elsewhere)──> Excel / browser / PDF reader
 
 | # | Threat | Where | Mitigation in code | Residual risk / status |
 |---|---|---|---|---|
-| S1 | **Spoofing**: anyone selects "Reviewer" or "Administrator" | Sidebar role selector | Labelled in the UI, the API and the docs as a *demonstration feature, not a security boundary* (`ROLE_NOTICE`); SoD checks compare the names entered | **Accepted for the demo.** A real deployment needs SSO/OIDC and server-side role mapping. |
+| S1 | **Spoofing**: anyone selects "Reviewer" or "Administrator" | Role selector (Settings menu) | Labelled in the UI, the API and the docs as a *demonstration feature, not a security boundary* (`ROLE_NOTICE`); SoD checks compare the names entered | **Accepted for the demo.** A real deployment needs SSO/OIDC and server-side role mapping. |
 | S2 | Spoofed actor names in the audit log | All writes | Names are cleaned and length-limited; every write is chained in the audit log | Accepted (same root cause as S1) |
 | T1 | **Tampering**: editing or deleting audit events in SQLite | `audit_log` | SHA-256 chain over the previous hash plus the canonical event; `verify-audit`, the Audit page and the API endpoint detect the first broken link (tested for edit and delete) | Whole-chain rewrite by someone with file access is not detected (no external anchor). Documented. |
 | T2 | Tampering with stored evidence files | Evidence store | SHA-256 recorded at upload; integrity check per file and on download; content-addressed names | Detected, not prevented (tested) |

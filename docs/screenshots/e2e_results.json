@@ -1,8 +1,38 @@
 {
   "base": "http://127.0.0.1:8611",
-  "passed": 28,
+  "passed": 41,
   "failed": 0,
   "results": [
+    {
+      "name": "W0 landing page states the position in one sentence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W0 executive view shows at most five priorities (R-06)",
+      "ok": true,
+      "detail": "5 priorities"
+    },
+    {
+      "name": "W0 every priority names an owner and a next step (R-04)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W0 landing page says the data is synthetic",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W0 one click opens the record with its evidence and the gate that explains it (R-01, R-02)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "W0 five-minute questions answered within 12 clicks (automated path only)",
+      "ok": true,
+      "detail": "1 click(s)"
+    },
     {
       "name": "W1 overview renders without exceptions",
       "ok": true,
@@ -124,9 +154,44 @@
       "detail": ""
     },
     {
+      "name": "W9 every KPI opens its filtered records in one click (R-01)",
+      "ok": true,
+      "detail": "18 of 18"
+    },
+    {
+      "name": "W9 evidence visible within two clicks on the five record pages (R-01)",
+      "ok": true,
+      "detail": "13 of 13 KPIs; pending pages (phase 3): third_parties, dora, ai"
+    },
+    {
+      "name": "W10 Executive Management: at most 7 work items above the fold",
+      "ok": true,
+      "detail": "3 items"
+    },
+    {
+      "name": "W10 Compliance Officer: at most 7 work items above the fold",
+      "ok": true,
+      "detail": "4 items"
+    },
+    {
+      "name": "W10 Risk Analyst: at most 7 work items above the fold",
+      "ok": true,
+      "detail": "3 items"
+    },
+    {
+      "name": "W10 Control Owner: at most 7 work items above the fold",
+      "ok": true,
+      "detail": "5 items"
+    },
+    {
+      "name": "W10 Internal Auditor: at most 7 work items above the fold",
+      "ok": true,
+      "detail": "4 items"
+    },
+    {
       "name": "W8 dark theme applies",
       "ok": true,
-      "detail": "rgb(15, 23, 32)"
+      "detail": "rgb(14, 21, 29)"
     },
     {
       "name": "W8 narrow viewport renders",
@@ -134,7 +199,7 @@
       "detail": ""
     },
     {
-      "name": "W8 sidebar starts collapsed on a phone",
+      "name": "W8 navigation menu starts collapsed on a phone",
       "ok": true,
       "detail": ""
     },
@@ -145,18 +210,18 @@
     }
   ],
   "page_load_ms": {
-    "overview": 2806,
-    "dashboard": 3436,
-    "risk": 2399,
-    "evidence": 2389,
-    "audit": 2403,
-    "remediation": 2312,
-    "controls": 2143,
-    "dora": 2890,
-    "third_parties": 2694,
-    "ai": 2233,
-    "regulatory": 2215,
-    "reports": 2804
+    "overview": 2635,
+    "dashboard": 3215,
+    "risk": 2473,
+    "evidence": 2180,
+    "audit": 2294,
+    "remediation": 2415,
+    "controls": 2043,
+    "dora": 2740,
+    "third_parties": 2538,
+    "ai": 2169,
+    "regulatory": 2148,
+    "reports": 2634
   },
   "environment": {
     "node": "v22.23.5",

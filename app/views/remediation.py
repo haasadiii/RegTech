@@ -3,6 +3,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from pydantic import ValidationError
 
+import records
 import ui
 from regtech.remediation import TRANSITIONS
 from regtech.v3.schemas import RemediationEventInput
@@ -67,6 +68,7 @@ with tabs[0]:
         a = next(x for x in res.actions if x.id == sel["Action"])
         meta = snap.action_meta.get(a.id, {})
         st.subheader(f"{a.id} — {a.title}")
+        records.summary("action", a.id)
         m = st.columns(5)
         m[0].metric("Status", a.status)
         m[1].metric("Priority", a.priority)

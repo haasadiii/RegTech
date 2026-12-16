@@ -1,5 +1,17 @@
 # Changelog
 
+## Redesign, phase 2: core experience (preview, 2026-12-16)
+
+On branch `redesign/preview`, for review on a separate preview app before release. The engine, scoring, gates and results are unchanged.
+
+- **New identity (decisions D-01, D-02).** Concept B "Assurance brief": top navigation, Geist (self-hosted, OFL), one Luxembourg-blue accent, hairline rules instead of boxes, and status always shown as a word plus a colour. Light and dark themes are both styled.
+- **Today (D-04).** One home per demonstration perspective: Executive Management, Compliance Officer, Risk Analyst, Control Owner and Internal Auditor. The executive brief opens with a one-sentence position built from engine counts and at most five priorities. Each priority shows its evidence chain (requirement → control → test → evidence → action).
+- **Record panel.** A right-side sheet for controls, requirements, risks, actions, evidence and incidents. It answers why, what evidence, who owns it and what comes next, and shows the engine's own calculation and decision trace. List pages show an inline "Evidence behind this record" block when a row is selected.
+- **Evidence confidence (D-06).** Plain labels mapped one to one from the engine's states and gates, with the engine term always visible. No invented numbers.
+- **Work-queue model.** `src/regtech/v3/workqueue.py`, a pure-Python module with one documented ordering rule.
+- **Tests.** 243 → 303 pytest tests, including record values equal to the engine, exhaustive confidence mapping, an auditor view with no mutating buttons, and demo data byte-identical after a full workflow. The browser E2E run goes from 28 to 41 checks: one-click drill-down for all 18 KPIs, evidence within two clicks for 13 of them, at most 7 items above the fold for every perspective, and the automated five-minute path.
+- **Docs.** Requirement statuses in `docs/redesign/REQUIREMENTS.md`, implementation decisions I-07 to I-12, and screenshots re-captured by the E2E run.
+
 ## Redesign, phase 1: research and decisions (2026-12-16)
 
 Documentation only. No change to the application, the engine or any result. See `docs/redesign/`.

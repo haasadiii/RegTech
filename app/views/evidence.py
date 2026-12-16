@@ -5,6 +5,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from pydantic import ValidationError
 
+import records
 import ui
 from regtech.v3.schemas import EvidenceMetadata, ReviewDecision
 
@@ -78,6 +79,7 @@ with b:
 
 if sel:
     st.subheader(f"{sel['Evidence ID']} — {sel['Title']}")
+    records.summary("evidence", sel["Evidence ID"])
     st.dataframe(pd.DataFrame([sel]).T.rename(columns={0: ""}), width="stretch")
     vers = p.svc.evidence_versions(sel["Evidence ID"])
     if vers:
