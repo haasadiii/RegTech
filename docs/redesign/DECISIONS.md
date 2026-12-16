@@ -70,6 +70,8 @@ Owner's choice: **recommendation accepted** (16 Dec 2026). Reason, in the owner'
 
 **Recommendation:** a. The live app keeps running from `main` and does not change until the owner merges.
 
+**Outcome (16 Dec 2026):** the owner reviewed the phase 2 screenshots and merged PR #5 directly, without creating the preview app. Merging was the owner's release approval. The live app was checked after release: it renders and CI passed.
+
 Owner's choice: **recommendation accepted** (16 Dec 2026). Reason, in the owner's words (translated from Persian): "I want every part of it to be excellent; the recommended options are approved."
 
 ### D-06: Wording of evidence confidence (methodology)
