@@ -1,8 +1,8 @@
 # Changelog
 
-## Redesign, phase 2: core experience (preview, 2026-12-16)
+## Redesign, phase 2: core experience (released 2026-12-16)
 
-On branch `redesign/preview`, for review on a separate preview app before release. The engine, scoring, gates and results are unchanged.
+Released on 16 December 2026 (PR #5). The product owner approved the release from screenshots, without a separate preview app. The engine, scoring, gates and results are unchanged.
 
 - **New identity (decisions D-01, D-02).** Concept B "Assurance brief": top navigation, Geist (self-hosted, OFL), one Luxembourg-blue accent, hairline rules instead of boxes, and status always shown as a word plus a colour. Light and dark themes are both styled.
 - **Today (D-04).** One home per demonstration perspective: Executive Management, Compliance Officer, Risk Analyst, Control Owner and Internal Auditor. The executive brief opens with a one-sentence position built from engine counts and at most five priorities. Each priority shows its evidence chain (requirement → control → test → evidence → action).
